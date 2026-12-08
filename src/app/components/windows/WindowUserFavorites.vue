@@ -1,10 +1,7 @@
 <template>
-  <div class="flex-grow-1 h-100">
-    <div class="p-2 h-100">
-      <div class="d-flex flex-column h-100">
-        <div class="d-flex flex-grow-1 align-items-stretch">
-          <div v-if="isLoading" class="content-loading" />
-          <win-list v-else ref="list" scroll>
+  <win-window-body fill-height gap="sm">
+    <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
+    <win-list v-else ref="list" scroll class="win-flex-grow">
             <template v-if="favs?.data && !isLoading">
               <tr
                 v-for="(f, i) in favs.data"
@@ -48,42 +45,33 @@
                 </template>
               </i18n-t>
             </div>
-          </win-list>
-        </div>
+    </win-list>
 
-        <div class="d-flex">
-          <div class="row gx-0 pt-2 w-100">
-            <div class="col">
-              <win-pagination
-                :pages="favs?.meta.last_page"
-                :disabled="isLoading"
-                @change="changePage"
-              />
-            </div>
-            <div class="col-auto">
-              <win-button class="px-3 me-2" @click="openWindow(Win.USER_FAVORITES_EXPORT)">
-                {{ t('win.user_favorites_export.btn_export') }}
-              </win-button>
-              <win-button class="px-3" @click="closeWindow(Win.USER_FAVORITES)">
-                {{ t('buttons.close') }}
-              </win-button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-pagination
+        :pages="favs?.meta.last_page"
+        :disabled="isLoading"
+        @change="changePage"
+      />
+      <win-row gap="sm">
+        <win-button @click="openWindow(Win.USER_FAVORITES_EXPORT)">
+          {{ t('win.user_favorites_export.btn_export') }}
+        </win-button>
+        <win-button @click="closeWindow(Win.USER_FAVORITES)">
+          {{ t('buttons.close') }}
+        </win-button>
+      </win-row>
+    </win-actions>
+  </win-window-body>
 
-  <div class="win-window__statusbar">
-    <div class="row gx-0 song-list-statusbar">
-      <div class="col-auto cell pe-4 d">
-        {{ t('pagination.pages', { n: favs?.meta.last_page }) }}
-      </div>
-      <div class="col cell">
-        {{ t('pagination.songs', { n: favs?.meta.total }) }}
-      </div>
-    </div>
-  </div>
+  <win-status-bar>
+    <win-status-bar-cell>
+      {{ t('pagination.pages', { n: favs?.meta.last_page }) }}
+    </win-status-bar-cell>
+    <win-status-bar-cell grow>
+      {{ t('pagination.songs', { n: favs?.meta.total }) }}
+    </win-status-bar-cell>
+  </win-status-bar>
 </template>
 
 <script setup lang="ts">

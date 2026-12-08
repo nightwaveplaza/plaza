@@ -1,23 +1,22 @@
 <template>
-  <div class="p-2">
+  <win-window-body>
     <!-- Background -->
-    <win-group-box class="mb-2">
-      <template #title>
-        {{ t('win.settings.background') }}
-      </template>
-      <template #content>
-        <div v-if="isColorMode" class="row palette gx-0">
-          <div v-for="color in palette" :key="color" class="col-auto">
-            <button
-              class="color"
-              :style="{ backgroundColor: color }"
-              @click="setColorBackground(color)"
-            />
-          </div>
-          <div class="col-3">
-            <input class="d-block" :value="background.color" @input="colorSelected" />
-          </div>
-        </div>
+    <win-group-box :title="t('win.settings.background')">
+      <win-stack gap="sm">
+        <win-row v-if="isColorMode" wrap gap="xs" class="palette">
+          <button
+            v-for="color in palette"
+            :key="color"
+            class="color"
+            :style="{ backgroundColor: color }"
+            @click="setColorBackground(color)"
+          />
+          <win-input
+            :model-value="background.color"
+            class="palette-input"
+            @update:model-value="colorSelected"
+          />
+        </win-row>
 
         <win-memo v-else>
           <p>
@@ -29,7 +28,7 @@
               {{ background.image?.source }}
             </a>
           </p>
-          <p>
+          <p class="mb-0">
             <b>{{ t('win.settings.author') }}: </b>
             <a v-if="background.image?.author_link !== ''" :href="background.image?.author_link">
               {{ background.image?.author }}
@@ -37,130 +36,67 @@
           </p>
         </win-memo>
 
-        <div class="row gx-0 mt-2">
-          <div class="col-2 pe-1">
-            <win-button class="d-block" @click="nextBackground(-1)"> &lt; </win-button>
-          </div>
-          <div class="col-2 pe-1">
-            <win-button class="d-block" @click="nextBackground(1)"> &gt; </win-button>
-          </div>
-          <div class="col-4 pe-1">
-            <win-button
-              class="d-block"
-              :class="{ active: isRandomMode }"
-              @click="setRandomBackground"
-            >
-              {{ t('win.settings.btn_random') }}
-            </win-button>
-          </div>
-          <div class="col-4">
-            <win-button
-              class="d-block"
-              :class="{ active: isColorMode }"
-              @click="setColorBackground"
-            >
-              {{ t('win.settings.btn_solid') }}
-            </win-button>
-          </div>
-        </div>
+        <win-row gap="xs">
+          <win-button class="bg-nav-btn" @click="nextBackground(-1)"> &lt; </win-button>
+          <win-button class="bg-nav-btn" @click="nextBackground(1)"> &gt; </win-button>
+          <win-button class="win-flex-grow" :active="isRandomMode" @click="setRandomBackground">
+            {{ t('win.settings.btn_random') }}
+          </win-button>
+          <win-button class="win-flex-grow" :active="isColorMode" @click="enableSolidBackground">
+            {{ t('win.settings.btn_solid') }}
+          </win-button>
+        </win-row>
 
-        <i18n-t keypath="win.settings.bg_notice" tag="p" class="mt-2 mb-0">
+        <i18n-t keypath="win.settings.bg_notice" tag="p" class="mb-0">
           <template #link>
             <a href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
           </template>
         </i18n-t>
-      </template>
+      </win-stack>
     </win-group-box>
-    <!-- /Background -->
 
     <!-- Appearance Settings -->
-
-    <win-group-box class="mb-2">
-      <template #title>
-        {{ t('win.settings.appearance') }}
-      </template>
-      <template #content>
-        <div class="row gx-0">
-          <div class="col-7 align-content-end">
-            <div class="mb-1">
-              {{ t('win.settings.theme') }}
-            </div>
-            <div class="select">
-              <select id="theme-select" @change="themeSelected">
-                <option
-                  v-for="item in themes"
-                  :key="item[0]"
-                  :value="item[0]"
-                  :selected="theme === item[0]"
-                >
-                  {{ item[1] }}
-                </option>
-              </select>
-            </div>
-          </div>
-          <div class="col ms-2 align-content-end">
-            <div class="mb-1">
-              {{ t('win.settings.taskbar') }}
-            </div>
-
-            <div class="select">
-              <select @change="taskbarPositionSelected">
-                <option
-                  v-for="item in taskbarPositions"
-                  :key="item[0]"
-                  :value="item[0]"
-                  :selected="taskbarPosition === item[0]"
-                >
-                  {{ item[1] }}
-                </option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </template>
+    <win-group-box :title="t('win.settings.appearance')">
+      <win-row gap="sm" align="end">
+        <win-field :label="t('win.settings.theme')" for-id="theme-select" class="theme-field">
+          <win-select id="theme-select" v-model="theme" :options="themeOptions" />
+        </win-field>
+        <win-field :label="t('win.settings.taskbar')" for-id="taskbar-select" class="win-flex-grow">
+          <win-select id="taskbar-select" v-model="taskbarPosition" :options="taskbarPositions" />
+        </win-field>
+      </win-row>
     </win-group-box>
-    <!-- /Appearance Settings -->
 
     <!-- App Settings -->
-    <win-group-box class="mb-2">
-      <template #title>
-        {{ t('win.settings.application') }}
-      </template>
-      <template #content>
-        <div class="row">
-          <div class="col-6 align-self-center">{{ t('win.settings.audio_quality') }}:</div>
-          <div class="col-6">
-            <win-checkbox v-model="lowQuality" class="mb-2" @update:model-value="qualityChanged">
-              {{ t('win.settings.low_quality') }}
-            </win-checkbox>
-            <win-checkbox
-              v-if="!isMobile()"
-              v-model="useHls"
-              class="mb-0"
-              @update:model-value="qualityChanged"
-            >
-              HLS
-            </win-checkbox>
-          </div>
-        </div>
-      </template>
+    <win-group-box :title="t('win.settings.application')">
+      <win-row gap="sm" align="center">
+        <span>{{ t('win.settings.audio_quality') }}:</span>
+        <win-stack gap="xs" grow>
+          <win-checkbox v-model="lowQuality" @update:model-value="qualityChanged">
+            {{ t('win.settings.low_quality') }}
+          </win-checkbox>
+          <win-checkbox v-if="!isMobile()" v-model="useHls" @update:model-value="qualityChanged">
+            HLS
+          </win-checkbox>
+        </win-stack>
+      </win-row>
     </win-group-box>
-    <!-- /App Settings -->
 
-    <div class="d-flex justify-content-between">
-      <win-button class="px-2" icon="world" @click="openLanguageSettings">
+    <win-actions align="between">
+      <win-button icon="world" @click="openLanguageSettings">
         {{ t('win.settings.language') }}
       </win-button>
-      <win-button class="px-4" @click="closeWindow(Win.SETTINGS)">
+      <win-button @click="closeWindow(Win.SETTINGS)">
         {{ t('buttons.close') }}
       </win-button>
-    </div>
-  </div>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import type { UiSelectOption } from '@ui/types.ts';
   import { isMobile } from '@app/utils/helpers.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
@@ -200,34 +136,31 @@
     '#800080',
   ];
 
-  const themes = [
-    ['desert', 'Desert'],
-    ['lilac', 'Lilac'],
-    ['contrast', 'High Contrast #1'],
-    ['contrast_2', 'High Contrast #2'],
-    ['contrast_w', 'High Contrast White'],
-    ['rainy', 'Rainy Day'],
-    ['rose', 'Rose'],
-    ['slate', 'Slate'],
-    ['spruce', 'Spruce'],
-    ['win98', 'Windows Standard'],
+  const themeOptions: UiSelectOption<string>[] = [
+    { value: 'desert', label: 'Desert' },
+    { value: 'lilac', label: 'Lilac' },
+    { value: 'contrast', label: 'High Contrast #1' },
+    { value: 'contrast_2', label: 'High Contrast #2' },
+    { value: 'contrast_w', label: 'High Contrast White' },
+    { value: 'rainy', label: 'Rainy Day' },
+    { value: 'rose', label: 'Rose' },
+    { value: 'slate', label: 'Slate' },
+    { value: 'spruce', label: 'Spruce' },
+    { value: 'win98', label: 'Windows Standard' },
   ];
 
-  const taskbarPositions = computed(() => [
-    ['bottom', t('win.settings.bottom')],
-    ['top', t('win.settings.top')],
+  const taskbarPositions = computed<UiSelectOption<string>[]>(() => [
+    { value: 'bottom', label: t('win.settings.bottom') },
+    { value: 'top', label: t('win.settings.top') },
   ]);
 
-  function colorSelected(e: Event): void {
-    setColorBackground((e.target as HTMLInputElement).value);
+  function colorSelected(value: string | number): void {
+    setColorBackground(String(value));
   }
 
-  function themeSelected(e: Event): void {
-    theme.value = (e.target as HTMLSelectElement).value;
-  }
-
-  function taskbarPositionSelected(e: Event): void {
-    taskbarPosition.value = (e.target as HTMLSelectElement).value;
+  function enableSolidBackground(): void {
+    const current = background.value.color;
+    setColorBackground(/^#[0-9a-f]{3,8}$/i.test(current) ? current : undefined);
   }
 
   function openLanguageSettings(): void {
@@ -242,17 +175,26 @@
 
 <style lang="scss">
   #window-settings {
+    .bg-nav-btn {
+      min-width: 30px;
+    }
+
+    .theme-field {
+      flex: 1.4 1 0;
+      min-width: 0;
+    }
+
     .palette {
       .color {
-        margin: 2px;
         width: 20px;
         height: 20px;
+        padding: 0;
 
         border: 1px solid;
       }
 
-      input {
-        margin: 2px;
+      .palette-input {
+        width: 64px;
         height: 20px;
         line-height: 100%;
       }

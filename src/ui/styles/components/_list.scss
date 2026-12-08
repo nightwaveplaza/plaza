@@ -6,6 +6,10 @@
 
   width: 100%;
 
+  &.scroll {
+    position: relative;
+  }
+
   table {
     width: 100%;
     border: none;

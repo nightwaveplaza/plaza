@@ -1,5 +1,5 @@
 <template>
-  <win-menu class="mb-1">
+  <win-menu>
     <win-menu-action @click="open(Win.USER_PROFILE_EDIT)">
       {{ t('win.user_profile_edit.title') }}
     </win-menu-action>
@@ -11,91 +11,72 @@
     </win-menu-action>
   </win-menu>
 
-  <div class="p-2">
-    <win-panel class="p-2 mb-2">
-      <div class="row gx-0">
-        <div class="col-2 align-self-center">
-          <img src="@app/assets/img/user_card.png" alt="user" />
-        </div>
-        <div class="col ps-2">
-          <div class="username mb-1">
-            <p class="mb-0">{{ user?.username }}</p>
+  <win-window-body>
+    <win-panel padding="sm">
+      <win-row gap="sm" align="center">
+        <img src="@app/assets/img/user_card.png" alt="user" />
+        <win-stack gap="xs" grow>
+          <div class="username">
+            {{ user?.username }}
           </div>
           <div class="text-muted">
             {{ user?.email }}
           </div>
-        </div>
-      </div>
+        </win-stack>
+      </win-row>
     </win-panel>
 
-    <div class="row gx-0 mb-3">
-      <div class="col">
-        <win-group-box>
-          <template #title>
-            {{ t('win.user.statistics') }}
-          </template>
-          <template #content>
-            <table style="width: 100%">
-              <colgroup>
-                <col style="width: 75px" />
-                <col style="width: auto" />
-              </colgroup>
-              <tbody>
-                <tr>
-                  <td>
-                    <b>{{ t('win.user.likes') }}:</b>
-                  </td>
-                  <td>
-                    {{ reactions ?? '...' }}
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <b>{{ t('win.user.favorites') }}:</b>
-                  </td>
-                  <td>{{ favorites ?? '...' }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </template>
-        </win-group-box>
-      </div>
-      <div class="col ps-2">
-        <win-group-box>
-          <template #title>
-            {{ t('win.user.account') }}
-          </template>
-          <template #content>
-            <table>
-              <tbody>
-                <tr>
-                  <td>
-                    <b>{{ t('win.user.registered') }}:</b>
-                  </td>
-                </tr>
-                <tr>
-                  <td>{{ fmtDate(user?.created_at ?? 0) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </template>
-        </win-group-box>
-      </div>
-    </div>
+    <win-row gap="sm" align="stretch" equal>
+      <win-group-box :title="t('win.user.statistics')">
+        <table style="width: 100%">
+          <colgroup>
+            <col style="width: 75px" />
+            <col style="width: auto" />
+          </colgroup>
+          <tbody>
+            <tr>
+              <td>
+                <b>{{ t('win.user.likes') }}:</b>
+              </td>
+              <td>
+                {{ reactions ?? '...' }}
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <b>{{ t('win.user.favorites') }}:</b>
+              </td>
+              <td>{{ favorites ?? '...' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </win-group-box>
 
-    <div class="row justify-content-between">
-      <div class="col">
-        <win-button class="px-3" @click="openWindow(Win.USER_FAVORITES)">
-          {{ t('win.user_favorites.title') }}
-        </win-button>
-      </div>
-      <div class="col-4">
-        <win-button class="d-block" @click="closeWindow(Win.USER)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+      <win-group-box :title="t('win.user.account')">
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                <b>{{ t('win.user.registered') }}:</b>
+              </td>
+            </tr>
+            <tr>
+              <td>{{ fmtDate(user?.created_at ?? 0) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </win-group-box>
+    </win-row>
+
+    <win-actions align="between">
+      <win-button @click="openWindow(Win.USER_FAVORITES)">
+        {{ t('win.user_favorites.title') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

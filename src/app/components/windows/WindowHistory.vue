@@ -1,30 +1,20 @@
 <template>
-  <div class="flex-grow-1 h-100">
-    <div class="p-2 h-100">
-      <div class="d-flex flex-column h-100">
-        <div class="d-flex mb-1">
-          <div class="row gx-0 w-100">
-            <div v-if="history?.data" class="col">
-              <p class="mb-0">
-                {{
-                  t('win.history.showing_history', {
-                    from: fmtDay(history.date_range.from_date),
-                    to: fmtDay(history.date_range.to_date),
-                  })
-                }}
-              </p>
-            </div>
-            <div class="col-auto">
-              <p class="mb-0">
-                <a href="https://plaza.one/lastfm" target="_blank">Last.fm</a>
-              </p>
-            </div>
-          </div>
-        </div>
+  <win-window-body fill-height gap="sm">
+    <win-row justify="between">
+      <span v-if="history?.data">
+        {{
+          t('win.history.showing_history', {
+            from: fmtDay(history.date_range.from_date),
+            to: fmtDay(history.date_range.to_date),
+          })
+        }}
+      </span>
+      <span v-else />
+      <a href="https://plaza.one/lastfm" target="_blank">Last.fm</a>
+    </win-row>
 
-        <div class="d-flex flex-grow-1 align-items-stretch">
-          <div v-if="isLoading" class="content-loading" />
-          <win-list v-else scroll>
+    <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
+    <win-list v-else scroll class="win-flex-grow">
             <tr v-for="h in history?.data" :key="h.song.id">
               <td class="pe-1 py-1 show-info" @click="showSongInfo(h.song.id)">
                 <p class="mb-0">
@@ -41,40 +31,30 @@
                 </p>
               </td>
             </tr>
-          </win-list>
-        </div>
+    </win-list>
 
-        <div class="d-flex">
-          <div class="row gx-0 pt-2 w-100">
-            <div class="col">
-              <win-pagination
-                v-if="history && history?.meta.total > 0"
-                :pages="history.meta.last_page"
-                :disabled="isLoading"
-                @change="changePage"
-              />
-            </div>
-            <div class="col-auto">
-              <win-button class="px-4" @click="closeWindow(Win.HISTORY)">
-                {{ t('buttons.close') }}
-              </win-button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-pagination
+        v-if="history && history?.meta.total > 0"
+        :pages="history.meta.last_page"
+        :disabled="isLoading"
+        @change="changePage"
+      />
+      <span v-else />
+      <win-button @click="closeWindow(Win.HISTORY)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 
-  <div class="win-window__statusbar">
-    <div class="row gx-0">
-      <div class="col-auto cell pe-4 d">
-        {{ history ? t('pagination.pages', { n: history.meta.last_page }) : '...' }}
-      </div>
-      <div class="col cell">
-        {{ history ? t('pagination.songs', { n: history.meta.total }) : '...' }}
-      </div>
-    </div>
-  </div>
+  <win-status-bar>
+    <win-status-bar-cell>
+      {{ history ? t('pagination.pages', { n: history.meta.last_page }) : '...' }}
+    </win-status-bar-cell>
+    <win-status-bar-cell grow>
+      {{ history ? t('pagination.songs', { n: history.meta.total }) : '...' }}
+    </win-status-bar-cell>
+  </win-status-bar>
 </template>
 
 <script setup lang="ts">

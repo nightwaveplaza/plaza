@@ -1,38 +1,31 @@
 <template>
-  <div class="p-2">
-    <div v-if="isLoading" class="content-loading" style="min-height: 200px" />
+  <win-window-body>
+    <win-loading-overlay v-if="isLoading" :min-height="200" />
 
-    <win-memo v-if="!isLoading">
+    <win-memo v-else>
       <template v-for="article in news?.data" :key="article.id">
         <div v-if="article.text !== ''" v-html="article.text" />
-        <div v-if="article.text !== ''" class="row justify-content-between">
-          <div class="col-auto">
-            {{ article.author }}
-          </div>
-          <div class="col-auto">
-            {{ fmtDate(article.created_at) }}
-          </div>
-        </div>
+        <win-row v-if="article.text !== ''" justify="between">
+          <span>{{ article.author }}</span>
+          <span>{{ fmtDate(article.created_at) }}</span>
+        </win-row>
       </template>
     </win-memo>
 
     <!-- Buttons -->
-    <div class="row mt-2 gx-0">
-      <div class="col">
-        <win-pagination
-          v-if="news && news.meta.total > 0"
-          :pages="news.meta.last_page"
-          :disabled="isLoading"
-          @change="changePage"
-        />
-      </div>
-      <div class="col-4 ms-auto">
-        <win-button class="d-block" @click="closeWindow(Win.NEWS)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-pagination
+        v-if="news && news.meta.total > 0"
+        :pages="news.meta.last_page"
+        :disabled="isLoading"
+        @change="changePage"
+      />
+      <span v-else />
+      <win-button @click="closeWindow(Win.NEWS)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">
@@ -74,7 +67,7 @@
 
 <style lang="scss">
   #window-news {
-    .memo {
+    .win-memo {
       position: relative;
       min-height: 100px;
       font-family: monospace, monospace;

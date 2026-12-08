@@ -258,8 +258,9 @@ export function useAudioPlayer(): {
       if (currentSession !== sessionId) {
         return;
       }
-      // Stop live stream completely on OS/headset pause unless HLS media recovery paused internally
-      if (!isRecovering && state.value === PlayerState.PLAYING && !el.ended && !el.error) {
+      // Stop live stream completely on OS/headset pause, including pauses during buffering,
+      // unless HLS media recovery paused internally
+      if (!isRecovering && !el.ended && !el.error) {
         stopAudio();
         return;
       }

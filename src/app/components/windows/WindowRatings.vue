@@ -87,7 +87,7 @@
 
 <script setup lang="ts">
   import { onMounted, ref } from 'vue';
-  import type WinPagination from '@app/components/basic/WinPagination.vue';
+  import type WinPagination from '@ui/components/data/WinPagination.vue';
   import { useI18n } from 'vue-i18n';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';

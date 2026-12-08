@@ -1,4 +1,5 @@
 import type { App } from 'vue';
+import WinWindow from '@app/components/windows/WinWindow.vue';
 import WindowAbout from '@app/components/windows/WindowAbout.vue';
 import WindowAlert from '@app/components/windows/WindowAlert.vue';
 import WindowHistory from '@app/components/windows/WindowHistory.vue';
@@ -24,6 +25,7 @@ import WindowUserProfileDelete from '@app/components/windows/WindowUserProfileDe
 
 export default {
   install: (Vue: App): void => {
+    Vue.component('WinWindow', WinWindow);
     Vue.component('WindowAbout', WindowAbout);
     Vue.component('WindowAlert', WindowAlert);
     Vue.component('WindowHistory', WindowHistory);

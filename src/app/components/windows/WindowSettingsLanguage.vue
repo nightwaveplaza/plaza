@@ -48,7 +48,7 @@
   import _locales from '@locales/_locales';
   import _flags from '@locales/_flags.ts';
   import { nextTick, onMounted, ref } from 'vue';
-  import type WinList from '@app/components/basic/WinList.vue';
+  import type WinList from '@ui/components/data/WinList.vue';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { Win } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';

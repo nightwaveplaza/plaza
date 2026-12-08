@@ -6,7 +6,8 @@ import 'altcha';
 import { createApp, h } from 'vue';
 import { router } from '@app/router';
 import { i18n } from '@locales/_i18n';
-import plazaComponents from '@app/components/basic';
+import plazaUi from '@ui/index.ts';
+import { getIcon } from '@app/utils/icons.ts';
 import plazaExtraComponents from '@app/components/extra';
 import plazaPlayer from '@app/components/player';
 import plazaWindows from '@app/components/windows';
@@ -32,7 +33,7 @@ app.use(router);
 app.use(i18n);
 
 // Components
-app.use(plazaComponents);
+app.use(plazaUi, { resolveIcon: getIcon });
 app.use(plazaExtraComponents);
 app.use(plazaPlayer);
 app.use(plazaWindows);

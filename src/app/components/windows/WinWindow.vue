@@ -1,47 +1,44 @@
 <template>
-  <div
+  <win-window-frame
     v-show="!windowState.isMinimized"
     :id="'window-' + id"
-    ref="windowRef"
-    class="win-window"
+    ref="frameRef"
     :style="style"
     :class="{ 'window-alert': windowState.isAlert }"
+    :title="windowTitle"
+    :icon="windowIcon"
+    :active="isActive"
+    :fill-height="Boolean(windowState.height)"
+    :show-minimize="showMinimizeButton"
+    :show-maximize="showMaximizeButton"
+    :show-close="showCloseButton"
     @mousedown="pullUp"
+    @header-pointerdown="handleDragStart"
+    @minimize="minimize"
+    @maximize="toggleFullScreen"
+    @close="close"
   >
-    <div class="inner" :class="{ 'd-flex flex-column h-100': windowState.height }">
-      <div
-        class="win-window__header"
-        :class="{ inactive: !isActive }"
-        @pointerdown.stop="handleDragStart"
-      >
-        <img :src="windowIcon.src" :srcset="windowIcon.srcset" width="16" height="16" alt="icon" />
-        {{ windowTitle }}
-        <div v-if="windowState.headerButtons?.length !== 0" class="buttons">
-          <win-button v-if="showMinimizeButton" class="button-minimize" @click="minimize">
-            <span />
-          </win-button>
-          <win-button v-if="showMaximizeButton" class="button-maximize" @click="toggleFullScreen">
-            <span />
-          </win-button>
-          <win-button v-if="showCloseButton" class="button-close" @click="close">
-            <span />
-          </win-button>
-        </div>
-      </div>
-
-      <component :is="props.component" />
-    </div>
-  </div>
+    <component :is="props.component" />
+  </win-window-frame>
 </template>
 
 <script setup lang="ts">
-  import { computed, type CSSProperties, onMounted, provide, type Ref, ref, toRef } from 'vue';
+  import {
+    computed,
+    type CSSProperties,
+    onMounted,
+    provide,
+    type Ref,
+    ref,
+    toRef,
+    watch,
+  } from 'vue';
+  import type WinWindowFrame from '@ui/components/layout/WinWindowFrame.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useDraggableWindow } from '@app/composables/useDraggableWindow.ts';
   import { useI18n } from 'vue-i18n';
   import { WindowHeaderButtons, type WindowState } from '@app/types';
   import { getWindowIcon } from '@app/utils/icons';
-
   import { useFullscreen } from '@app/composables/useFullscreen.ts';
   import { useEventListener } from '@vueuse/core';
 
@@ -64,7 +61,17 @@
 
   provide('windowId', toRef(props, 'id'));
 
-  const windowRef = ref<HTMLDivElement | null>(null);
+  const frameRef = ref<InstanceType<typeof WinWindowFrame> | null>(null);
+  const windowRef = ref<HTMLElement | null>(null);
+
+  watch(
+    () => frameRef.value?.rootEl ?? null,
+    el => {
+      windowRef.value = el;
+    },
+    { flush: 'sync' },
+  );
+
   const { handleDragStart } = useDraggableWindow(windowRef, props.id);
 
   const windowState: Ref<WindowState> = computed(() => {

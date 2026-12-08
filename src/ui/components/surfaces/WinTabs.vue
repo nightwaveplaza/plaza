@@ -1,7 +1,7 @@
 <template>
   <div class="win-tabs">
     <div>
-      <win-button
+      <WinButton
         v-for="tab in tabs"
         :key="tab.name"
         class="win-tabs__button"
@@ -9,7 +9,7 @@
         @click="activeTab = tab.name"
       >
         {{ tab.label }}
-      </win-button>
+      </WinButton>
     </div>
     <div>
       <slot />
@@ -17,24 +17,25 @@
   </div>
 </template>
 
-<script setup>
-  import { ref, provide } from 'vue';
+<script setup lang="ts">
+  import { provide, ref } from 'vue';
+  import WinButton from '@ui/components/forms/WinButton.vue';
+  import { WIN_TABS_KEY, type WinTabItem } from '@ui/types.ts';
 
-  const tabs = ref([]);
+  const tabs = ref<WinTabItem[]>([]);
+  const activeTab = ref<string | null>(null);
 
-  const activeTab = ref(null);
+  function registerTab(tab: WinTabItem): void {
+    if (tabs.value.some(t => t.name === tab.name)) return;
 
-  function registerTab({ name, label }) {
-    if (tabs.value.some(t => t.name === name)) return;
-
-    tabs.value.push({ name, label });
+    tabs.value.push(tab);
 
     if (!activeTab.value) {
-      activeTab.value = name;
+      activeTab.value = tab.name;
     }
   }
 
-  function unregisterTab(name) {
+  function unregisterTab(name: string): void {
     tabs.value = tabs.value.filter(t => t.name !== name);
 
     if (activeTab.value === name) {
@@ -42,7 +43,7 @@
     }
   }
 
-  provide('winTabs', {
+  provide(WIN_TABS_KEY, {
     activeTab,
     registerTab,
     unregisterTab,

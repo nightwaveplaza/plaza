@@ -1,7 +1,7 @@
 <template>
   <div class="row gx-0 pagination">
     <div v-if="activePage > 1" class="col-4 pe-1">
-      <win-button
+      <WinButton
         class="d-block"
         :disabled="props.disabled"
         icon="left_arrow"
@@ -15,12 +15,12 @@
         type="number"
         class="d-block"
         :readonly="props.disabled"
-        @keydown="useNumberOnly"
+        @keydown="allowNumbersOnly"
         @change="applyInput"
       />
     </div>
     <div v-if="pages > 1 && activePage < pages" class="col-4 ps-1">
-      <win-button
+      <WinButton
         class="d-block"
         :disabled="props.disabled"
         icon="right_arrow"
@@ -32,7 +32,8 @@
 
 <script setup lang="ts">
   import { ref } from 'vue';
-  import { useNumberOnly } from '@app/utils/helpers.ts';
+  import WinButton from '@ui/components/forms/WinButton.vue';
+  import { allowNumbersOnly } from '@ui/utils/keyboard.ts';
 
   const props = withDefaults(
     defineProps<{
@@ -45,7 +46,9 @@
     },
   );
 
-  const emit = defineEmits(['change']);
+  const emit = defineEmits<{
+    change: [page: number];
+  }>();
 
   const page = ref(1);
   const activePage = ref(1);

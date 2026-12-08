@@ -1,4 +1,4 @@
-import type { InjectionKey } from 'vue';
+import type { InjectionKey, Ref } from 'vue';
 
 export interface UiIcon {
   src: string;
@@ -18,4 +18,16 @@ export interface PlazaUiOptions {
   resolveIcon?: UiIconResolver;
 }
 
+export interface WinTabItem {
+  name: string;
+  label: string;
+}
+
+export interface WinTabsContext {
+  activeTab: Ref<string | null>;
+  registerTab: (tab: WinTabItem) => void;
+  unregisterTab: (name: string) => void;
+}
+
 export const UI_ICON_RESOLVER_KEY: InjectionKey<UiIconResolver> = Symbol('plaza-ui:icon-resolver');
+export const WIN_TABS_KEY: InjectionKey<WinTabsContext> = Symbol('plaza-ui:tabs');

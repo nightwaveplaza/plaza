@@ -7,7 +7,7 @@ export interface UiIcon {
 
 export type UiIconResolver = (name: string) => UiIcon | undefined;
 
-export type UiSpacing = 'none' | 'xs' | 'sm' | 'md' | 'lg';
+export type UiSpacing = 'none' | 'xs' | 'sm' | 'md';
 
 export interface UiSelectOption<T extends string | number = string> {
   value: T;

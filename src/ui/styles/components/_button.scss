@@ -44,7 +44,7 @@
     color: var(--color-disabled);
     text-shadow: 1px 1px white;
 
-    &__icon {
+    .win-button__icon {
       opacity: 0.5;
       filter: grayscale(100%);
     }

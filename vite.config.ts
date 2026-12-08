@@ -50,7 +50,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
             if (id.includes('node_modules')) {
               return 'vendor';
             }
-            if (id.includes('src/ui/styles') || id.includes('app/styles/ui')) {
+            if (id.includes('src/ui/styles')) {
               return 'ui';
             }
             if (id.includes('app/styles/app')) {

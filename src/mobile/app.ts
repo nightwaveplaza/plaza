@@ -1,5 +1,5 @@
 import '@mobile/styles/dist.scss';
-import '@app/styles/ui/ui.scss';
+import '@ui/styles/ui.scss';
 import '@mobile/styles/app.scss';
 
 import 'altcha';

@@ -10,15 +10,15 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends string | number = string">
   import type { UiSelectOption } from '@ui/types.ts';
 
-  const model = defineModel<string | number>();
+  const model = defineModel<T>();
 
   withDefaults(
     defineProps<{
       id?: string;
-      options?: UiSelectOption<string | number>[];
+      options?: UiSelectOption<T>[];
       disabled?: boolean;
     }>(),
     {

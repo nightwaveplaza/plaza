@@ -1,36 +1,30 @@
 <template>
-  <div class="p-2">
-    <div class="row mb-3">
-      <div class="col-3 pe-1 align-self-center text-center">
-        <img src="@app/assets/img/keys-5.png" alt="keys" />
-      </div>
-      <div class="col">
-        <p class="mb-2">{{ t('win.user_reset.instruction') }}</p>
-        <label for="email" class="mb-1">{{ t('fields.email') }}:</label>
-        <input id="email" v-model="fields.email" class="d-block m-0" tabindex="4" type="email" />
-      </div>
-    </div>
+  <win-window-body>
+    <win-row gap="md" align="center">
+      <img class="img-keys" src="@app/assets/img/keys-5.png" alt="keys" />
+      <win-stack gap="sm" grow>
+        <p class="mb-0">{{ t('win.user_reset.instruction') }}</p>
+        <win-field :label="`${t('fields.email')}:`" for-id="email">
+          <win-input id="email" v-model="fields.email" tabindex="4" type="email" />
+        </win-field>
+      </win-stack>
+    </win-row>
 
-    <win-captcha v-model="fields.captcha_response" class="mb-3" />
+    <win-captcha v-model="fields.captcha_response" />
 
-    <!-- Buttons -->
-    <div class="row gx-0 justify-content-between">
-      <div class="col-6">
-        <win-button
-          :disabled="isLoading || fields.captcha_response === ''"
-          class="d-block fw-bold"
-          @click="reset"
-        >
-          {{ t('win.user_login.btn_reset') }}
-        </win-button>
-      </div>
-      <div class="col-4">
-        <win-button class="d-block" @click="closeWindow(Win.USER_RESET)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-button
+        primary
+        :disabled="isLoading || fields.captcha_response === ''"
+        @click="reset"
+      >
+        {{ t('win.user_login.btn_reset') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER_RESET)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">
@@ -67,3 +61,11 @@
       });
   }
 </script>
+
+<style lang="scss">
+  #window-user-reset {
+    .img-keys {
+      flex-shrink: 0;
+    }
+  }
+</style>

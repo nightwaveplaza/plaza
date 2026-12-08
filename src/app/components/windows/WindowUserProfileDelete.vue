@@ -1,38 +1,34 @@
 <template>
-  <div class="p-2">
-    <win-memo class="mb-2">
+  <win-window-body>
+    <win-memo>
       <p>
         <b>{{ t('win.user_profile_delete.warn1') }}</b>
       </p>
       <p>{{ t('win.user_profile_delete.warn2') }}</p>
       <p>{{ t('win.user_profile_delete.warn3') }}</p>
       <p>{{ t('win.user_profile_delete.warn4') }}</p>
-      <p>{{ t('win.user_profile_delete.warn5') }}</p>
+      <p class="mb-0">{{ t('win.user_profile_delete.warn5') }}</p>
     </win-memo>
 
-    <win-checkbox v-model="deleteConfirm" class="mb-3">
+    <win-checkbox v-model="deleteConfirm">
       {{ t('win.user_profile_delete.understand') }}
     </win-checkbox>
 
-    <win-panel class="mb-3">
-      <label for="password" class="mb-1">{{ t('fields.current_password') }}:</label>
-      <input id="password" v-model="fields.current_password" class="d-block" type="password" />
+    <win-panel>
+      <win-field :label="`${t('fields.current_password')}:`" for-id="password">
+        <win-input id="password" v-model="fields.current_password" type="password" />
+      </win-field>
     </win-panel>
 
-    <!-- Buttons -->
-    <div class="row mt-3 gx-0 justify-content-between">
-      <div class="col-6">
-        <win-button :disabled="isLoading" class="d-block fw-bold" @click="deleteAccount">
-          {{ t('win.user_profile_delete.title') }}
-        </win-button>
-      </div>
-      <div class="col-4">
-        <win-button class="d-block" @click="closeWindow(Win.USER_PROFILE_DELETE)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-button primary :disabled="isLoading" @click="deleteAccount">
+        {{ t('win.user_profile_delete.title') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER_PROFILE_DELETE)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

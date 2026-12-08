@@ -1,36 +1,28 @@
 <template>
-  <div class="py-2 px-2">
-    <win-panel class="mb-3">
-      <!-- Current password -->
-      <label for="current_password" class="mb-1">{{ t('fields.current_password') }}:</label>
-      <input
-        id="current_password"
-        v-model="fields.current_password"
-        class="d-block mb-2"
-        type="password"
-      />
-      <!-- New password password -->
-      <label for="password" class="mb-1">{{ t('fields.new_password') }}:</label>
-      <input id="password" v-model="fields.password" class="d-block mb-2" type="password" />
-      <!-- Repeat password -->
-      <label for="password_repeat" class="mb-1">{{ t('fields.repeat_password') }}:</label>
-      <input id="password_repeat" v-model="passwordRepeat" class="d-block" type="password" />
+  <win-window-body>
+    <win-panel>
+      <win-stack gap="sm">
+        <win-field :label="`${t('fields.current_password')}:`" for-id="current_password">
+          <win-input id="current_password" v-model="fields.current_password" type="password" />
+        </win-field>
+        <win-field :label="`${t('fields.new_password')}:`" for-id="password">
+          <win-input id="password" v-model="fields.password" type="password" />
+        </win-field>
+        <win-field :label="`${t('fields.repeat_password')}:`" for-id="password_repeat">
+          <win-input id="password_repeat" v-model="passwordRepeat" type="password" />
+        </win-field>
+      </win-stack>
     </win-panel>
 
-    <!-- Buttons -->
-    <div class="row mt-2 gx-0 justify-content-between">
-      <div class="col-6">
-        <win-button class="d-block fw-bold" :disabled="isLoading" @click="change">
-          {{ t('buttons.change') }}
-        </win-button>
-      </div>
-      <div class="col-4">
-        <win-button class="d-block" @click="closeWindow(Win.USER_PASSWORD)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-button primary :disabled="isLoading" @click="change">
+        {{ t('buttons.change') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER_PASSWORD)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

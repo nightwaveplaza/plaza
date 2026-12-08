@@ -5,42 +5,33 @@
     </win-menu-action>
   </win-menu>
 
-  <div class="py-2 px-2">
-    <win-group-box class="mb-3">
-      <template #title>
-        {{ t('fields.user_details') }}
-      </template>
-      <template #content>
-        <!-- Username -->
-        <label for="username" class="mb-1">{{ t('fields.username') }}:</label>
-        <input id="username" v-model="fields.username" class="d-block mb-2" type="text" />
-
-        <!-- Email -->
-        <label for="email" class="mb-1">{{ t('fields.email') }}:</label>
-        <input id="email" v-model="fields.email" class="d-block" type="email" />
-      </template>
+  <win-window-body>
+    <win-group-box :title="t('fields.user_details')">
+      <win-stack gap="sm">
+        <win-field :label="`${t('fields.username')}:`" for-id="username">
+          <win-input id="username" v-model="fields.username" type="text" />
+        </win-field>
+        <win-field :label="`${t('fields.email')}:`" for-id="email">
+          <win-input id="email" v-model="fields.email" type="email" />
+        </win-field>
+      </win-stack>
     </win-group-box>
 
-    <win-panel class="mb-3">
-      <!-- Current password -->
-      <label for="password" class="mb-1">{{ t('fields.current_password') }}:</label>
-      <input id="password" v-model="fields.current_password" class="d-block" type="password" />
+    <win-panel>
+      <win-field :label="`${t('fields.current_password')}:`" for-id="password">
+        <win-input id="password" v-model="fields.current_password" type="password" />
+      </win-field>
     </win-panel>
 
-    <!-- Buttons -->
-    <div class="row mt-3 gx-0 justify-content-between">
-      <div class="col-6">
-        <win-button :disabled="isLoading" class="d-block fw-bold" @click="update">
-          {{ t('buttons.save') }}
-        </win-button>
-      </div>
-      <div class="col-4">
-        <win-button class="d-block" @click="closeWindow(Win.USER_PROFILE_EDIT)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+    <win-actions align="between">
+      <win-button primary :disabled="isLoading" @click="update">
+        {{ t('buttons.save') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER_PROFILE_EDIT)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

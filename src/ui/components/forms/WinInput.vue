@@ -16,11 +16,11 @@
   />
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends string | number = string">
   import { ref } from 'vue';
   import { allowNumbersOnly } from '@ui/utils/keyboard.ts';
 
-  const model = defineModel<string | number>();
+  const model = defineModel<T>();
 
   const props = withDefaults(
     defineProps<{

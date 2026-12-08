@@ -452,7 +452,15 @@ export function useAudioPlayer(): {
     }
 
     const actions: Array<[MediaSessionAction, MediaSessionActionHandler]> = [
-      ['play', playAudio],
+      // Headsets and playerctl may send play while the stream is already active
+      [
+        'play',
+        () => {
+          if (state.value === PlayerState.IDLE) {
+            playAudio();
+          }
+        },
+      ],
       ['pause', stopAudio],
       ['stop', stopAudio],
     ];

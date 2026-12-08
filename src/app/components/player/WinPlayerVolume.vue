@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import noUiSlider from 'nouislider'
 import type { API as noUiSliderAPI } from 'nouislider'
 
@@ -59,6 +59,11 @@ let sliderInstance: noUiSliderAPI | null = null
 // When component mounts, create slider
 onMounted(() => {
   createSlider()
+})
+
+onUnmounted(() => {
+  sliderInstance?.destroy()
+  sliderInstance = null
 })
 
 // If the parent's volume prop changes, update the slider value.

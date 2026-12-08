@@ -243,13 +243,6 @@ export function useAudioPlayer(): {
       }
     };
 
-    const onPlay = (): void => {
-      if (currentSession !== sessionId) {
-        return;
-      }
-      setMediaSessionState('playing');
-    };
-
     const onPlaying = (): void => {
       markPlaybackStarted();
     };
@@ -300,7 +293,6 @@ export function useAudioPlayer(): {
       }
     };
 
-    el.addEventListener('play', onPlay);
     el.addEventListener('playing', onPlaying);
     el.addEventListener('pause', onPause);
     el.addEventListener('waiting', onStalled);
@@ -310,7 +302,6 @@ export function useAudioPlayer(): {
     el.addEventListener('error', onError);
 
     detachAudioListeners = () => {
-      el.removeEventListener('play', onPlay);
       el.removeEventListener('playing', onPlaying);
       el.removeEventListener('pause', onPause);
       el.removeEventListener('waiting', onStalled);
@@ -332,9 +323,6 @@ export function useAudioPlayer(): {
       hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
         if (currentSession !== sessionId || hls !== hlsInstance) {
           return;
-        }
-        if (lowQuality.value) {
-          hlsInstance.currentLevel = 0;
         }
         attemptPlay(currentSession, el, markPlaybackStarted);
       });
@@ -402,10 +390,10 @@ export function useAudioPlayer(): {
     lastMediaRecoveryAt = 0;
     isRecovering = false;
 
-    cleanupStream();
     sleepTime.value = 0;
     state.value = PlayerState.LOADING;
 
+    // Runs synchronously inside the click so AudioContext is not left suspended
     prepareVisual();
     attachOnlineListener();
     startStream(currentSession);
@@ -482,7 +470,10 @@ export function useAudioPlayer(): {
   }
 
   function updateMediaSessionPosition(): void {
-    if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') {
+    if (
+      !('mediaSession' in navigator) ||
+      typeof navigator.mediaSession.setPositionState !== 'function'
+    ) {
       return;
     }
     if (song.length <= 0) {

@@ -50,12 +50,15 @@ function visualize(): void {
   canvasContext.clearRect(0, 0, canvasWidth, canvasHeight);
   analyser.getByteFrequencyData(frequencyData);
 
-  const width = Math.ceil(canvasWidth / visualBars);
+  // Fractional width keeps the whole spectrum inside the canvas
+  const width = canvasWidth / visualBars;
   canvasContext.fillStyle = VISUAL_BARS;
 
   for (let i = 0; i < visualBars; i++) {
     const height = Math.ceil((canvasHeight * (frequencyData[i] ?? 0)) / 255);
-    canvasContext.fillRect(i * width, canvasHeight - height, width, height);
+    const x = Math.floor(i * width);
+    const barWidth = Math.max(1, Math.floor((i + 1) * width) - x);
+    canvasContext.fillRect(x, canvasHeight - height, barWidth, height);
   }
 }
 

@@ -162,15 +162,23 @@
     if (isPlaying.value) {
       stop();
     } else {
-      audio.value!.volume = getVolume();
-      audio.value!.play();
+      audio.value.volume = getVolume();
+      audio.value.play().catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+        isPlaying.value = false;
+      });
     }
   }
 
   function stop(): void {
     isPlaying.value = false;
-    audio.value!.pause();
-    audio.value!.currentTime = 0;
+    if (!audio.value) {
+      return;
+    }
+    audio.value.pause();
+    audio.value.currentTime = 0;
   }
 
   function onPlay(): void {
@@ -192,8 +200,11 @@
   });
 
   onBeforeUnmount(() => {
-    if (isPlaying.value) {
-      stop();
+    isPlaying.value = false;
+    if (audio.value) {
+      audio.value.pause();
+      audio.value.removeAttribute('src');
+      audio.value.load();
       audio.value = undefined;
     }
   });

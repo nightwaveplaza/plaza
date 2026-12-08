@@ -1,105 +1,105 @@
 <template>
-  <div class="p-2">
-    <div class="row gx-0">
-      <div class="col-sm-4 d-none d-sm-block">
-        <img alt="register" class="img-register" src="@app/assets/img/register.png" />
-      </div>
+  <win-window-body>
+    <win-row gap="md" align="stretch">
+      <img
+        alt="register"
+        class="img-register d-none d-sm-block"
+        src="@app/assets/img/register.png"
+      />
 
-      <div class="col-12 col-sm-8 d-flex flex-column">
-        <div class="d-flex flex-grow-1 flex-column mb-fix">
-          <p class="lead">{{ t('win.user_register.user_information') }}:</p>
-          <p class="mt-1 mb-2">
-            {{ t('win.user_register.please_fill') }}
-          </p>
+      <win-stack gap="sm" grow>
+        <win-stack gap="md" grow>
+          <win-stack gap="xs">
+            <p class="lead mb-0">{{ t('win.user_register.user_information') }}:</p>
+            <p class="mb-0">
+              {{ t('win.user_register.please_fill') }}
+            </p>
+          </win-stack>
 
-          <!-- Username -->
-          <div class="row gx-0 mb-2">
-            <div class="col-5 align-self-center">
-              <label for="register-username">{{ t('fields.username') }}:</label>
-            </div>
-            <div class="col-7">
-              <input
+          <win-stack gap="sm">
+            <win-field
+              :label="`${t('fields.username')}:`"
+              for-id="register-username"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
                 id="register-username"
                 v-model="fields.username"
-                class="d-block m-0"
                 tabindex="1"
                 type="text"
               />
-            </div>
-          </div>
+            </win-field>
 
-          <!-- Password -->
-          <div class="row gx-0 mb-2">
-            <div class="col-5 align-self-center">
-              <label for="register-password">{{ t('fields.password') }}:</label>
-            </div>
-            <div class="col-7">
-              <input
+            <win-field
+              :label="`${t('fields.password')}:`"
+              for-id="register-password"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
                 id="register-password"
                 v-model="fields.password"
-                class="d-block m-0"
                 tabindex="2"
                 type="password"
               />
-            </div>
-          </div>
+            </win-field>
 
-          <!-- Password repeat -->
-          <div class="row gx-0 mb-2">
-            <div class="col-5 align-self-center">
-              <label for="register-password-repeat">{{ t('fields.repeat_password') }}:</label>
-            </div>
-            <div class="col-7">
-              <input
+            <win-field
+              :label="`${t('fields.repeat_password')}:`"
+              for-id="register-password-repeat"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
                 id="register-password-repeat"
                 v-model="passwordR"
-                class="d-block m-0"
                 tabindex="3"
                 type="password"
               />
-            </div>
-          </div>
+            </win-field>
 
-          <!-- Email -->
-          <div class="row gx-0 mb-2">
-            <div class="col-5 align-self-center">
-              <label for="register-email">{{ t('fields.email') }}:</label>
-            </div>
-            <div class="col-7">
-              <input
+            <win-field
+              :label="`${t('fields.email')}:`"
+              for-id="register-email"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
                 id="register-email"
                 v-model="fields.email"
-                class="d-block m-0"
                 tabindex="4"
                 type="email"
               />
-            </div>
-          </div>
-        </div>
+            </win-field>
+          </win-stack>
 
-        <win-captcha v-model="fields.captcha_response" class="mb-1" />
+          <win-captcha v-model="fields.captcha_response" />
+        </win-stack>
 
-        <div class="d-flex flex-grow-0">
-          <div class="row gx-0 mt-2 justify-content-between flex-grow-1 mb-fix">
-            <div class="col-auto">
-              <win-button
-                class="d-block fw-bold px-3"
-                :disabled="isLoading || fields.captcha_response === ''"
-                @click="register"
-              >
-                {{ t('win.user_register.btn_register') }}
-              </win-button>
-            </div>
-            <div class="col-auto">
-              <win-button class="d-block px-3" @click="closeWindow(Win.USER_REGISTER)">
-                {{ t('buttons.cancel') }}
-              </win-button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+        <win-actions align="end">
+          <win-button
+            primary
+            :disabled="isLoading || fields.captcha_response === ''"
+            @click="register"
+          >
+            {{ t('win.user_register.btn_register') }}
+          </win-button>
+          <win-button @click="closeWindow(Win.USER_REGISTER)">
+            {{ t('buttons.cancel') }}
+          </win-button>
+        </win-actions>
+      </win-stack>
+    </win-row>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">
@@ -180,28 +180,13 @@
       margin-top: 2px;
       width: 120px;
       height: auto;
-      max-width: 100%;
-    }
-
-    button {
-      margin-bottom: 2px;
+      flex-shrink: 0;
+      align-self: flex-start;
     }
 
     p.lead {
       font-size: 14px !important;
       font-weight: 700;
-    }
-
-    .img-captcha {
-      width: 100%;
-      height: auto;
-    }
-
-    label[for='register-username']::first-letter,
-    label[for='register-password']::first-letter,
-    label[for='register-password-repeat']::first-letter,
-    label[for='register-email']::first-letter {
-      text-decoration: underline;
     }
   }
 </style>

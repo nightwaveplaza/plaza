@@ -1,34 +1,32 @@
 <template>
-  <div class="p-3">
-    <win-panel class="mb-3 text-center px-2 py-3">
-      <template v-if="data === null">
-        <p class="mb-2">
+  <win-window-body>
+    <win-panel class="text-center">
+      <win-stack v-if="data === null" gap="sm" align="center">
+        <p class="mb-0">
           {{ t('win.user_favorites_export.description') }}
         </p>
-        <win-button v-if="!isLoading" class="px-3 mt-2" @click="startExport">
+        <win-button v-if="!isLoading" @click="startExport">
           {{ t('win.user_favorites_export.btn_export') }}
         </win-button>
-        <template v-else>
-          <img class="mt-1" src="@app/assets/img/hourglass.gif" style="width: 32px" alt="" />
-        </template>
-      </template>
+        <img v-else src="@app/assets/img/hourglass.gif" style="width: 32px" alt="" />
+      </win-stack>
 
-      <template v-if="!isLoading && data">
-        <p class="mb-2">
+      <win-stack v-if="!isLoading && data" gap="sm" align="center">
+        <p class="mb-0">
           {{ t('win.user_favorites_export.success') }}
         </p>
         <a :href="data.link" target="_blank">
           {{ t('win.user_favorites_export.btn_download') }}
         </a>
-      </template>
+      </win-stack>
     </win-panel>
 
-    <div class="text-center">
-      <win-button class="px-3 mx-auto" @click="closeWindow(Win.USER_FAVORITES_EXPORT)">
+    <win-actions align="center">
+      <win-button @click="closeWindow(Win.USER_FAVORITES_EXPORT)">
         {{ t('buttons.close') }}
       </win-button>
-    </div>
-  </div>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

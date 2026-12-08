@@ -1,10 +1,11 @@
 import '@mobile/styles/dist.scss';
-import '@app/styles/ui/ui.scss';
+import '@ui/styles/ui.scss';
 import '@mobile/styles/app.scss';
 
 import 'altcha';
 import { createApp, h } from 'vue';
-import plazaComponents from '@app/components/basic';
+import plazaUi from '@ui/index.ts';
+import { getIcon } from '@app/utils/icons.ts';
 import plazaExtraComponents from '@app/components/extra';
 import plazaPlayer from '@app/components/player';
 import plazaWindows from '@app/components/windows';
@@ -29,7 +30,7 @@ if ('ontouchstart' in document.documentElement) {
 
 app.use(i18n);
 
-app.use(plazaComponents);
+app.use(plazaUi, { resolveIcon: getIcon });
 app.use(plazaExtraComponents);
 app.use(plazaPlayer);
 app.use(plazaWindows);

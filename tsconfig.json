@@ -34,6 +34,9 @@
       ],
       "@locales/*": [
         "./src/locales/*"
+      ],
+      "@ui/*": [
+        "./src/ui/*"
       ]
     },
     /* Linting */

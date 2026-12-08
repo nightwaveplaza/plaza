@@ -29,12 +29,12 @@ yarn preview        # Preview a production build
 
 Set the target via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_APP`, `VITE_BUILD_PATH`. `import.meta.env.VITE_APP` is checked at runtime by `isMobile()` in `src/app/utils/helpers.ts` — use this helper to branch web vs. mobile behavior.
 
-**Path aliases** (both Vite and tsconfig): `@app/*` → `src/app/*`, `@mobile/*` → `src/mobile/*`, `@locales/*` → `src/locales/*`. `hls.js` is aliased to its light build.
+**Path aliases** (both Vite and tsconfig): `@ui/*` → `src/ui/*`, `@app/*` → `src/app/*`, `@mobile/*` → `src/mobile/*`, `@locales/*` → `src/locales/*`. `hls.js` is aliased to its light build.
 
 ## Architecture
 
-### Two entry points, shared components
-`src/app/app.ts` and `src/mobile/app.ts` both create the Vue app and register the four component plugin bundles from `src/app/components/{basic,extra,player,windows}` (each folder's `index.ts` is a Vue plugin registering its components globally). Do not manually import globally registered components inside `.vue` files. The web entry also installs `vue-router`; mobile does not. Both mount `<App>` (from `src/app/views/App.vue` or `src/mobile/App.vue`).
+### Two entry points, shared components & `@ui` UI kit
+`src/app/app.ts` and `src/mobile/app.ts` both create the Vue app, install the internal Windows 95/98 UI kit plugin (`plazaUi` from `@ui/index.ts`, configured with `{ resolveIcon: getIcon }` to decouple icon resolution), and register the component plugin bundles from `src/app/components/{extra,player,windows}` (each folder's `index.ts` is a Vue plugin registering its components globally). Do not manually import globally registered components inside `.vue` files (except `import type` for component refs). `src/ui/` must remain independent of app code — ESLint forbids `@app/*`, `@mobile/*`, and `@locales/*` imports inside `src/ui/**`. The web entry also installs `vue-router`; mobile does not. Both mount `<App>` (from `src/app/views/App.vue` or `src/mobile/App.vue`).
 
 ### State management: composables as singletons
 There is **no Vuex or Pinia**. Shared state uses module-level `ref`s declared at the top of composable files in `src/app/composables/` — because ES modules are singletons, every caller of `useWindows()`, `useAuth()`, `useNowPlayingStatus()`, `useAppSettings()`, etc. shares the same reactive state. When adding cross-component state, follow this pattern (declare reactive state outside the exported composable function).
@@ -62,12 +62,28 @@ Uses `vue-i18n` with locales in `src/locales/*.json` managed via **Crowdin** (`c
 ### Nginx routes generation
 `scripts/generate-nginx-routes.mjs` (run via `yarn nginx-routes` during Docker build) parses `src/app/router/routes.ts` and emits `dist/generated-routes.conf` (`map $uri$spa_match`) so nginx knows which paths are SPA routes. New web routes added to `routes.ts` are picked up automatically at container build time.
 
+## UI Design Guidelines (Windows 95/98)
+
+Nightwave Plaza strictly emulates **Windows 95/98** following Microsoft's *The Windows Interface Guidelines for Software Design* — it is NOT a modern web UI.
+
+- **Warn before deviating:** Never silently apply layout, spacing, or component choices that conflict with Microsoft's Windows 95/98 design guidelines. If a proposed change or user request deviates from those guidelines, warn the user first and ask before applying it.
+- **Dialog spacing (96 DPI, Tahoma 11px):**
+  - Outer dialog margins, spacing between unrelated groups, and gap before footer buttons: 7 DLU (`--win-space-md: 10px`).
+  - Related controls and buttons within a group: 4 DLU (`--win-space-sm: 6px`).
+  - Label above its control: 3 DLU (`--win-space-xs: 4px`).
+  - Separation between form fields and right-stacked command buttons: ~10 DLU (`14–16px`).
+- **Controls & dialogs:**
+  - Standard command button: 50×14 DLU (`min-width: 75px`, single-line ~23px height with `white-space: nowrap`, never wrapped or crushed by sibling inputs).
+  - Inputs: single-line, proportioned to expected content (do not stretch edge-to-edge across wide dialogs or press them against adjacent button columns).
+  - Wizards: action buttons stay pinned to the bottom edge of the dialog.
+  - Message boxes: 32×32 icon cleanly separated (~12px) from message text, centered OK button below.
+
 ## Conventions
 
 - **Vue components:** Use `<script setup lang="ts">` with typed `defineProps<...>()` and `defineEmits<...>()`. Follow the existing tag order and formatting enforced by Prettier (`.prettierrc`) and ESLint.
-- **No relative import paths:** Always use `@app`, `@mobile`, or `@locales` aliases (enforced by ESLint). Keep explicit `.ts` / `.vue` extensions on imports (`allowImportingTsExtensions` is enabled).
+- **No relative import paths:** Always use `@ui`, `@app`, `@mobile`, or `@locales` aliases (enforced by ESLint). Keep explicit `.ts` / `.vue` extensions on imports (`allowImportingTsExtensions` is enabled).
 - **Unused variables:** Prefix intentionally unused function arguments with `_`.
-- **Styles:** SCSS lives under `src/app/styles` and `src/mobile/styles` (`ui/` holds retro Windows widget styles).
+- **Styles:** Retro Windows 95/98 widget styles, spacing tokens (`_tokens.scss`), and themes live under `src/ui/styles/`; app- and mobile-specific SCSS lives under `src/app/styles` and `src/mobile/styles`.
 
 ### Comments
 - Comment only non-obvious logic — do not comment self-explanatory code.

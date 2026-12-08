@@ -1,0 +1,67 @@
+@import "../mixins";
+
+.select, .win-select {
+  @include d3-content;
+
+  cursor: pointer;
+  padding: 1px;
+  position: relative;
+  line-height: 110%;
+
+  &:after {
+    @include d3-window;
+    cursor: pointer;
+    content: ' ';
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    bottom: 1px;
+    width: 18px;
+    pointer-events: none;
+    background-image: var(--select-dropdown-icon);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    vertical-align: top;
+    box-sizing: border-box;
+    cursor: pointer;
+    margin: 0;
+    padding: 0 20px 0 3px;
+    height: 18px;
+    min-height: 0;
+    font-size: 11px;
+    line-height: 18px;
+    border: 0;
+    width: 100%;
+    color: var(--color);
+    background-color: var(--input-bg);
+
+    &:focus {
+      outline: 0;
+    }
+
+    &::-ms-expand {
+      display: none;
+    }
+
+    &::picker-icon {
+      display: none;
+    }
+  }
+
+  &--disabled {
+    cursor: default;
+    background-color: var(--button-bg);
+
+    select {
+      cursor: default;
+      color: var(--color-disabled);
+      background-color: var(--button-bg);
+    }
+  }
+}

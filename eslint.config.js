@@ -41,5 +41,21 @@ export default typescriptEslint.config(
 
     },
   },
+  {
+    files: ['src/ui/**/*.{ts,vue}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@app/*', '@app', '@mobile/*', '@mobile', '@locales/*', '@locales'],
+              message: 'src/ui must not depend on @app, @mobile, or @locales.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   eslintConfigPrettier,
 )

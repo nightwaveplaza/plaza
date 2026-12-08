@@ -1,0 +1,157 @@
+@import "../variables";
+
+.win-pad {
+  &--none {
+    padding: 0;
+  }
+
+  &--xs {
+    padding: var(--win-space-xs);
+  }
+
+  &--sm {
+    padding: var(--win-space-sm);
+  }
+
+  &--md {
+    padding: var(--win-space-md);
+  }
+}
+
+.win-gap {
+  &--none {
+    gap: 0;
+  }
+
+  &--xs {
+    gap: var(--win-space-xs);
+  }
+
+  &--sm {
+    gap: var(--win-space-sm);
+  }
+
+  &--md {
+    gap: var(--win-space-md);
+  }
+}
+
+.win-align {
+  &--stretch {
+    align-items: stretch;
+  }
+
+  &--start {
+    align-items: flex-start;
+  }
+
+  &--center {
+    align-items: center;
+  }
+
+  &--end {
+    align-items: flex-end;
+  }
+}
+
+.win-justify {
+  &--start {
+    justify-content: flex-start;
+  }
+
+  &--center {
+    justify-content: center;
+  }
+
+  &--end {
+    justify-content: flex-end;
+  }
+
+  &--between {
+    justify-content: space-between;
+  }
+}
+
+.win-flex-grow {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.win-window-body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  &--fill {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.win-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.win-row {
+  display: flex;
+  flex-direction: row;
+
+  > .win-button {
+    flex-shrink: 0;
+  }
+
+  > .win-flex-grow {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  &--equal > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  &--stack-mobile {
+    @media (max-width: $breakpoint-sm) {
+      flex-direction: column;
+      align-items: stretch;
+
+      > .win-flex-grow {
+        flex: 0 1 auto;
+      }
+    }
+  }
+}
+
+.win-actions {
+  display: flex;
+  align-items: center;
+
+  > .win-button {
+    min-width: var(--win-button-min-width);
+    flex-shrink: 0;
+  }
+
+  &--column {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  &--row-mobile {
+    @media (max-width: $breakpoint-sm) {
+      flex-direction: row;
+      align-items: center;
+
+      > .win-button {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+  }
+}

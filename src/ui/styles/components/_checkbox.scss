@@ -1,0 +1,37 @@
+@import "../mixins";
+@import "../variables";
+
+.win-checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0;
+
+  input[type="checkbox"] {
+    display: none;
+  }
+
+  .checkmark {
+    @include d3-content;
+    width: 13px;
+    height: 13px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  input:checked + .checkmark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('@ui/styles/icons/checkmark.svg');
+    background-size: 7px 7px;
+    background-position: 2px 2px;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    cursor: pointer;
+  }
+
+  .label-text {
+    cursor: pointer;
+  }
+}

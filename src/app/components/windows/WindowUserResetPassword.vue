@@ -1,31 +1,25 @@
 <template>
-  <div class="py-2">
-    <div class="row gx-0">
-      <div class="col-10 offset-1">
-        <!-- New password -->
-        <label for="password" class="mb-1">{{ t('fields.new_password') }}:</label>
-        <input id="password" v-model="password" class="d-block mb-2" type="password" />
+  <win-window-body>
+    <win-panel>
+      <win-stack gap="sm">
+        <win-field :label="`${t('fields.new_password')}:`" for-id="password">
+          <win-input id="password" v-model="password" type="password" />
+        </win-field>
+        <win-field :label="`${t('fields.repeat_password')}:`" for-id="password_repeat">
+          <win-input id="password_repeat" v-model="passwordRepeat" type="password" />
+        </win-field>
+      </win-stack>
+    </win-panel>
 
-        <!-- Repeat password -->
-        <label for="password_repeat" class="mb-1">{{ t('fields.repeat_password') }}:</label>
-        <input id="password_repeat" v-model="passwordRepeat" class="d-block" type="password" />
-
-        <!-- Buttons -->
-        <div class="row mt-2 gx-0 justify-content-between">
-          <div class="col-6">
-            <win-button class="d-block fw-bold" :disabled="isLoading" @click="change">
-              {{ t('buttons.change') }}
-            </win-button>
-          </div>
-          <div class="col-4">
-            <win-button class="d-block" @click="closeWindow(Win.USER_RESET_PASSWORD)">
-              {{ t('buttons.cancel') }}
-            </win-button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <win-actions align="end">
+      <win-button primary :disabled="isLoading" @click="change">
+        {{ t('buttons.change') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER_RESET_PASSWORD)">
+        {{ t('buttons.cancel') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

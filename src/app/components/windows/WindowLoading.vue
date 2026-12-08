@@ -1,10 +1,10 @@
 <template>
-  <div class="p-3">
-    <p class="text-center mb-2">
+  <win-window-body gap="sm">
+    <p class="text-center mb-0">
       <strong>{{ t('loading') }}</strong>
     </p>
     <win-loading-bar />
-  </div>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">

@@ -1,17 +1,17 @@
 <template>
-  <div class="p-2 song-info">
+  <win-window-body class="song-info" gap="sm">
     <win-panel>
-      <div class="row mt-0">
-        <div class="col is-selectable">
-          <p class="mb-1">
+      <win-row gap="md" align="center">
+        <win-stack gap="xs" grow class="is-selectable song-meta">
+          <p class="mb-0">
             <strong>{{ t('win.song.artist') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.artist ?? '...' }}</span>
           </p>
-          <p class="mb-1">
+          <p class="mb-0">
             <strong>{{ t('win.song.album') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.album ?? '...' }}</span>
           </p>
-          <p class="mb-2">
+          <p class="mb-0">
             <strong>{{ t('win.song.song_title') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.title ?? '...' }}</span>
           </p>
@@ -20,10 +20,10 @@
             <i class="i icon-like" style="color: #c12727" />
             {{ song?.stats.likes ?? '...' }}
           </p>
-        </div>
-        <div class="col-5 align-self-center">
+        </win-stack>
+        <div class="artwork-wrap">
           <div
-            class="artwork simple-border ratio ratio-1x1"
+            class="artwork simple-border"
             :style="artwork ? { backgroundImage: `url('${artwork}')` } : undefined"
           >
             <img
@@ -34,11 +34,11 @@
             />
           </div>
         </div>
-      </div>
+      </win-row>
     </win-panel>
 
-    <div class="row mt-2">
-      <div class="col-4 pe-1">
+    <win-actions align="between">
+      <win-row gap="xs">
         <audio
           v-if="song"
           ref="audio"
@@ -47,35 +47,27 @@
           @play="onPlay"
           @timeupdate="timeUpdated"
         />
-        <win-button
-          class="d-block"
-          :disabled="!song || song.data.preview_src === null"
-          @click="play"
-        >
+        <win-button :disabled="!song || song.data.preview_src === null" @click="play">
           {{ playText }}
         </win-button>
-      </div>
-      <div class="col-2 ps-0">
-        <win-button class="d-block" :disabled="!song || sending" @click="favoriteSong">
+        <win-button class="favorite-btn" :disabled="!song || sending" @click="favoriteSong">
           <i class="icon-favorite i" :style="{ color: favoriteColor }" />
         </win-button>
-      </div>
-      <div class="col-auto ms-auto">
-        <win-button class="px-4" @click="closeWindow(winId!)">
-          {{ t('buttons.close') }}
-        </win-button>
-      </div>
-    </div>
-  </div>
+      </win-row>
+      <win-button @click="closeWindow(winId!)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
+  </win-window-body>
 
-  <div class="statusbar row gx-0">
-    <div class="col cell">
+  <win-status-bar>
+    <win-status-bar-cell grow>
       <template v-if="song?.stats.first_played_at">
         {{ t('win.song.first_played') }}: {{ fmtDate(song.stats.first_played_at) }}
       </template>
       <template v-else>&nbsp;</template>
-    </div>
-  </div>
+    </win-status-bar-cell>
+  </win-status-bar>
 </template>
 
 <script setup lang="ts">
@@ -212,11 +204,24 @@
 
 <style lang="scss">
   .song-info {
+    .song-meta {
+      min-width: 0;
+    }
+
+    .artwork-wrap {
+      flex: 0 0 40%;
+    }
+
     .artwork {
+      position: relative;
       width: 100%;
-      height: auto;
+      aspect-ratio: 1 / 1;
       background-size: cover;
       background-position: center center;
+    }
+
+    .favorite-btn {
+      min-width: 40px;
     }
 
     .song-info__value {

@@ -1,86 +1,64 @@
 <template>
-  <div class="p-2">
-    <div class="row">
-      <!-- Login -->
-      <div class="col">
-        <div class="row">
-          <div class="col-12 col-sm-auto">
-            <div class="row mb-3">
-              <div class="col-auto">
-                <img alt="" class="img-key" height="48" width="45" src="@app/assets/img/key.png" />
-              </div>
-              <!-- For small screens -->
-              <div class="d-flex d-sm-none col align-self-center">
-                <p>
-                  {{ t('win.user_login.type_username') }}
-                </p>
-              </div>
-            </div>
+  <win-window-body>
+    <win-row gap="md" align="start" stack-mobile class="login-layout">
+      <win-row gap="md" align="start" stack-mobile class="win-flex-grow">
+        <win-row gap="md" align="center" class="login-intro">
+          <img alt="" class="img-key" height="48" width="45" src="@app/assets/img/key.png" />
+          <p class="mb-0 d-sm-none">
+            {{ t('win.user_login.type_username') }}
+          </p>
+        </win-row>
+
+        <win-stack gap="sm" grow class="login-fields">
+          <p class="mb-0 d-none d-sm-block">
+            {{ t('win.user_login.type_username') }}
+          </p>
+
+          <win-field
+            :label="`${t('fields.username')}:`"
+            for-id="username"
+            layout="horizontal"
+            label-width="100px"
+            mnemonic
+          >
+            <win-input id="username" v-model="fields.username" type="text" />
+          </win-field>
+
+          <win-field
+            :label="`${t('fields.password')}:`"
+            for-id="password"
+            layout="horizontal"
+            label-width="100px"
+            mnemonic
+          >
+            <win-input id="password" v-model="fields.password" type="password" />
+          </win-field>
+
+          <div class="login-meta">
+            <a role="button" class="link" @click="openReset">
+              {{ t('win.user_login.btn_forgot_password') }}
+            </a>
+
+            <win-checkbox v-if="!isMobile()" v-model="fields.remember">
+              {{ t('win.user_login.remember_me') }}
+            </win-checkbox>
           </div>
+        </win-stack>
+      </win-row>
 
-          <div class="col">
-            <div class="d-grid gap-1">
-              <!-- For large screens -->
-              <div class="d-none d-sm-flex pb-1">
-                <p>
-                  {{ t('win.user_login.type_username') }}
-                </p>
-              </div>
-
-              <!-- Username -->
-              <div class="row">
-                <div class="col-12 col-sm-5 align-self-center">
-                  <label class="mb-1 mb-sm-0" for="username"> {{ t('fields.username') }}: </label>
-                </div>
-                <div class="col">
-                  <input id="username" v-model="fields.username" class="d-block" type="text" />
-                </div>
-              </div>
-
-              <!-- Password -->
-              <div class="row">
-                <div class="col-12 col-sm-5 align-self-center">
-                  <label for="password" class="mb-1 mb-sm-0"> {{ t('fields.password') }}: </label>
-                </div>
-                <div class="col">
-                  <input id="password" v-model="fields.password" class="d-block" type="password" />
-                </div>
-              </div>
-
-              <div class="row mt-1 align-items-center">
-                <div class="col-auto col-sm-5 text-sm-start">
-                  <a role="button" class="link" @click="openReset">
-                    {{ t('win.user_login.btn_forgot_password') }}
-                  </a>
-                </div>
-
-                <div v-if="!isMobile()" class="col order-first order-sm-last">
-                  <win-checkbox v-model="fields.remember">
-                    {{ t('win.user_login.remember_me') }}
-                  </win-checkbox>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Buttons -->
-      <div class="col-sm-3 mt-3 mt-sm-0">
-        <div class="d-flex flex-row flex-sm-column gap-2">
-          <win-button :disabled="isLoading" class="fw-bold d-block" @click="login">
-            {{ t('win.user_login.btn_sign_in') }}
-          </win-button>
-          <win-button class="d-block" @click="openRegister">
-            {{ t('win.user_login.btn_register') }}
-          </win-button>
-          <win-button class="d-block" @click="closeWindow(Win.USER_LOGIN)">
-            {{ t('buttons.cancel') }}
-          </win-button>
-        </div>
-      </div>
-    </div>
-  </div>
+      <win-actions direction="column" row-mobile class="login-actions">
+        <win-button primary block :disabled="isLoading" @click="login">
+          {{ t('win.user_login.btn_sign_in') }}
+        </win-button>
+        <win-button block @click="openRegister">
+          {{ t('win.user_login.btn_register') }}
+        </win-button>
+        <win-button block @click="closeWindow(Win.USER_LOGIN)">
+          {{ t('buttons.cancel') }}
+        </win-button>
+      </win-actions>
+    </win-row>
+  </win-window-body>
 </template>
 
 <script setup lang="ts">
@@ -141,24 +119,44 @@
 
 <style lang="scss">
   #window-user-login {
+    .login-layout {
+      column-gap: 16px;
+    }
+
     .img-key {
       width: 45px;
       height: 48px;
+      flex-shrink: 0;
     }
 
-    //.login-buttons button {
-    //  width: 76px;
-    //  display: block;
-    //}
+    .login-fields {
+      padding-right: 6px;
+
+      @media (max-width: 575.98px) {
+        padding-right: 0;
+      }
+    }
+
+    .login-actions {
+      flex-shrink: 0;
+      min-width: 92px;
+    }
+
+    .login-meta {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      column-gap: var(--win-space-sm);
+      align-items: center;
+
+      @media (max-width: 575.98px) {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
 
     .link {
       display: block;
-      padding-bottom: 2px;
-    }
-
-    label[for='username']::first-letter,
-    label[for='password']::first-letter {
-      text-decoration: underline;
+      white-space: nowrap;
     }
   }
 </style>

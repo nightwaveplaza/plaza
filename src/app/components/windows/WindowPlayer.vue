@@ -20,16 +20,14 @@
     <win-player />
   </div>
 
-  <div class="win-window__statusbar">
-    <div class="row gx-0">
-      <div class="col cell">
-        {{ t('win.player.listeners', { listeners }) }}
-      </div>
-      <div v-if="isSigned" class="col-5 col-sm-4 cell login">
-        {{ t('win.player.user', { user: user?.username }) }}
-      </div>
-    </div>
-  </div>
+  <win-status-bar>
+    <win-status-bar-cell grow>
+      {{ t('win.player.listeners', { listeners }) }}
+    </win-status-bar-cell>
+    <win-status-bar-cell v-if="isSigned" class="login-cell" truncate>
+      {{ t('win.player.user', { user: user?.username }) }}
+    </win-status-bar-cell>
+  </win-status-bar>
 </template>
 
 <script setup lang="ts">
@@ -93,6 +91,10 @@
     .player-button i,
     .player-button span {
       cursor: pointer;
+    }
+
+    .login-cell {
+      max-width: 150px;
     }
 
     .player-visual {

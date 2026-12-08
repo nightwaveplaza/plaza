@@ -29,7 +29,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
         },
       }),
       getLegacyPlugin(env),
-      basicSsl(),
+      env.VITE_DISABLE_SSL === '1' ? null : basicSsl(),
     ],
 
     root,
@@ -50,7 +50,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
             if (id.includes('node_modules')) {
               return 'vendor';
             }
-            if (id.includes('app/styles/ui')) {
+            if (id.includes('src/ui/styles')) {
               return 'ui';
             }
             if (id.includes('app/styles/app')) {
@@ -76,6 +76,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
         '@app': fileURLToPath(new URL('./src/app', import.meta.url)),
         '@mobile': fileURLToPath(new URL('./src/mobile', import.meta.url)),
         '@locales': fileURLToPath(new URL('./src/locales', import.meta.url)),
+        '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)),
         'hls.js': 'hls.js/dist/hls.light.mjs',
       },
     },

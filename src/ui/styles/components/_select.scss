@@ -4,7 +4,7 @@
   @include d3-content;
 
   cursor: pointer;
-  padding: 1px 3px 1px 1px;
+  padding: 1px;
   position: relative;
   line-height: 110%;
 
@@ -19,13 +19,23 @@
     width: 18px;
     pointer-events: none;
     background-image: var(--select-dropdown-icon);
+    background-repeat: no-repeat;
+    background-position: center;
   }
 
   select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    vertical-align: top;
+    box-sizing: border-box;
     cursor: pointer;
-    margin: 1px;
-    padding: 2px 1px;
+    margin: 0;
+    padding: 0 20px 0 3px;
+    height: 18px;
+    min-height: 0;
     font-size: 11px;
+    line-height: 18px;
     border: 0;
     width: 100%;
     color: var(--color);
@@ -36,6 +46,10 @@
     }
 
     &::-ms-expand {
+      display: none;
+    }
+
+    &::picker-icon {
       display: none;
     }
   }

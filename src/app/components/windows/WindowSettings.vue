@@ -69,7 +69,7 @@
 
     <!-- App Settings -->
     <win-group-box :title="t('win.settings.application')">
-      <win-row gap="sm" align="center">
+      <win-row gap="md" align="center" class="audio-quality-row">
         <span>{{ t('win.settings.audio_quality') }}:</span>
         <win-stack gap="xs" grow>
           <win-checkbox v-model="lowQuality" @update:model-value="qualityChanged">
@@ -182,6 +182,10 @@
     .theme-field {
       flex: 1.4 1 0;
       min-width: 0;
+    }
+
+    .audio-quality-row {
+      column-gap: 14px;
     }
 
     .palette {

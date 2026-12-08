@@ -85,7 +85,7 @@
           <win-captcha v-model="fields.captcha_response" />
         </win-stack>
 
-        <win-actions align="between">
+        <win-actions align="end">
           <win-button
             primary
             :disabled="isLoading || fields.captcha_response === ''"

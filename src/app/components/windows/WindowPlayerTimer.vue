@@ -28,7 +28,7 @@
       </win-row>
     </win-stack>
 
-    <win-actions align="between">
+    <win-actions align="end">
       <win-button primary @click="start()">
         {{ btnText }}
       </win-button>

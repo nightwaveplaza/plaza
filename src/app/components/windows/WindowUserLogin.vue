@@ -131,6 +131,10 @@
 
     .login-fields {
       padding-right: 6px;
+
+      @media (max-width: 575.98px) {
+        padding-right: 0;
+      }
     }
 
     .login-actions {

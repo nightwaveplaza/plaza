@@ -121,6 +121,10 @@
     @media (max-width: $breakpoint-sm) {
       flex-direction: column;
       align-items: stretch;
+
+      > .win-flex-grow {
+        flex: 0 1 auto;
+      }
     }
   }
 }

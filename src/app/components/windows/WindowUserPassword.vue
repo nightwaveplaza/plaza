@@ -14,7 +14,7 @@
       </win-stack>
     </win-panel>
 
-    <win-actions align="between">
+    <win-actions align="end">
       <win-button primary :disabled="isLoading" @click="change">
         {{ t('buttons.change') }}
       </win-button>

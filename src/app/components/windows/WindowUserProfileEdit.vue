@@ -23,7 +23,7 @@
       </win-field>
     </win-panel>
 
-    <win-actions align="between">
+    <win-actions align="end">
       <win-button primary :disabled="isLoading" @click="update">
         {{ t('buttons.save') }}
       </win-button>

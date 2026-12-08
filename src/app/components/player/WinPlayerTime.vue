@@ -39,7 +39,7 @@
     let correctedPosition = Math.floor(now / 1000 - updatedAt.value) + position.value;
 
     if (correctedPosition < 0) {
-      actualPosition.value = 0;
+      correctedPosition = 0;
     }
 
     if (correctedPosition > song.length) {

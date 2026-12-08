@@ -1,5 +1,5 @@
-import Hls from 'hls.js';
-import { watch } from 'vue';
+import Hls, { type ErrorData } from 'hls.js';
+import { effectScope, watch } from 'vue';
 import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
 import { PlayerState } from '@app/types/types.ts';
 import { useVisual } from '@app/composables/player/useVisual.ts';
@@ -8,10 +8,39 @@ import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus
 import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
 import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
 
+const DEFAULT_TITLE = 'Nightwave Plaza - Online Vaporwave Radio';
+const HLS_STREAM_URL = 'https://radio.plaza.one/hls';
+const MP3_STREAM_URL = 'https://radio.plaza.one/mp3';
+const MP3_LOW_STREAM_URL = 'https://radio.plaza.one/mp3_low';
+
+const RECONNECT_DELAYS_MS = [1000, 2000, 4000, 8000, 15000];
+const MAX_RECONNECT_ATTEMPTS = 8;
+const MAX_HLS_NETWORK_RECOVERIES = 2;
+const MEDIA_RECOVERY_COOLDOWN_MS = 5000;
+const STALL_WATCHDOG_MS = 20000;
+const STABLE_PLAYBACK_MS = 5000;
+
+let isInitialized = false;
+let hls: Hls | null = null;
+let audio: HTMLAudioElement | null = null;
+let visualCanvas: HTMLCanvasElement | null = null;
+let sessionId = 0;
+
+let reconnectTimer: number | null = null;
+let stallWatchdogTimer: number | null = null;
+let stablePlaybackTimer: number | null = null;
+
+let reconnectAttempt = 0;
+let networkRecoveryAttempts = 0;
+let lastMediaRecoveryAt = 0;
+let lastPlaybackTime = 0;
+let isRecovering = false;
+let isOnlineListenerAttached = false;
+
+let detachAudioListeners: (() => void) | null = null;
+
 /**
- * useAudioPlayer composable
- *
- * Controls HTML5 audio playback and handle MediaSession API actions
+ * Shared singleton controller for web HTML5 / HLS audio playback and MediaSession
  */
 export function useAudioPlayer(): {
   playAudio: () => void;
@@ -19,113 +48,393 @@ export function useAudioPlayer(): {
   setVisualCanvas: (canvas: HTMLCanvasElement) => void;
 } {
   const { volume } = useVolumeControl();
-  const { startVisual, stopVisual } = useVisual();
+  const { prepareVisual, startVisual, stopVisual } = useVisual();
   const { useHls, lowQuality } = useAppSettings();
-  const { song, position } = useNowPlayingStatus();
+  const { song, position, updatedAt } = useNowPlayingStatus();
   const { state } = usePlayerPlayback();
   const { sleepTime } = useSleepTimer();
 
-  let hls: Hls | null = null;
-  let audio: HTMLAudioElement | null = null;
-  let visualCanvas: HTMLCanvasElement | null = null;
+  function clearReconnectTimer(): void {
+    if (reconnectTimer !== null) {
+      window.clearTimeout(reconnectTimer);
+      reconnectTimer = null;
+    }
+  }
 
-  // Watch for volume changes and adjust audio volume
-  watch(volume, newVolume => {
+  function clearStallWatchdog(): void {
+    if (stallWatchdogTimer !== null) {
+      window.clearTimeout(stallWatchdogTimer);
+      stallWatchdogTimer = null;
+    }
+  }
+
+  function clearStablePlaybackTimer(): void {
+    if (stablePlaybackTimer !== null) {
+      window.clearTimeout(stablePlaybackTimer);
+      stablePlaybackTimer = null;
+    }
+  }
+
+  function handleWindowOnline(): void {
+    if (reconnectTimer !== null || (state.value === PlayerState.LOADING && !audio)) {
+      clearReconnectTimer();
+      reconnectAttempt = 0;
+      startStream(sessionId);
+    }
+  }
+
+  function attachOnlineListener(): void {
+    if (!isOnlineListenerAttached) {
+      window.addEventListener('online', handleWindowOnline);
+      isOnlineListenerAttached = true;
+    }
+  }
+
+  function detachOnlineListener(): void {
+    if (isOnlineListenerAttached) {
+      window.removeEventListener('online', handleWindowOnline);
+      isOnlineListenerAttached = false;
+    }
+  }
+
+  function cleanupStream(): void {
+    clearStallWatchdog();
+    clearStablePlaybackTimer();
+    stopVisual();
+
+    if (hls) {
+      hls.detachMedia();
+      hls.destroy();
+      hls = null;
+    }
+
+    if (detachAudioListeners) {
+      detachAudioListeners();
+      detachAudioListeners = null;
+    }
+
     if (audio) {
-      audio.volume = newVolume / 100;
-    }
-  });
-
-  // Watch for song update and change MediaSession and document title
-  watch(
-    () => song.id,
-    () => {
-      updateAudioMetadata();
-    },
-  );
-
-  // Set reference to <canvas> element to use with useVisual
-  const setVisualCanvas = (canvas: HTMLCanvasElement): void => {
-    visualCanvas = canvas;
-  };
-
-  // Create <audio> object and play music
-  const playAudio = (): void => {
-    audio = document.createElement('audio');
-    audio.crossOrigin = 'anonymous';
-
-    // Use HLS if supported
-    if (Hls.isSupported() && useHls.value) {
-      hls = new Hls();
-      hls.loadSource('https://radio.plaza.one/hls');
-      hls.attachMedia(audio);
-      if (lowQuality.value) {
-        hls.currentLevel = 0;
-      }
-    } else {
-      const noCacheStr = 'nocache=' + Date.now();
-      if (lowQuality.value) {
-        audio.src = 'https://radio.plaza.one/mp3_low?' + noCacheStr;
-      } else {
-        audio.src = 'https://radio.plaza.one/mp3?' + noCacheStr;
-      }
+      audio.pause();
+      // Clear src and call load so browsers immediately close lingering Icecast/MP3 connections
+      audio.removeAttribute('src');
+      audio.load();
+      audio.remove();
+      audio = null;
     }
 
-    audio.volume = volume.value / 100;
+    lastPlaybackTime = 0;
+  }
 
-    // Add listeners
-    audio.addEventListener('play', onAudioPlayEvent);
-    audio.addEventListener('pause', onAudioPauseEvent);
+  function startStallWatchdog(currentSession: number): void {
+    if (stallWatchdogTimer !== null) {
+      return;
+    }
 
-    // Set timer to 0
-    sleepTime.value = 0;
+    stallWatchdogTimer = window.setTimeout(() => {
+      stallWatchdogTimer = null;
+      if (currentSession !== sessionId) {
+        return;
+      }
+      scheduleReconnect(currentSession);
+    }, STALL_WATCHDOG_MS);
+  }
 
-    // Start playing
-    audio.play().then(() => {
+  function scheduleReconnect(currentSession: number): void {
+    if (currentSession !== sessionId || reconnectTimer !== null) {
+      return;
+    }
+
+    cleanupStream();
+    isRecovering = false;
+    state.value = PlayerState.LOADING;
+
+    // Wait for the browser online event instead of burning retries while offline
+    if (!navigator.onLine) {
+      return;
+    }
+
+    if (reconnectAttempt >= MAX_RECONNECT_ATTEMPTS) {
+      stopAudio();
+      return;
+    }
+
+    const baseDelay =
+      RECONNECT_DELAYS_MS[Math.min(reconnectAttempt, RECONNECT_DELAYS_MS.length - 1)] ?? 15000;
+    const jitter = baseDelay * 0.2 * (Math.random() * 2 - 1);
+    const delay = Math.max(500, Math.round(baseDelay + jitter));
+    reconnectAttempt += 1;
+
+    reconnectTimer = window.setTimeout(() => {
+      reconnectTimer = null;
+      if (currentSession === sessionId) {
+        startStream(currentSession);
+      }
+    }, delay);
+  }
+
+  function attemptPlay(
+    currentSession: number,
+    el: HTMLAudioElement,
+    onPlaybackStarted: () => void,
+  ): void {
+    el.play()
+      .then(() => {
+        if (currentSession !== sessionId || audio !== el) {
+          return;
+        }
+        onPlaybackStarted();
+      })
+      .catch((err: unknown) => {
+        if (currentSession !== sessionId) {
+          return;
+        }
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+        if (err instanceof DOMException && err.name === 'NotAllowedError') {
+          stopAudio();
+          return;
+        }
+        scheduleReconnect(currentSession);
+      });
+  }
+
+  function startStream(currentSession: number): void {
+    if (currentSession !== sessionId) {
+      return;
+    }
+
+    cleanupStream();
+    isRecovering = false;
+    state.value = PlayerState.LOADING;
+
+    const el = document.createElement('audio');
+    el.crossOrigin = 'anonymous';
+    el.volume = volume.value / 100;
+    audio = el;
+
+    let visualStarted = false;
+
+    const markPlaybackStarted = (): void => {
+      if (currentSession !== sessionId || audio !== el) {
+        return;
+      }
+
+      isRecovering = false;
+      clearStallWatchdog();
       state.value = PlayerState.PLAYING;
+      setMediaSessionState('playing');
       setMediaSessionActions();
       updateAudioMetadata();
 
-      if (visualCanvas) {
-        startVisual(audio!, visualCanvas);
+      if (visualCanvas && !visualStarted) {
+        visualStarted = true;
+        startVisual(el, visualCanvas);
       }
-    });
-  };
 
-  // Stop playback
-  const stopAudio = (): void => {
+      if (stablePlaybackTimer === null) {
+        stablePlaybackTimer = window.setTimeout(() => {
+          stablePlaybackTimer = null;
+          if (currentSession === sessionId && state.value === PlayerState.PLAYING) {
+            reconnectAttempt = 0;
+            networkRecoveryAttempts = 0;
+          }
+        }, STABLE_PLAYBACK_MS);
+      }
+    };
+
+    const onPlay = (): void => {
+      if (currentSession !== sessionId) {
+        return;
+      }
+      setMediaSessionState('playing');
+    };
+
+    const onPlaying = (): void => {
+      markPlaybackStarted();
+    };
+
+    const onPause = (): void => {
+      if (currentSession !== sessionId) {
+        return;
+      }
+      // Stop live stream completely on OS/headset pause unless HLS media recovery paused internally
+      if (!isRecovering && state.value === PlayerState.PLAYING && !el.ended && !el.error) {
+        stopAudio();
+        return;
+      }
+      setMediaSessionState('paused');
+    };
+
+    const onStalled = (): void => {
+      if (currentSession !== sessionId) {
+        return;
+      }
+      startStallWatchdog(currentSession);
+    };
+
+    const onTimeUpdate = (): void => {
+      if (currentSession !== sessionId) {
+        return;
+      }
+      if (el.currentTime > lastPlaybackTime) {
+        lastPlaybackTime = el.currentTime;
+        clearStallWatchdog();
+      }
+    };
+
+    const onEnded = (): void => {
+      if (currentSession !== sessionId) {
+        return;
+      }
+      scheduleReconnect(currentSession);
+    };
+
+    const onError = (): void => {
+      if (currentSession !== sessionId) {
+        return;
+      }
+      if (!hls) {
+        scheduleReconnect(currentSession);
+      }
+    };
+
+    el.addEventListener('play', onPlay);
+    el.addEventListener('playing', onPlaying);
+    el.addEventListener('pause', onPause);
+    el.addEventListener('waiting', onStalled);
+    el.addEventListener('stalled', onStalled);
+    el.addEventListener('timeupdate', onTimeUpdate);
+    el.addEventListener('ended', onEnded);
+    el.addEventListener('error', onError);
+
+    detachAudioListeners = () => {
+      el.removeEventListener('play', onPlay);
+      el.removeEventListener('playing', onPlaying);
+      el.removeEventListener('pause', onPause);
+      el.removeEventListener('waiting', onStalled);
+      el.removeEventListener('stalled', onStalled);
+      el.removeEventListener('timeupdate', onTimeUpdate);
+      el.removeEventListener('ended', onEnded);
+      el.removeEventListener('error', onError);
+    };
+
+    if (Hls.isSupported() && useHls.value) {
+      const hlsInstance = new Hls({
+        backBufferLength: 30,
+        lowLatencyMode: false,
+        startLevel: lowQuality.value ? 0 : -1,
+      });
+      hlsInstance.autoLevelCapping = lowQuality.value ? 0 : -1;
+      hls = hlsInstance;
+
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        if (currentSession !== sessionId || hls !== hlsInstance) {
+          return;
+        }
+        if (lowQuality.value) {
+          hlsInstance.currentLevel = 0;
+        }
+        attemptPlay(currentSession, el, markPlaybackStarted);
+      });
+
+      hlsInstance.on(Hls.Events.ERROR, (_event, data: ErrorData) => {
+        if (currentSession !== sessionId || hls !== hlsInstance || !data.fatal) {
+          return;
+        }
+
+        switch (data.type) {
+          case Hls.ErrorTypes.NETWORK_ERROR:
+            if (networkRecoveryAttempts < MAX_HLS_NETWORK_RECOVERIES && navigator.onLine) {
+              networkRecoveryAttempts += 1;
+              state.value = PlayerState.LOADING;
+              hlsInstance.startLoad();
+            } else {
+              scheduleReconnect(currentSession);
+            }
+            break;
+
+          case Hls.ErrorTypes.MEDIA_ERROR: {
+            const now = Date.now();
+            if (now - lastMediaRecoveryAt > MEDIA_RECOVERY_COOLDOWN_MS) {
+              lastMediaRecoveryAt = now;
+              isRecovering = true;
+              state.value = PlayerState.LOADING;
+
+              hlsInstance.once(Hls.Events.MEDIA_ATTACHED, () => {
+                if (currentSession === sessionId && audio === el && el.paused) {
+                  attemptPlay(currentSession, el, markPlaybackStarted);
+                }
+              });
+              hlsInstance.recoverMediaError();
+            } else {
+              scheduleReconnect(currentSession);
+            }
+            break;
+          }
+
+          default:
+            scheduleReconnect(currentSession);
+        }
+      });
+
+      hlsInstance.loadSource(HLS_STREAM_URL);
+      hlsInstance.attachMedia(el);
+    } else {
+      const noCacheStr = 'nocache=' + Date.now();
+      el.src = (lowQuality.value ? MP3_LOW_STREAM_URL : MP3_STREAM_URL) + '?' + noCacheStr;
+      attemptPlay(currentSession, el, markPlaybackStarted);
+    }
+  }
+
+  function setVisualCanvas(canvas: HTMLCanvasElement): void {
+    visualCanvas = canvas;
+  }
+
+  function playAudio(): void {
+    sessionId += 1;
+    const currentSession = sessionId;
+
+    clearReconnectTimer();
+    reconnectAttempt = 0;
+    networkRecoveryAttempts = 0;
+    lastMediaRecoveryAt = 0;
+    isRecovering = false;
+
+    cleanupStream();
+    sleepTime.value = 0;
+    state.value = PlayerState.LOADING;
+
+    prepareVisual();
+    attachOnlineListener();
+    startStream(currentSession);
+  }
+
+  function stopAudio(): void {
+    sessionId += 1;
+
+    clearReconnectTimer();
+    detachOnlineListener();
+    reconnectAttempt = 0;
+    networkRecoveryAttempts = 0;
+    lastMediaRecoveryAt = 0;
+    isRecovering = false;
+
+    cleanupStream();
     setMediaSessionState('none');
-    stopVisual();
-
-    // Destroy HLS
-    hls?.detachMedia();
-    hls?.destroy();
-    hls = null;
-
-    // Destroy audio
-    audio?.removeEventListener('play', onAudioPlayEvent);
-    audio?.removeEventListener('pause', onAudioPauseEvent);
-    audio?.pause();
-    audio?.remove();
-    audio = null;
-
-    // Set current state
     state.value = PlayerState.IDLE;
     sleepTime.value = 0;
+    document.title = DEFAULT_TITLE;
+  }
 
-    document.title = 'Nightwave Plaza - Online Vaporwave Radio';
-  };
-
-  // Update media session and document title
-  const updateAudioMetadata = (): void => {
+  function updateAudioMetadata(): void {
     if (state.value === PlayerState.PLAYING) {
       document.title = `${song.artist} - ${song.title}`;
       updateMediaSession();
       updateMediaSessionPosition();
     }
-  };
+  }
 
-  // Update media session if supported
   function updateMediaSession(): void {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
@@ -134,43 +443,75 @@ export function useAudioPlayer(): {
         album: song.album,
         artwork: [{ src: song.artwork_src ?? '', sizes: '500x500', type: 'image/jpg' }],
       });
-    } else {
-      console.log('No media session');
     }
   }
 
-  function onAudioPlayEvent(): void {
-    setMediaSessionState('playing');
-  }
-
-  function onAudioPauseEvent(): void {
-    setMediaSessionState('paused');
-  }
-
   function setMediaSessionActions(): void {
-    if ('mediaSession' in navigator) {
+    if (!('mediaSession' in navigator)) {
+      return;
+    }
+
+    const actions: Array<[MediaSessionAction, MediaSessionActionHandler]> = [
+      ['play', playAudio],
+      ['pause', stopAudio],
+      ['stop', stopAudio],
+    ];
+
+    for (const [action, handler] of actions) {
       try {
-        navigator.mediaSession.setActionHandler('play', playAudio);
-        navigator.mediaSession.setActionHandler('pause', stopAudio);
-      } catch (e) {
-        console.log(e);
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {
+        // Ignore actions unsupported by the current browser
       }
     }
   }
 
-  function setMediaSessionState(state: MediaSessionPlaybackState): void {
+  function setMediaSessionState(playbackState: MediaSessionPlaybackState): void {
     if ('mediaSession' in navigator) {
-      navigator.mediaSession.playbackState = state;
+      navigator.mediaSession.playbackState = playbackState;
     }
   }
 
   function updateMediaSessionPosition(): void {
-    if ('setPositionState' in navigator.mediaSession) {
+    if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') {
+      return;
+    }
+    if (song.length <= 0) {
+      return;
+    }
+
+    const elapsed = updatedAt.value ? Math.floor(Date.now() / 1000 - updatedAt.value) : 0;
+    const clampedPosition = Math.min(Math.max(0, position.value + elapsed), song.length);
+
+    try {
       navigator.mediaSession.setPositionState({
         duration: song.length,
-        position: position.value,
+        position: clampedPosition,
       });
+    } catch {
+      // Ignore invalid position errors if metadata updates asynchronously
     }
+  }
+
+  if (!isInitialized) {
+    const scope = effectScope(true);
+
+    scope.run(() => {
+      watch(volume, newVolume => {
+        if (audio) {
+          audio.volume = newVolume / 100;
+        }
+      });
+
+      watch(
+        () => song.id,
+        () => {
+          updateAudioMetadata();
+        },
+      );
+    });
+
+    isInitialized = true;
   }
 
   return { playAudio, stopAudio, setVisualCanvas };

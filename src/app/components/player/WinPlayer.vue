@@ -124,7 +124,6 @@
 
   function play(): void {
     if (state.value === PlayerState.IDLE) {
-      state.value = PlayerState.LOADING;
       playAudio();
     } else {
       stopAudio();
@@ -143,10 +142,12 @@
 
   onMounted(() => {
     if (!isMobile()) {
-      setVisualCanvas(canvas!.value!);
+      if (canvas?.value) {
+        setVisualCanvas(canvas.value);
+      }
 
       watch(volume, newVolume => {
-        time!.value!.showText(t('win.player.volume', { volume: newVolume }));
+        time?.value?.showText(t('win.player.volume', { volume: newVolume }));
       });
     }
   });

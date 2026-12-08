@@ -57,4 +57,13 @@
     border-right-color: var(--button-border-active);
     border-bottom-color: var(--button-border-active);
   }
+
+  &--primary {
+    font-weight: bold;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
 }

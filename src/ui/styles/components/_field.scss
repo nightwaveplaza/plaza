@@ -1,0 +1,35 @@
+.win-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--win-space-xs);
+
+  &__label {
+    margin: 0;
+    line-height: 1.25;
+    cursor: default;
+
+    &--mnemonic::first-letter {
+      text-decoration: underline;
+    }
+  }
+
+  &__control {
+    min-width: 0;
+  }
+
+  &--horizontal {
+    display: grid;
+    grid-template-columns: var(--win-field-label-width, 40%) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--win-space-sm);
+    row-gap: var(--win-space-xs);
+  }
+
+  &--stack-mobile {
+    @media (max-width: 575.98px) {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

@@ -7,8 +7,29 @@ input, .win-input {
 
   line-height: 16px;
   padding: 2px;
+  box-sizing: border-box;
 
   &:focus {
     outline: 0;
+  }
+
+  &:disabled {
+    color: var(--color-disabled) !important;
+    background-color: var(--button-bg);
+  }
+}
+
+.win-input {
+  &--block {
+    display: block;
+    width: 100%;
+  }
+
+  &--center {
+    text-align: center;
+  }
+
+  &--right {
+    text-align: right;
   }
 }

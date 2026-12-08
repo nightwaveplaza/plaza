@@ -39,4 +39,15 @@
       display: none;
     }
   }
+
+  &--disabled {
+    cursor: default;
+    background-color: var(--button-bg);
+
+    select {
+      cursor: default;
+      color: var(--color-disabled);
+      background-color: var(--button-bg);
+    }
+  }
 }

@@ -1,5 +1,15 @@
 <template>
-  <button class="win-button" :disabled="disabled" @click="emit('click', $event)">
+  <button
+    :type="type"
+    class="win-button"
+    :class="{
+      'win-button--primary': primary,
+      'win-button--block': block,
+      active,
+    }"
+    :disabled="disabled"
+    @click="emit('click', $event)"
+  >
     <img
       v-if="btnIcon"
       :src="btnIcon.src"
@@ -25,10 +35,18 @@
     defineProps<{
       disabled?: boolean;
       icon?: string | UiIcon;
+      primary?: boolean;
+      block?: boolean;
+      active?: boolean;
+      type?: 'button' | 'submit' | 'reset';
     }>(),
     {
       disabled: false,
       icon: '',
+      primary: false,
+      block: false,
+      active: false,
+      type: 'button',
     },
   );
 

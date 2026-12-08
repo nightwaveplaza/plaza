@@ -1,6 +1,18 @@
-<script setup lang="ts"></script>
 <template>
-  <div ref="memo" class="win-memo p-2 is-selectable">
+  <div ref="memo" class="win-memo is-selectable" :class="`win-pad--${padding}`">
     <slot />
   </div>
 </template>
+
+<script setup lang="ts">
+  import type { UiSpacing } from '@ui/types.ts';
+
+  withDefaults(
+    defineProps<{
+      padding?: UiSpacing;
+    }>(),
+    {
+      padding: 'sm',
+    },
+  );
+</script>

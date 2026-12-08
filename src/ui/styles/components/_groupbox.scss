@@ -4,6 +4,22 @@
     box-shadow: var(--window-shadow);
     border-right-color: var(--forms-border-right);
     border-bottom-color: var(--forms-border-right);
+
+    &--pad-none {
+      padding: var(--win-space-md) 0 0;
+    }
+
+    &--pad-xs {
+      padding: calc(var(--win-space-md) + 2px) var(--win-space-xs) var(--win-space-xs);
+    }
+
+    &--pad-sm {
+      padding: calc(var(--win-space-md) + 2px) var(--win-space-sm) var(--win-space-sm);
+    }
+
+    &--pad-md {
+      padding: calc(var(--win-space-md) + 2px) var(--win-space-md) var(--win-space-md);
+    }
   }
 
   &__label {
@@ -15,6 +31,7 @@
       top: 0;
       left: 8px;
       z-index: 5;
+      padding: 0 2px;
       background-color: var(--button-bg);
     }
   }

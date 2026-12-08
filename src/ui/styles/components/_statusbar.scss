@@ -25,3 +25,25 @@
     }
   }
 }
+
+.win-statusbar {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  flex-shrink: 0;
+
+  &__cell {
+    flex: 0 0 auto;
+    min-width: 0;
+
+    &--grow {
+      flex: 1 1 auto;
+    }
+
+    &--truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

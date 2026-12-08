@@ -1,10 +1,8 @@
 <template>
   <div v-show="isActive">
     <div class="win-tabs__panel">
-      <div class="p-2">
-        <div class="p-1">
-          <slot />
-        </div>
+      <div class="win-tabs__body">
+        <slot />
       </div>
     </div>
   </div>

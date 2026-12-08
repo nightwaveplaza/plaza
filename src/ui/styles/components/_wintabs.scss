@@ -69,4 +69,8 @@
     position: relative;
     z-index: 9901;
   }
+
+  &__body {
+    padding: var(--win-space-md);
+  }
 }

@@ -81,9 +81,9 @@
               />
             </win-field>
           </win-stack>
-        </win-stack>
 
-        <win-captcha v-model="fields.captcha_response" />
+          <win-captcha v-model="fields.captcha_response" />
+        </win-stack>
 
         <win-actions align="between">
           <win-button

@@ -18,7 +18,7 @@
             :label="`${t('fields.username')}:`"
             for-id="username"
             layout="horizontal"
-            label-width="96px"
+            label-width="100px"
             mnemonic
           >
             <win-input id="username" v-model="fields.username" type="text" />
@@ -28,13 +28,13 @@
             :label="`${t('fields.password')}:`"
             for-id="password"
             layout="horizontal"
-            label-width="96px"
+            label-width="100px"
             mnemonic
           >
             <win-input id="password" v-model="fields.password" type="password" />
           </win-field>
 
-          <win-row gap="sm" justify="between" align="center" class="login-meta">
+          <div class="login-meta">
             <a role="button" class="link" @click="openReset">
               {{ t('win.user_login.btn_forgot_password') }}
             </a>
@@ -42,7 +42,7 @@
             <win-checkbox v-if="!isMobile()" v-model="fields.remember">
               {{ t('win.user_login.remember_me') }}
             </win-checkbox>
-          </win-row>
+          </div>
         </win-stack>
       </win-row>
 
@@ -138,8 +138,21 @@
       min-width: 92px;
     }
 
+    .login-meta {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      column-gap: var(--win-space-sm);
+      align-items: center;
+
+      @media (max-width: 575.98px) {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
     .link {
       display: block;
+      white-space: nowrap;
     }
   }
 </style>

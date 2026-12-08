@@ -62,6 +62,22 @@ Uses `vue-i18n` with locales in `src/locales/*.json` managed via **Crowdin** (`c
 ### Nginx routes generation
 `scripts/generate-nginx-routes.mjs` (run via `yarn nginx-routes` during Docker build) parses `src/app/router/routes.ts` and emits `dist/generated-routes.conf` (`map $uri$spa_match`) so nginx knows which paths are SPA routes. New web routes added to `routes.ts` are picked up automatically at container build time.
 
+## UI Design Guidelines (Windows 95/98)
+
+Nightwave Plaza strictly emulates **Windows 95/98** following Microsoft's *The Windows Interface Guidelines for Software Design* — it is NOT a modern web UI.
+
+- **Warn before deviating:** Never silently apply layout, spacing, or component choices that conflict with Microsoft's Windows 95/98 design guidelines. If a proposed change or user request deviates from those guidelines, warn the user first and ask before applying it.
+- **Dialog spacing (96 DPI, Tahoma 11px):**
+  - Outer dialog margins, spacing between unrelated groups, and gap before footer buttons: 7 DLU (`--win-space-md: 10px`).
+  - Related controls and buttons within a group: 4 DLU (`--win-space-sm: 6px`).
+  - Label above its control: 3 DLU (`--win-space-xs: 4px`).
+  - Separation between form fields and right-stacked command buttons: ~10 DLU (`14–16px`).
+- **Controls & dialogs:**
+  - Standard command button: 50×14 DLU (`min-width: 75px`, single-line ~23px height with `white-space: nowrap`, never wrapped or crushed by sibling inputs).
+  - Inputs: single-line, proportioned to expected content (do not stretch edge-to-edge across wide dialogs or press them against adjacent button columns).
+  - Wizards: action buttons stay pinned to the bottom edge of the dialog.
+  - Message boxes: 32×32 icon cleanly separated (~12px) from message text, centered OK button below.
+
 ## Conventions
 
 - **Vue components:** Use `<script setup lang="ts">` with typed `defineProps<...>()` and `defineEmits<...>()`. Follow the existing tag order and formatting enforced by Prettier (`.prettierrc`) and ESLint.

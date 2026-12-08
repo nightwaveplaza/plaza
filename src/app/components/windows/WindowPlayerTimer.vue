@@ -12,12 +12,13 @@
         {{ t('win.player_timer.info') }}
       </p>
 
-      <win-row gap="xs" align="stretch">
+      <win-row gap="xs" align="center">
         <win-button @click="add(-10)">-10</win-button>
         <win-button @click="add(-5)">-5</win-button>
         <win-input
           v-model.number="minutes"
           class="win-flex-grow"
+          :block="false"
           type="number"
           numeric
           align="center"

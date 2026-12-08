@@ -1,11 +1,19 @@
 <template>
   <win-window-body>
     <win-row gap="md" align="center">
-      <img class="img-keys" src="@app/assets/img/keys-5.png" alt="keys" />
+      <div class="reset-icon">
+        <img class="img-keys" src="@app/assets/img/keys-5.png" alt="keys" />
+      </div>
       <win-stack gap="sm" grow>
         <p class="mb-0">{{ t('win.user_reset.instruction') }}</p>
         <win-field :label="`${t('fields.email')}:`" for-id="email">
-          <win-input id="email" v-model="fields.email" tabindex="4" type="email" />
+          <win-input
+            id="email"
+            v-model="fields.email"
+            class="reset-email-input"
+            tabindex="4"
+            type="email"
+          />
         </win-field>
       </win-stack>
     </win-row>
@@ -64,8 +72,15 @@
 
 <style lang="scss">
   #window-user-reset {
-    .img-keys {
+    .reset-icon {
+      width: 56px;
       flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reset-email-input {
+      max-width: 210px;
     }
   }
 </style>

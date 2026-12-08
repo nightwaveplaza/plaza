@@ -1,84 +1,86 @@
 <template>
   <win-window-body>
-    <win-row gap="md" align="start">
+    <win-row gap="md" align="stretch">
       <img
         alt="register"
         class="img-register d-none d-sm-block"
         src="@app/assets/img/register.png"
       />
 
-      <win-stack gap="md" grow>
-        <win-stack gap="xs">
-          <p class="lead mb-0">{{ t('win.user_register.user_information') }}:</p>
-          <p class="mb-0">
-            {{ t('win.user_register.please_fill') }}
-          </p>
-        </win-stack>
+      <win-stack gap="sm" grow>
+        <win-stack gap="md" grow>
+          <win-stack gap="xs">
+            <p class="lead mb-0">{{ t('win.user_register.user_information') }}:</p>
+            <p class="mb-0">
+              {{ t('win.user_register.please_fill') }}
+            </p>
+          </win-stack>
 
-        <win-stack gap="sm">
-          <win-field
-            :label="`${t('fields.username')}:`"
-            for-id="register-username"
-            layout="horizontal"
-            label-width="42%"
-            :stack-mobile="false"
-            mnemonic
-          >
-            <win-input
-              id="register-username"
-              v-model="fields.username"
-              tabindex="1"
-              type="text"
-            />
-          </win-field>
+          <win-stack gap="sm">
+            <win-field
+              :label="`${t('fields.username')}:`"
+              for-id="register-username"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
+                id="register-username"
+                v-model="fields.username"
+                tabindex="1"
+                type="text"
+              />
+            </win-field>
 
-          <win-field
-            :label="`${t('fields.password')}:`"
-            for-id="register-password"
-            layout="horizontal"
-            label-width="42%"
-            :stack-mobile="false"
-            mnemonic
-          >
-            <win-input
-              id="register-password"
-              v-model="fields.password"
-              tabindex="2"
-              type="password"
-            />
-          </win-field>
+            <win-field
+              :label="`${t('fields.password')}:`"
+              for-id="register-password"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
+                id="register-password"
+                v-model="fields.password"
+                tabindex="2"
+                type="password"
+              />
+            </win-field>
 
-          <win-field
-            :label="`${t('fields.repeat_password')}:`"
-            for-id="register-password-repeat"
-            layout="horizontal"
-            label-width="42%"
-            :stack-mobile="false"
-            mnemonic
-          >
-            <win-input
-              id="register-password-repeat"
-              v-model="passwordR"
-              tabindex="3"
-              type="password"
-            />
-          </win-field>
+            <win-field
+              :label="`${t('fields.repeat_password')}:`"
+              for-id="register-password-repeat"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
+                id="register-password-repeat"
+                v-model="passwordR"
+                tabindex="3"
+                type="password"
+              />
+            </win-field>
 
-          <win-field
-            :label="`${t('fields.email')}:`"
-            for-id="register-email"
-            layout="horizontal"
-            label-width="42%"
-            :stack-mobile="false"
-            mnemonic
-          >
-            <win-input
-              id="register-email"
-              v-model="fields.email"
-              tabindex="4"
-              type="email"
-            />
-          </win-field>
+            <win-field
+              :label="`${t('fields.email')}:`"
+              for-id="register-email"
+              layout="horizontal"
+              label-width="42%"
+              :stack-mobile="false"
+              mnemonic
+            >
+              <win-input
+                id="register-email"
+                v-model="fields.email"
+                tabindex="4"
+                type="email"
+              />
+            </win-field>
+          </win-stack>
         </win-stack>
 
         <win-captcha v-model="fields.captcha_response" />
@@ -179,6 +181,7 @@
       width: 120px;
       height: auto;
       flex-shrink: 0;
+      align-self: flex-start;
     }
 
     p.lead {

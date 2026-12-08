@@ -98,6 +98,16 @@
   display: flex;
   flex-direction: row;
 
+  > .win-button {
+    flex-shrink: 0;
+  }
+
+  > .win-flex-grow {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
   &--wrap {
     flex-wrap: wrap;
   }
@@ -121,6 +131,7 @@
 
   > .win-button {
     min-width: var(--win-button-min-width);
+    flex-shrink: 0;
   }
 
   &--column {

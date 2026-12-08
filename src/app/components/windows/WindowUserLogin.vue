@@ -1,6 +1,6 @@
 <template>
   <win-window-body>
-    <win-row gap="md" align="start" stack-mobile>
+    <win-row gap="md" align="start" stack-mobile class="login-layout">
       <win-row gap="md" align="start" stack-mobile class="win-flex-grow">
         <win-row gap="md" align="center" class="login-intro">
           <img alt="" class="img-key" height="48" width="45" src="@app/assets/img/key.png" />
@@ -9,7 +9,7 @@
           </p>
         </win-row>
 
-        <win-stack gap="sm" grow>
+        <win-stack gap="sm" grow class="login-fields">
           <p class="mb-0 d-none d-sm-block">
             {{ t('win.user_login.type_username') }}
           </p>
@@ -18,7 +18,7 @@
             :label="`${t('fields.username')}:`"
             for-id="username"
             layout="horizontal"
-            label-width="38%"
+            label-width="96px"
             mnemonic
           >
             <win-input id="username" v-model="fields.username" type="text" />
@@ -28,7 +28,7 @@
             :label="`${t('fields.password')}:`"
             for-id="password"
             layout="horizontal"
-            label-width="38%"
+            label-width="96px"
             mnemonic
           >
             <win-input id="password" v-model="fields.password" type="password" />
@@ -119,15 +119,23 @@
 
 <style lang="scss">
   #window-user-login {
+    .login-layout {
+      column-gap: 16px;
+    }
+
     .img-key {
       width: 45px;
       height: 48px;
       flex-shrink: 0;
     }
 
+    .login-fields {
+      padding-right: 6px;
+    }
+
     .login-actions {
       flex-shrink: 0;
-      min-width: 88px;
+      min-width: 92px;
     }
 
     .link {

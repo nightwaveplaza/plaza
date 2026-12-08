@@ -1,9 +1,9 @@
 <template>
   <win-window-body>
-    <win-row gap="md" align="center">
-      <div class="alert-icon" :class="params.type" />
-      <p class="mb-0 lh-sm win-flex-grow" v-html="params.text" />
-    </win-row>
+    <div class="alert-content">
+      <img :src="iconSrc" width="32" height="32" class="alert-icon" alt="" draggable="false" />
+      <p class="alert-text mb-0 lh-sm" v-html="params.text" />
+    </div>
 
     <win-actions align="center">
       <win-button primary @click="closeWindow(winId!)">
@@ -18,28 +18,36 @@
   import { computed, inject, type Ref } from 'vue';
   import type { AlertWindowParams } from '@app/types/types.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
+  import msgInfoIcon from '@app/assets/img/msg_info.png';
+  import msgWarningIcon from '@app/assets/img/msg_warning.png';
+
   const { t } = useI18n();
 
   const { openedWindows, closeWindow } = useWindows();
   const winId: Ref<string> | undefined = inject('windowId');
 
   const params = computed(() => openedWindows.value[winId!.value]?.params as AlertWindowParams);
+  const iconSrc = computed(() => (params.value.type === 'info' ? msgInfoIcon : msgWarningIcon));
 </script>
 
 <style lang="scss">
   .window-alert {
+    .alert-content {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: center;
+      column-gap: 12px;
+    }
+
     .alert-icon {
+      display: block;
       width: 32px;
       height: 32px;
-      flex-shrink: 0;
+    }
 
-      &.info {
-        background-image: url('@app/assets/img/msg_info.png');
-      }
-
-      &.warn {
-        background-image: url('@app/assets/img/msg_warning.png');
-      }
+    .alert-text {
+      min-width: 0;
+      overflow-wrap: break-word;
     }
   }
 </style>

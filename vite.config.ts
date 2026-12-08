@@ -29,7 +29,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
         },
       }),
       getLegacyPlugin(env),
-      basicSsl(),
+      env.VITE_DISABLE_SSL === '1' ? null : basicSsl(),
     ],
 
     root,

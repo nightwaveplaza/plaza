@@ -25,8 +25,9 @@
     inset: 0;
     background-image: url('@ui/styles/icons/checkmark.svg');
     background-size: 7px 7px;
-    background-position: center;
+    background-position: 2px 2px;
     background-repeat: no-repeat;
+    image-rendering: pixelated;
     cursor: pointer;
   }
 

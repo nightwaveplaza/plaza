@@ -1,11 +1,26 @@
 @import "../mixins";
 
 .win-panel {
-  padding: 1px;
   @include d3-box(
     var(--forms-border-left),
     var(--forms-border-right),
     var(--window-shadow-light),
     var(--window-shadow-dark)
   );
+
+  &--pad-none {
+    padding: 1px;
+  }
+
+  &--pad-xs {
+    padding: calc(var(--win-space-xs) + 1px);
+  }
+
+  &--pad-sm {
+    padding: calc(var(--win-space-sm) + 1px);
+  }
+
+  &--pad-md {
+    padding: calc(var(--win-space-md) + 1px);
+  }
 }

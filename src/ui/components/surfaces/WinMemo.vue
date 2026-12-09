@@ -1,5 +1,5 @@
 <template>
-  <div ref="memo" class="win-memo is-selectable" :class="`win-pad--${padding}`">
+  <div ref="memo" class="win-memo is-selectable" :class="`win-memo--pad-${padding}`">
     <slot />
   </div>
 </template>

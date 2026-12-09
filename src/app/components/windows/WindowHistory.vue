@@ -1,6 +1,6 @@
 <template>
   <win-window-body fill-height gap="sm">
-    <win-row justify="between" gap="sm">
+    <win-row justify="between" gap="sm" class="history-header">
       <span v-if="history?.data" class="history-range">
         {{
           t('win.history.showing_history', {
@@ -96,6 +96,10 @@
 
 <style lang="scss">
   #window-history {
+    .history-header {
+      line-height: 150%;
+    }
+
     .history-range {
       min-width: 0;
       overflow: hidden;

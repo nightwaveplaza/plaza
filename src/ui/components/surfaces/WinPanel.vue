@@ -1,5 +1,5 @@
 <template>
-  <div class="win-panel" :class="`win-pad--${padding}`">
+  <div class="win-panel" :class="`win-panel--pad-${padding}`">
     <slot />
   </div>
 </template>

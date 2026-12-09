@@ -5,9 +5,24 @@
   @include font;
 
   margin: 0;
-  padding: 7px;
   line-height: 150%;
   cursor: text;
+
+  &--pad-none {
+    padding: 1px;
+  }
+
+  &--pad-xs {
+    padding: calc(var(--win-space-xs) + 1px);
+  }
+
+  &--pad-sm {
+    padding: calc(var(--win-space-sm) + 1px);
+  }
+
+  &--pad-md {
+    padding: calc(var(--win-space-md) + 1px);
+  }
 
   p {
     line-height: 150%;

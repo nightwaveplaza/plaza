@@ -9,11 +9,13 @@
     :icon="windowIcon"
     :active="isActive"
     :fill-height="Boolean(windowState.height)"
+    :resizable="canResize"
     :show-minimize="showMinimizeButton"
     :show-maximize="showMaximizeButton"
     :show-close="showCloseButton"
     @pointerdown="pullUp"
     @header-pointerdown="handleDragStart"
+    @resize-pointerdown="handleResizeStart"
     @minimize="minimize"
     @maximize="toggleFullScreen"
     @close="close"
@@ -62,10 +64,8 @@
     { flush: 'sync' },
   );
 
-  const { renderedWidth, renderedHeight, handleDragStart } = useWindowGeometry(
-    windowRef,
-    props.id,
-  );
+  const { canResize, renderedWidth, renderedHeight, handleDragStart, handleResizeStart } =
+    useWindowGeometry(windowRef, props.id);
 
   const windowState: Ref<WindowState> = computed(() => {
     return openedWindows.value[props.id]!;

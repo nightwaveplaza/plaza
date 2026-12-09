@@ -1,11 +1,6 @@
 .statusbar, .win-window__statusbar {
   margin: 2px 1px;
 
-  background-image: url("@ui/styles/icons/statusbar.png");
-  background-repeat: no-repeat;
-  background-position: right bottom;
-  background-size: 12px 16px;
-
   .cell {
     padding: 3px 4px;
     line-height: 100%;
@@ -22,6 +17,20 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+  }
+}
+
+.win-window--resizable {
+  .statusbar,
+  .win-window__statusbar {
+    background-image: url("@ui/styles/icons/statusbar.png");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 12px 16px;
+
+    .win-statusbar__cell:last-child {
+      padding-right: 16px;
     }
   }
 }

@@ -1,5 +1,5 @@
 <template>
-  <div ref="rootEl" class="win-window">
+  <div ref="rootEl" class="win-window" :class="{ 'win-window--resizable': resizable }">
     <div class="inner" :class="{ 'inner--fill': fillHeight }">
       <div
         class="win-window__header"
@@ -8,13 +8,14 @@
       >
         <img
           v-if="icon"
+          class="win-window__icon"
           :src="icon.src"
           :srcset="icon.srcset"
           width="16"
           height="16"
           alt="icon"
         />
-        {{ title }}
+        <span class="win-window__title">{{ title }}</span>
         <div v-if="showMinimize || showMaximize || showClose" class="buttons">
           <WinButton v-if="showMinimize" compact class="button-minimize" @click="emit('minimize')">
             <span />
@@ -30,13 +31,25 @@
 
       <slot />
     </div>
+
+    <template v-if="resizable">
+      <div
+        v-for="dir in resizeDirections"
+        :key="dir"
+        class="win-window__resize-handle"
+        :class="`win-window__resize-handle--${dir}`"
+        @pointerdown.stop="emit('resizePointerdown', dir, $event)"
+      />
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
   import { ref } from 'vue';
   import WinButton from '@ui/components/forms/WinButton.vue';
-  import type { UiIcon } from '@ui/types.ts';
+  import type { UiIcon, UiResizeDirection } from '@ui/types.ts';
+
+  const resizeDirections: UiResizeDirection[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
 
   withDefaults(
     defineProps<{
@@ -44,6 +57,7 @@
       icon?: UiIcon;
       active?: boolean;
       fillHeight?: boolean;
+      resizable?: boolean;
       showMinimize?: boolean;
       showMaximize?: boolean;
       showClose?: boolean;
@@ -53,6 +67,7 @@
       icon: undefined,
       active: true,
       fillHeight: false,
+      resizable: false,
       showMinimize: true,
       showMaximize: false,
       showClose: true,
@@ -61,6 +76,7 @@
 
   const emit = defineEmits<{
     headerPointerdown: [event: PointerEvent];
+    resizePointerdown: [direction: UiResizeDirection, event: PointerEvent];
     minimize: [];
     maximize: [];
     close: [];

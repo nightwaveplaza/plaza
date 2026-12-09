@@ -1,16 +1,40 @@
+import { ref, watch } from 'vue';
 import { definePlatform } from '@app/platform/index.ts';
 import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
 import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
+import { useAppSettings } from '@app/composables/useAppSettings.ts';
+import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
+import { themeColors } from '@app/composables/useThemeColor.ts';
+import { useWindows } from '@app/composables/useWindows.ts';
+import { useAuth } from '@app/composables/useAuth.ts';
+import { initAppSocket } from '@app/services/initAppSocket.ts';
 import { PlayerState } from '@app/types/types.ts';
+import { Win } from '@app/types';
 import { Native } from '@mobile/bridge/native.ts';
 
+const hostVersion = ref('');
 const { state } = usePlayerPlayback();
 const { sleepTime } = useSleepTimer();
+const { theme, language, lowQuality } = useAppSettings();
+const { background, isColorMode } = useBackgrounds();
+
+export function syncBackgroundNative(): void {
+  if (!isColorMode.value && !background.value.image) {
+    return;
+  }
+
+  if (typeof AndroidInterface !== 'undefined') {
+    Native.setBackground(isColorMode.value ? 'solid' : background.value.image!.src);
+  } else {
+    Native.setBackground(isColorMode.value ? 'solid' : background.value.image!.video_src);
+  }
+}
 
 export default definePlatform({
   features: {
     visualizer: false,
   },
+  hostVersion,
   audio: {
     play(): void {
       state.value = PlayerState.LOADING;
@@ -23,7 +47,19 @@ export default definePlatform({
       state.value = PlayerState.IDLE;
     },
   },
+  fullscreen: {
+    supported: true,
+    toggle(): void {
+      Native.toggleFullscreen();
+    },
+  },
   install(): void {
+    Native.getAppVersion()
+      .then(version => {
+        hostVersion.value = version;
+      })
+      .catch(() => {});
+
     window.addEventListener('player:playing', ((e: CustomEvent) => {
       state.value = e.detail ? PlayerState.PLAYING : PlayerState.IDLE;
     }) as EventListener);
@@ -34,6 +70,61 @@ export default definePlatform({
 
     window.addEventListener('player:sleeptime', ((e: CustomEvent) => {
       sleepTime.value = e.detail;
+    }) as EventListener);
+
+    watch(sleepTime, t => {
+      Native.setSleepTimer(t);
+    });
+
+    watch(
+      theme,
+      value => {
+        const color = themeColors[value as keyof typeof themeColors];
+        if (color) {
+          Native.setThemeColor(color);
+        }
+      },
+      { immediate: true },
+    );
+
+    watch(lowQuality, value => {
+      Native.setAudioQuality(value);
+    });
+
+    watch(language, value => {
+      if (value) {
+        Native.setLanguage(value);
+      }
+    });
+
+    watch([() => background.value.color, () => background.value.image, isColorMode], () => {
+      syncBackgroundNative();
+    });
+
+    window.addEventListener('app:start', syncBackgroundNative);
+
+    const socket = initAppSocket();
+    window.addEventListener('app:stop', () => {
+      socket.disconnect();
+    });
+    window.addEventListener('app:start', () => {
+      socket.connect();
+    });
+
+    const { openWindow, closeWindow } = useWindows();
+    const { isSigned } = useAuth();
+
+    window.addEventListener('window:open', ((e: CustomEvent) => {
+      const name = e.detail;
+      if ((name === 'user-favorites' || name === 'user') && !isSigned.value) {
+        openWindow(Win.USER_LOGIN);
+        return;
+      }
+      openWindow(name);
+    }) as EventListener);
+
+    window.addEventListener('window:close', ((e: CustomEvent) => {
+      closeWindow(e.detail);
     }) as EventListener);
   },
 });

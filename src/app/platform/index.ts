@@ -1,15 +1,22 @@
-import type { App, Plugin } from 'vue';
+import type { App, Plugin, Ref } from 'vue';
 
 export interface AudioOutput {
   play(): void;
   stop(): void;
 }
 
+export interface FullscreenControl {
+  readonly supported: boolean;
+  toggle(): void;
+}
+
 export interface Platform {
   readonly features: Readonly<{
     visualizer: boolean;
   }>;
+  readonly hostVersion: Readonly<Ref<string>>;
   readonly audio: AudioOutput;
+  readonly fullscreen: FullscreenControl;
   install?(app: App): void;
 }
 

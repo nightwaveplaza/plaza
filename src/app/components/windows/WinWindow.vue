@@ -39,7 +39,7 @@
   import { useI18n } from 'vue-i18n';
   import { WindowHeaderButtons, type WindowState } from '@app/types';
   import { getWindowIcon } from '@app/utils/icons';
-  import { useFullscreen } from '@app/composables/useFullscreen.ts';
+  import { usePlatform } from '@app/platform/index.ts';
   import { useEventListener } from '@vueuse/core';
 
   const emit = defineEmits(['closed']);
@@ -50,7 +50,7 @@
     minimizeWindow,
     closeWindow,
   } = useWindows();
-  const { isFullscreenEnabled, requestFullscreen } = useFullscreen();
+  const { fullscreen } = usePlatform();
 
   const { t } = useI18n();
 
@@ -111,7 +111,7 @@
   const showMaximizeButton = computed(() => {
     return (
       windowState.value.headerButtons?.includes(WindowHeaderButtons.BTN_MAXIMIZE) &&
-      isFullscreenEnabled
+      fullscreen.supported
     );
   });
 
@@ -125,7 +125,7 @@
   const windowIcon = computed(() => getWindowIcon(windowState.value));
 
   function toggleFullScreen(): void {
-    requestFullscreen();
+    fullscreen.toggle();
   }
 
   function pullUp(): void {

@@ -19,12 +19,11 @@
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
   import { useAuth } from '@app/composables/useAuth.ts';
   import { Win } from '@app/types';
-  import { useNativeEvents } from '@mobile/composables/useNativeEvents.ts';
+  import { syncBackgroundNative } from '@mobile/platform.ts';
   import { useThemeColor } from '@app/composables/useThemeColor.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
-  import { initAppSocket } from '@app/services/initAppSocket.ts';
-  import { useEventListener, watchOnce } from '@vueuse/core';
+  import { watchOnce } from '@vueuse/core';
   import { setApiToken } from '@app/api';
 
   const i18n = useI18n();
@@ -32,30 +31,14 @@
   const { themeName, language } = useAppSettings();
   const { backgroundColor, initBackground } = useBackgrounds();
   const { openNewsIfUpdated } = useNewsPopup();
-  const { isSigned } = useAuth();
 
-  const { updateBackgroundNative } = useNativeEvents();
   const { song } = useNowPlayingStatus();
 
   // Automatically apply theme color to browser
   useThemeColor();
-  // Init socket updater
-  initAppSocket();
   initBackground().then(() => {
-    updateBackgroundNative();
+    syncBackgroundNative();
   });
-
-  // Register windows events
-  useEventListener(window, 'window:open', (e: CustomEvent) => {
-    const name = e.detail;
-    if ((name === 'user-favorites' || name === 'user') && !isSigned.value) {
-      openWindow(Win.USER_LOGIN);
-      return;
-    }
-    openWindow(name);
-  });
-
-  useEventListener(window, 'window:close', (e: CustomEvent) => closeWindow(e.detail));
 
   watch(
     () => language.value,

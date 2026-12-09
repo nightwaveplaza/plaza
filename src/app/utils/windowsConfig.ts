@@ -15,6 +15,9 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.history.title',
     width: 400,
     height: 600,
+    resizable: true,
+    minWidth: 320,
+    minHeight: 260,
     icon: 'calendar',
   },
   [Win.LOADING]: {
@@ -41,6 +44,9 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.ratings.title',
     width: 440,
     height: 600,
+    resizable: true,
+    minWidth: 320,
+    minHeight: 280,
     icon: 'chart',
   },
   [Win.SETTINGS]: {
@@ -72,6 +78,9 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.user_favorites.title',
     width: 450,
     height: 600,
+    resizable: true,
+    minWidth: 360,
+    minHeight: 280,
     icon: 'world_star',
   },
   [Win.USER_FAVORITES_EXPORT]: {

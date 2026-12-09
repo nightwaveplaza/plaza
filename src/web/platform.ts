@@ -42,6 +42,7 @@ export default definePlatform({
     hls: true,
     rememberMe: true,
     orientationOnlyResize: false,
+    windowResize: true,
   },
   hostVersion: ref(''),
   audio: {

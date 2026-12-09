@@ -9,6 +9,8 @@ export type UiIconResolver = (name: string) => UiIcon | undefined;
 
 export type UiSpacing = 'none' | 'xs' | 'sm' | 'md';
 
+export type UiResizeDirection = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';
+
 export interface UiSelectOption<T extends string | number = string> {
   value: T;
   label: string;

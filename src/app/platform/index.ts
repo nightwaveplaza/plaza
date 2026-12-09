@@ -24,6 +24,7 @@ export interface Platform {
     hls: boolean;
     rememberMe: boolean;
     orientationOnlyResize: boolean;
+    windowResize: boolean;
   }>;
   readonly hostVersion: Readonly<Ref<string>>;
   readonly audio: AudioOutput;

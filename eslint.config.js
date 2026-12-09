@@ -1,5 +1,6 @@
 import eslint from '@eslint/js'
 import eslintConfigPrettier from 'eslint-config-prettier'
+import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths'
 import eslintPluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
 import typescriptEslint from 'typescript-eslint'
@@ -42,6 +43,18 @@ export default typescriptEslint.config(
     },
   },
   {
+    files: ['src/**/*.{ts,vue}'],
+    plugins: {
+      'no-relative-import-paths': noRelativeImportPaths,
+    },
+    rules: {
+      'no-relative-import-paths/no-relative-import-paths': [
+        'error',
+        { allowSameFolder: false, rootDir: 'src', prefix: '@' },
+      ],
+    },
+  },
+  {
     files: ['src/ui/**/*.{ts,vue}'],
     rules: {
       'no-restricted-imports': [
@@ -49,10 +62,32 @@ export default typescriptEslint.config(
         {
           patterns: [
             {
-              group: ['@app/*', '@app', '@web/*', '@web', '@mobile/*', '@mobile', '@locales/*', '@locales'],
+              group: [
+                '@app/*',
+                '@app',
+                '@web/*',
+                '@web',
+                '@mobile/*',
+                '@mobile',
+                '@locales/*',
+                '@locales',
+                '**/app/**',
+                '**/web/**',
+                '**/mobile/**',
+                '**/locales/**',
+              ],
               message: 'src/ui must not depend on @app, @web, @mobile, or @locales.',
             },
           ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'ImportExpression[source.value=/^(@(app|web|mobile|locales)(\\/|$)|\\.\\.?\\/|\\/.*\\/(app|web|mobile|locales)\\/)/]',
+          message:
+            'src/ui must not dynamically import @app, @web, @mobile, @locales, or relative paths.',
         },
       ],
     },
@@ -65,10 +100,18 @@ export default typescriptEslint.config(
         {
           patterns: [
             {
-              group: ['@web/*', '@web', '@mobile/*', '@mobile'],
+              group: ['@web/*', '@web', '@mobile/*', '@mobile', '**/web/**', '**/mobile/**'],
               message: 'src/app must not depend on @web or @mobile.',
             },
           ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'ImportExpression[source.value=/^(@(web|mobile)(\\/|$)|\\.\\.?\\/|\\/.*\\/(web|mobile)\\/)/]',
+          message: 'src/app must not dynamically import @web, @mobile, or relative paths.',
         },
       ],
     },

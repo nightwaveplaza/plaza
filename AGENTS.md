@@ -97,4 +97,4 @@ Nightwave Plaza strictly emulates **Windows 95/98** following Microsoft's *The W
 
 ## CI / Release
 
-`.github/workflows/build.yml` pulls Crowdin translations and builds OTA webview bundles for the mobile target on pushes to `master` and `app-v*` / `web-v*` tags.
+`.github/workflows/build.yml` pulls Crowdin translations and runs `verify-builds` (typecheck + `web` and `mobile` builds + bundle marker and nginx route checks) on pushes to `master` and internal PRs, and `build-mobile-ota` for OTA webview bundles on pushes to `master` and `app-v*` tags.

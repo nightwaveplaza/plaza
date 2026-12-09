@@ -1,5 +1,5 @@
-import { AndroidBridge } from './android-bridge';
-import { iOSBridge } from './ios-bridge.js';
+import { AndroidBridge } from '@mobile/bridge/android-bridge.ts';
+import { iOSBridge } from '@mobile/bridge/ios-bridge.ts';
 
 // prettier-ignore
 export const Native = {

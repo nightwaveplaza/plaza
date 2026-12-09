@@ -66,7 +66,8 @@ export function initAppSocket(): AppSocketController {
     connect(): void {
       const status = echo.connectionStatus();
       if (status !== 'connected' && status !== 'connecting') {
-        echo.connect();
+        // Reconnect the existing Pusher client so channel subscriptions and status listeners stay attached
+        echo.connector.pusher.connect();
       }
     },
     disconnect(): void {

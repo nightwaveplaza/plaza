@@ -59,7 +59,6 @@ export default typescriptEslint.config(
   },
   {
     files: ['src/app/**/*.{ts,vue}'],
-    ignores: ['src/app/api/index.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

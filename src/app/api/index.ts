@@ -1,22 +1,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
-import { isMobile } from '@app/utils/helpers.ts';
-import { Native } from '@mobile/bridge/native.ts';
-
-interface RetryableRequestConfig extends InternalAxiosRequestConfig {
-  _retried?: boolean;
-}
 
 const baseURL: string = import.meta.env.VITE_API_URL;
-let refreshPromise: Promise<unknown> | null = null;
-
-// Bearer token for mobile
-let bearerToken: string | null = null;
-export const setApiToken = (token: string | null) => {
-  if (isMobile()) {
-    bearerToken = token;
-    Native.setAuthToken(token);
-  }
-};
 
 const instance = axios.create({
   baseURL,
@@ -24,41 +8,23 @@ const instance = axios.create({
   withXSRFToken: true,
 });
 
-// Unpack data and refresh CSRF token on 419
-instance.interceptors.response.use(
-  response => response.data,
-  err => interceptError(err),
-);
+// Registered first so platform error interceptors never cause double unpacking on retry
+instance.interceptors.response.use(response => response.data);
 
-// Append bearer token for mobile
-instance.interceptors.request.use(config => {
-  if (isMobile() && bearerToken) {
-    config.headers['Authorization'] = `Bearer ${bearerToken}`;
-  }
-  return config;
-});
+export function addRequestInterceptor(
+  onFulfilled: (config: InternalAxiosRequestConfig) => InternalAxiosRequestConfig,
+): void {
+  instance.interceptors.request.use(onFulfilled);
+}
 
-async function interceptError(err: AxiosError): Promise<unknown> {
-  const config = err.config as RetryableRequestConfig | undefined;
-  if (!err.response || !config) {
-    return Promise.reject(err);
-  }
+export function addResponseErrorInterceptor(
+  onRejected: (err: AxiosError) => Promise<unknown>,
+): void {
+  instance.interceptors.response.use(response => response, onRejected);
+}
 
-  const status = err.response.status;
-
-  if (status === 419 && config.url !== '/auth/csrf-cookie' && !config._retried) {
-    config._retried = true;
-    if (!refreshPromise) {
-      refreshPromise = instance.request({ url: '/auth/csrf-cookie' }).finally(() => {
-        refreshPromise = null;
-      });
-    }
-    await refreshPromise;
-    // Token refreshed, repeat request
-    return instance(config);
-  }
-
-  return Promise.reject(err);
+export function retryRequest(config: InternalAxiosRequestConfig): Promise<unknown> {
+  return instance(config);
 }
 
 export default {

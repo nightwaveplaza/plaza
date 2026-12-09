@@ -1,8 +1,15 @@
 import type { App, Plugin, Ref } from 'vue';
+import type { UserLoginForm, UserLoginResource } from '@app/types';
 
 export interface AudioOutput {
   play(): void;
   stop(): void;
+}
+
+export interface AuthScheme {
+  login(form: UserLoginForm): Promise<UserLoginResource>;
+  restoreSession(): Promise<void>;
+  clearSession(): void;
 }
 
 export interface FullscreenControl {
@@ -13,9 +20,11 @@ export interface FullscreenControl {
 export interface Platform {
   readonly features: Readonly<{
     visualizer: boolean;
+    rememberMe: boolean;
   }>;
   readonly hostVersion: Readonly<Ref<string>>;
   readonly audio: AudioOutput;
+  readonly auth: AuthScheme;
   readonly fullscreen: FullscreenControl;
   install?(app: App): void;
 }

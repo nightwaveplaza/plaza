@@ -8,11 +8,15 @@ import { themeColors } from '@app/composables/useThemeColor.ts';
 import { useWindows } from '@app/composables/useWindows.ts';
 import { useAuth } from '@app/composables/useAuth.ts';
 import { initAppSocket } from '@app/services/initAppSocket.ts';
+import { addRequestInterceptor } from '@app/api/index.ts';
+import { authApi } from '@app/api/auth.api.ts';
 import { PlayerState } from '@app/types/types.ts';
-import { Win } from '@app/types';
+import { type UserLoginForm, type UserLoginResource, Win } from '@app/types';
 import { Native } from '@mobile/bridge/native.ts';
 
 const hostVersion = ref('');
+let bearerToken: string | null = null;
+
 const { state } = usePlayerPlayback();
 const { sleepTime } = useSleepTimer();
 const { theme, language, lowQuality } = useAppSettings();
@@ -33,6 +37,7 @@ export function syncBackgroundNative(): void {
 export default definePlatform({
   features: {
     visualizer: false,
+    rememberMe: false,
   },
   hostVersion,
   audio: {
@@ -47,6 +52,29 @@ export default definePlatform({
       state.value = PlayerState.IDLE;
     },
   },
+  auth: {
+    async login(form: UserLoginForm): Promise<UserLoginResource> {
+      const res = await authApi.token(form);
+      if (res.token) {
+        bearerToken = res.token;
+        Native.setAuthToken(res.token);
+      }
+      return res;
+    },
+    async restoreSession(): Promise<void> {
+      try {
+        const token = await Native.getAuthToken();
+        bearerToken = token || null;
+        await useAuth().fetchUser();
+      } catch {
+        bearerToken = null;
+      }
+    },
+    clearSession(): void {
+      bearerToken = null;
+      Native.setAuthToken(null);
+    },
+  },
   fullscreen: {
     supported: true,
     toggle(): void {
@@ -54,6 +82,13 @@ export default definePlatform({
     },
   },
   install(): void {
+    addRequestInterceptor(config => {
+      if (bearerToken) {
+        config.headers['Authorization'] = `Bearer ${bearerToken}`;
+      }
+      return config;
+    });
+
     Native.getAppVersion()
       .then(version => {
         hostVersion.value = version;

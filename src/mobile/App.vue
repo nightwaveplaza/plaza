@@ -17,20 +17,20 @@
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
-  import { useAuth } from '@app/composables/useAuth.ts';
+  import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
   import { syncBackgroundNative } from '@mobile/platform.ts';
   import { useThemeColor } from '@app/composables/useThemeColor.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
   import { watchOnce } from '@vueuse/core';
-  import { setApiToken } from '@app/api';
 
   const i18n = useI18n();
   const { openWindow, openedWindows, closeWindow } = useWindows();
   const { themeName, language } = useAppSettings();
   const { backgroundColor, initBackground } = useBackgrounds();
   const { openNewsIfUpdated } = useNewsPopup();
+  const { auth } = usePlatform();
 
   const { song } = useNowPlayingStatus();
 
@@ -54,11 +54,7 @@
     openWindow(Win.LOADING);
     setTimeout(() => Native.onReady(), 1000); // let loading animation play a bit
 
-    Native.getAuthToken()!.then(t => {
-      const token = t as string;
-      setApiToken(token);
-      useAuth().fetchUser();
-    });
+    auth.restoreSession();
   });
 
   // waiting for the first status response then check news and open up player

@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue';
 import type { User } from '@app/types';
 import { useReactions } from '@app/composables/useReactions.ts';
-import { setApiToken } from '@app/api';
+import { usePlatform } from '@app/platform/index.ts';
 import { useApi } from '@app/composables/useApi.ts';
 import { userApi } from '@app/api/user.api.ts';
 
@@ -25,7 +25,7 @@ export function useAuth() {
 
   const unsetUser = () => {
     resetReaction();
-    setApiToken(null);
+    usePlatform().auth.clearSession();
     user.value = null;
   };
 

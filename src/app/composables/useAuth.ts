@@ -4,6 +4,7 @@ import { useReactions } from '@app/composables/useReactions.ts';
 import { usePlatform } from '@app/platform/index.ts';
 import { useApi } from '@app/composables/useApi.ts';
 import { userApi } from '@app/api/user.api.ts';
+import type { ApiError } from '@app/utils/apiErrorHandler.ts';
 
 const { execute: getUser } = useApi(userApi.getUser);
 
@@ -18,7 +19,15 @@ export function useAuth() {
     try {
       const res = await getUser();
       user.value = res.data;
-    } catch {
+    } catch (e) {
+      if ((e as ApiError).code === 401) {
+        if (user.value !== null) {
+          unsetUser();
+        } else {
+          usePlatform().auth.clearSession();
+        }
+        return;
+      }
       console.error('Failed to get user');
     }
   };

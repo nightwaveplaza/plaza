@@ -68,14 +68,19 @@ export default definePlatform({
       try {
         const token = await Native.getAuthToken();
         bearerToken = token || null;
+        if (!bearerToken) {
+          return;
+        }
         await useAuth().fetchUser();
       } catch {
         bearerToken = null;
       }
     },
     clearSession(): void {
-      bearerToken = null;
-      Native.setAuthToken(null);
+      if (bearerToken !== null) {
+        bearerToken = null;
+        Native.setAuthToken(null);
+      }
     },
   },
   fullscreen: {

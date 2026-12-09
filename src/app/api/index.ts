@@ -1,9 +1,13 @@
-import axios, { AxiosError } from 'axios';
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { isMobile } from '@app/utils/helpers.ts';
 import { Native } from '@mobile/bridge/native.ts';
 
+interface RetryableRequestConfig extends InternalAxiosRequestConfig {
+  _retried?: boolean;
+}
+
 const baseURL: string = import.meta.env.VITE_API_URL;
-let isTokenRefreshing = false;
+let refreshPromise: Promise<unknown> | null = null;
 
 // Bearer token for mobile
 let bearerToken: string | null = null;
@@ -20,13 +24,7 @@ const instance = axios.create({
   withXSRFToken: true,
 });
 
-// Intercept errors
-instance.interceptors.response.use(
-  response => response,
-  err => interceptError(err),
-);
-
-// Unpack data
+// Unpack data and refresh CSRF token on 419
 instance.interceptors.response.use(
   response => response.data,
   err => interceptError(err),
@@ -40,24 +38,24 @@ instance.interceptors.request.use(config => {
   return config;
 });
 
-async function interceptError(err: AxiosError): Promise<void> {
-  if (!err.response || !err.config) {
+async function interceptError(err: AxiosError): Promise<unknown> {
+  const config = err.config as RetryableRequestConfig | undefined;
+  if (!err.response || !config) {
     return Promise.reject(err);
   }
 
   const status = err.response.status;
 
-  if (status === 419 && err.config.url !== '/auth/csrf-cookie') {
-    if (!isTokenRefreshing) {
-      isTokenRefreshing = true;
-      try {
-        await instance.request({ url: '/auth/csrf-cookie' });
-      } finally {
-        isTokenRefreshing = false;
-      }
+  if (status === 419 && config.url !== '/auth/csrf-cookie' && !config._retried) {
+    config._retried = true;
+    if (!refreshPromise) {
+      refreshPromise = instance.request({ url: '/auth/csrf-cookie' }).finally(() => {
+        refreshPromise = null;
+      });
     }
+    await refreshPromise;
     // Token refreshed, repeat request
-    return instance(err.config);
+    return instance(config);
   }
 
   return Promise.reject(err);

@@ -1,8 +1,6 @@
 {
   "compilerOptions": {
     /* Base options */
-    "baseUrl": "./",
-    // Specifies the base directory for resolving module names.
     "esModuleInterop": true,
     // Enables compatibility with CommonJS and AMD modules.
     "forceConsistentCasingInFileNames": true,

@@ -1,14 +1,13 @@
 <template />
 
 <script setup lang="ts">
-  import { onMounted } from 'vue';
+  import { onMounted, watch } from 'vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
   import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { initAppSocket } from '@app/services/initAppSocket.ts';
-  import { watchOnce } from '@vueuse/core';
 
   const { openWindow, closeWindow } = useWindows();
   const { openNewsIfUpdated } = useNewsPopup();
@@ -23,12 +22,13 @@
   });
 
   // waiting for the first status response then check news and open up player
-  watchOnce(
+  watch(
     () => song.id,
     () => {
       openWindow(Win.PLAYER);
       closeWindow(Win.LOADING);
       openNewsIfUpdated();
     },
+    { once: true },
   );
 </script>

@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted } from 'vue';
+  import { onMounted, watch } from 'vue';
   import { Native } from '@mobile/bridge/native';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
@@ -27,7 +27,6 @@
   import { useThemeColor } from '@app/composables/useThemeColor.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
-  import { watchOnce } from '@vueuse/core';
 
   const { openWindow, openedWindows, closeWindow } = useWindows();
   const { themeName } = useAppSettings();
@@ -51,12 +50,13 @@
   });
 
   // waiting for the first status response then check news and open up player
-  watchOnce(
+  watch(
     () => song.id,
     () => {
       openWindow(Win.PLAYER);
       closeWindow(Win.LOADING);
       openNewsIfUpdated();
     },
+    { once: true },
   );
 </script>

@@ -16,9 +16,8 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, watch } from 'vue';
+  import { onMounted } from 'vue';
   import { Native } from '@mobile/bridge/native';
-  import { useI18n } from 'vue-i18n';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
@@ -30,9 +29,8 @@
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
   import { watchOnce } from '@vueuse/core';
 
-  const i18n = useI18n();
   const { openWindow, openedWindows, closeWindow } = useWindows();
-  const { themeName, language } = useAppSettings();
+  const { themeName } = useAppSettings();
   const { backgroundColor, isColorMode, initBackground } = useBackgrounds();
   const { openNewsIfUpdated } = useNewsPopup();
   const { auth } = usePlatform();
@@ -45,17 +43,7 @@
     syncBackgroundNative();
   });
 
-  watch(
-    () => language.value,
-    () => {
-      i18n.locale.value = language.value;
-    },
-  );
-
   onMounted(() => {
-    // todo
-    i18n.locale.value = language.value;
-
     openWindow(Win.LOADING);
     setTimeout(() => Native.onReady(), 1000); // let loading animation play a bit
 

@@ -1,5 +1,5 @@
 import { BR, DE, US, RU, ES, IT, JP, KR, TW, TR, UA, FR, CN } from 'country-flag-icons/string/3x2';
-import CA from './flags/catalonia';
+import CA from '@locales/flags/catalonia.ts';
 
 export default {
   'ca-ES': CA,

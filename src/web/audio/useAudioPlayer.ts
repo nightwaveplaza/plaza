@@ -2,7 +2,7 @@ import Hls, { type ErrorData } from 'hls.js';
 import { effectScope, watch } from 'vue';
 import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
 import { PlayerState } from '@app/types/types.ts';
-import { useVisual } from '@app/composables/player/useVisual.ts';
+import { useVisual } from '@web/audio/useVisual.ts';
 import { useAppSettings } from '@app/composables/useAppSettings.ts';
 import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
 import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
@@ -45,7 +45,7 @@ let detachAudioListeners: (() => void) | null = null;
 export function useAudioPlayer(): {
   playAudio: () => void;
   stopAudio: () => void;
-  setVisualCanvas: (canvas: HTMLCanvasElement) => void;
+  setVisualCanvas: (canvas: HTMLCanvasElement | null) => void;
 } {
   const { volume } = useVolumeControl();
   const { prepareVisual, startVisual, stopVisual } = useVisual();
@@ -376,7 +376,7 @@ export function useAudioPlayer(): {
     }
   }
 
-  function setVisualCanvas(canvas: HTMLCanvasElement): void {
+  function setVisualCanvas(canvas: HTMLCanvasElement | null): void {
     visualCanvas = canvas;
   }
 

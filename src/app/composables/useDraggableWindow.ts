@@ -1,7 +1,7 @@
 import { nextTick, onMounted, ref, type Ref } from 'vue';
 import { useWindows } from '@app/composables/useWindows.ts';
 import { useEventListener } from '@vueuse/core';
-import { isMobile } from '@app/utils/helpers.ts';
+import { usePlatform } from '@app/platform/index.ts';
 
 // Snap threshold depends on pointer precision (touch vs mouse)
 const SNAP_SIZE = 5;
@@ -9,6 +9,7 @@ const DOUBLE_CLICK_DELAY = 300;
 
 export function useDraggableWindow(windowRef: Ref<HTMLElement | null>, winId: string) {
   const { openedWindows, moveTo } = useWindows();
+  const { features } = usePlatform();
 
   // State
   const isDragging = ref(false);
@@ -153,7 +154,7 @@ export function useDraggableWindow(windowRef: Ref<HTMLElement | null>, winId: st
       const currentW = window.innerWidth;
 
       // Calculate coordinates only when width changed (orientation)
-      if (isMobile() && currentW === lastW) {
+      if (features.orientationOnlyResize && currentW === lastW) {
         return;
       }
 

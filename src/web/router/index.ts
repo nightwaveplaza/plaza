@@ -1,4 +1,4 @@
-import routes from '@app/router/routes.ts';
+import routes from '@web/router/routes.ts';
 import { createRouter, createWebHistory } from 'vue-router';
 
 export const router = createRouter({

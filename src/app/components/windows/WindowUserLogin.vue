@@ -39,7 +39,7 @@
               {{ t('win.user_login.btn_forgot_password') }}
             </a>
 
-            <win-checkbox v-if="!isMobile()" v-model="fields.remember">
+            <win-checkbox v-if="features.rememberMe" v-model="fields.remember">
               {{ t('win.user_login.remember_me') }}
             </win-checkbox>
           </div>
@@ -64,20 +64,19 @@
 <script setup lang="ts">
   import { reactive } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import { isMobile } from '@app/utils/helpers.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { type UserLoginForm, Win } from '@app/types';
   import { useAuth } from '@app/composables/useAuth.ts';
-  import { setApiToken } from '@app/api';
   import { useApi } from '@app/composables/useApi.ts';
-  import { authApi } from '@app/api/auth.api.ts';
+  import { usePlatform } from '@app/platform/index.ts';
   import type { ApiError } from '@app/utils/apiErrorHandler.ts';
 
   const { t } = useI18n();
   const { openWindow, closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
-  const { execute: loginUser, isLoading } = useApi(isMobile() ? authApi.token : authApi.login);
+  const { auth, features } = usePlatform();
+  const { execute: loginUser, isLoading } = useApi(auth.login);
   const { user } = useAuth();
 
   const fields: UserLoginForm = reactive({
@@ -94,9 +93,6 @@
     try {
       const res = await loginUser(fields);
       user.value = res.data;
-      if (res.token) {
-        setApiToken(res.token);
-      }
     } catch (e) {
       showAlert((e as ApiError).message, t('errors.error'));
       return;

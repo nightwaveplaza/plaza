@@ -18,17 +18,14 @@
         </div>
 
         <div class="row my-1 my-sm-2 py-1 gx-0">
-          <div
-            class="col-12 col-md-7 pe-0 pe-md-2"
-            :class="{ 'col-md-7': !isMobile(), 'pe-md-2': !isMobile(), 'col-md-6': isMobile() }"
-          >
+          <div class="col-12 col-md-7 pe-0 pe-md-2">
             <div class="text-field p-0 m-0 player-time-container">
-              <canvas v-if="!isMobile()" ref="canvas" class="player-visual" />
-              <win-player-time ref="time" @stop-by-timer="stopAudio" />
+              <win-player-visual v-if="features.visualizer" />
+              <win-player-time ref="time" @stop-by-timer="audio.stop" />
             </div>
           </div>
 
-          <div v-if="!isMobile()" class="col col-md-5 d-none d-md-block position-relative">
+          <div v-if="features.volume" class="col col-md-5 d-none d-md-block position-relative">
             <win-player-volume :volume="volume" @update-volume="setVolume" />
           </div>
         </div>
@@ -70,25 +67,21 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, ref, watch } from 'vue';
+  import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type WinPlayerTime from '@app/components/player/WinPlayerTime.vue';
   import { PlayerState } from '@app/types/types.ts';
   import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
-  import { useAudioPlayer } from '@app/composables/player/useAudioPlayer.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { Win } from '@app/types';
   import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
-  import { isMobile } from '@app/utils/helpers.ts';
-  import { useNativeAudioPlayer } from '@app/composables/useNativeAudioPlayer.ts';
   import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
+  import { usePlatform } from '@app/platform/index.ts';
 
   const { volume } = useVolumeControl();
-  const { playAudio, stopAudio, setVisualCanvas } = isMobile()
-    ? useNativeAudioPlayer()
-    : useAudioPlayer();
+  const { audio, features } = usePlatform();
   const { song } = useNowPlayingStatus();
 
   const { t } = useI18n();
@@ -97,8 +90,7 @@
   const { state } = usePlayerPlayback();
   const { sleepTime } = useSleepTimer();
 
-  const time = !isMobile() ? ref<InstanceType<typeof WinPlayerTime>>() : undefined;
-  const canvas = !isMobile() ? ref<InstanceType<typeof HTMLCanvasElement>>() : undefined;
+  const time = ref<InstanceType<typeof WinPlayerTime>>();
 
   const artwork = computed(() => {
     return song.artwork_src ?? 'https://i.plaza.one/artwork_dead.jpg';
@@ -118,15 +110,16 @@
   const isPlaying = computed(() => state.value === PlayerState.PLAYING);
   const timerColor = computed(() => (sleepTime.value > 0 ? '#3455DB' : ''));
 
-  function setVolume(vol: number) {
+  function setVolume(vol: number): void {
     volume.value = vol;
+    time.value?.showText(t('win.player.volume', { volume: vol }));
   }
 
   function play(): void {
     if (state.value === PlayerState.IDLE) {
-      playAudio();
+      audio.play();
     } else {
-      stopAudio();
+      audio.stop();
     }
   }
 
@@ -139,16 +132,4 @@
   function openTimerWindow(): void {
     openWindow(Win.PLAYER_TIMER);
   }
-
-  onMounted(() => {
-    if (!isMobile()) {
-      if (canvas?.value) {
-        setVisualCanvas(canvas.value);
-      }
-
-      watch(volume, newVolume => {
-        time?.value?.showText(t('win.player.volume', { volume: newVolume }));
-      });
-    }
-  });
 </script>

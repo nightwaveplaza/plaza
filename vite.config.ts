@@ -11,8 +11,10 @@ export default ({ mode }: { mode: string }): UserConfig => {
 
   const appType = env.VITE_APP;
 
-  if (!appType) {
-    throw new Error('VITE_APP is not defined');
+  if (appType !== 'web' && appType !== 'mobile') {
+    throw new Error(
+      'Target is not set. Run a target script such as `yarn dev:web`, `yarn dev:mobile`, `yarn build:web`, or `yarn build:mobile`.',
+    );
   }
 
   const root: string = resolve(__dirname, 'src/' + appType);
@@ -53,10 +55,10 @@ export default ({ mode }: { mode: string }): UserConfig => {
             if (id.includes('src/ui/styles')) {
               return 'ui';
             }
-            if (id.includes('app/styles/app')) {
+            if (id.includes('web/styles/app')) {
               return 'app';
             }
-            if (id.includes('app/styles/dist')) {
+            if (id.includes('web/styles/dist')) {
               return 'dist';
             }
           },
@@ -74,6 +76,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
     resolve: {
       alias: {
         '@app': fileURLToPath(new URL('./src/app', import.meta.url)),
+        '@web': fileURLToPath(new URL('./src/web', import.meta.url)),
         '@mobile': fileURLToPath(new URL('./src/mobile', import.meta.url)),
         '@locales': fileURLToPath(new URL('./src/locales', import.meta.url)),
         '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)),

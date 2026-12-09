@@ -1,6 +1,5 @@
 import { computed } from 'vue';
 import { type BackgroundImage, BackgroundMode } from '@app/types';
-import { isMobile } from '@app/utils/helpers.ts';
 import { useLocalStorage } from '@vueuse/core';
 import { useApi } from '@app/composables/useApi.ts';
 import { backgroundApi } from '@app/api/background.api.ts';
@@ -40,9 +39,7 @@ export function useBackgrounds() {
   );
   const isRandomMode = computed(() => backgroundMode.value === BackgroundMode.RANDOM);
   const isColorMode = computed(() => backgroundMode.value === BackgroundMode.COLOR);
-  const backgroundColor = computed(() =>
-    isMobile() && !isColorMode.value ? 'transparent' : background.value.color,
-  );
+  const backgroundColor = computed(() => background.value.color);
 
   const initBackground = async () => {
     if (backgroundList == null) {

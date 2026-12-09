@@ -75,7 +75,7 @@
           <win-checkbox v-model="lowQuality" @update:model-value="qualityChanged">
             {{ t('win.settings.low_quality') }}
           </win-checkbox>
-          <win-checkbox v-if="!isMobile()" v-model="useHls" @update:model-value="qualityChanged">
+          <win-checkbox v-if="features.hls" v-model="useHls" @update:model-value="qualityChanged">
             HLS
           </win-checkbox>
         </win-stack>
@@ -97,16 +97,17 @@
   import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { UiSelectOption } from '@ui/types.ts';
-  import { isMobile } from '@app/utils/helpers.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
+  import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
 
   const { t } = useI18n();
   const { openWindow, closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
+  const { features } = usePlatform();
   const { theme, taskbarPosition, useHls, lowQuality } = useAppSettings();
   const {
     background,

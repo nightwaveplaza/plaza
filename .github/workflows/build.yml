@@ -6,15 +6,62 @@ on:
       - master
     tags:
       - 'app-v*'
+  pull_request:
+    branches:
+      - master
 
 env:
   VITE_API_URL: https://api.plaza.one
   VITE_REVERB_APP_ID: ${{ secrets.VITE_REVERB_APP_ID }}
 
 jobs:
+  verify-builds:
+    if: >-
+      (github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/')) ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Pull latest translations
+        run: yarn crowdin pull
+        env:
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
+      - name: Type-check
+        run: yarn typecheck
+
+      - name: Build and verify targets
+        run: |
+          OUT=$(mktemp -d)
+          VITE_BUILD_PATH="$OUT/mobile" yarn build:mobile
+          VITE_BUILD_PATH="$OUT/web" yarn build:web
+          NGINX_ROUTES_OUT_DIR="$OUT/web" yarn nginx-routes
+
+          test "$(ls "$OUT/mobile/assets" | grep -c hls || true)" -eq 0
+          ! grep -rlq createMediaElementSource "$OUT/mobile/assets"
+          ! grep -rlq noUiSlider "$OUT/mobile/assets"
+
+          ! grep -rlqE "AndroidInterface|ios_app" "$OUT/web/assets"
+          ls "$OUT/web/assets" | grep -q hls
+          test -f "$OUT/web/plaza.m3u"
+          test -f "$OUT/web/terms/privacy.html"
+          test -f "$OUT/web/generated-routes.conf"
+
   # OTA-deploy
   build-mobile-ota:
-    if: startsWith(github.ref_name, 'app-') || github.ref_name == 'master'
+    if: github.event_name == 'push' && (startsWith(github.ref_name, 'app-') || github.ref_name == 'master')
     runs-on: ubuntu-latest
 
     steps:
@@ -55,7 +102,7 @@ jobs:
       - name: Build mobile target
         run: |
           rm -rf dist
-          VITE_APP=mobile yarn build
+          yarn build:mobile
           mv dist dist-mobile
 
       # --- ZIP MOBILE ---

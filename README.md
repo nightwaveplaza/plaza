@@ -6,46 +6,49 @@
 ![Yarn](https://img.shields.io/badge/yarn-1.x-2c8ebb?logo=yarn&logoColor=white)
 [![License](https://img.shields.io/github/license/nightwaveplaza/plaza)](LICENSE)
 
-#  🌃 Nightwave Plaza
+# 🌃 Nightwave Plaza
 
-Nightwave Plaza is a continuously running online radio station focused on vaporwave and future funk.
-
-This repository contains the frontend monorepo powering the Nightwave Plaza web interface and mobile app view.
-
-🌐 https://plaza.one  
+Nightwave Plaza is a 24/7 vaporwave and future funk radio station at https://plaza.one. This repository holds the frontend code for the web interface and mobile webview.
 
 ---
 
 ## 📦 Repo Structure
+
 ```
 src/
-  app/ # Shared application code
-  mobile/ # Mobile-specific code
+  app/     # Shared application core and platform contract
+  web/     # Web app target
+  mobile/  # Mobile webview target
+  ui/      # Windows 95/98 UI kit
+  locales/ # Locale files from Crowdin
 ```
 
 ## 🏗 Build
+
 ### Web
 
-Configure .env:
-```
+Copy `.env.example` to `.env`:
+
+```env
 VITE_API_URL=https://api.plaza.one
-VITE_APP=app
-VITE_BUILD_PATH=/plaza/build
+VITE_REVERB_APP_ID=
+VITE_BUILD_PATH=dist
 ```
 
-Then build:
+Install dependencies and run a command:
+
 ```bash
-yarn build
+yarn install
+yarn dev:web     # Local Vite dev server (web)
+yarn lint        # ESLint check
+yarn typecheck   # Type-check with vue-tsc
+yarn build:web   # Production web build to VITE_BUILD_PATH
 ```
-
-The output directory will contain the production-ready bundle.
 
 ### Mobile View
-The mobile build uses the same configuration, but you need to set `VITE_APP=mobile` in your env. 
 
-It is intended to be embedded inside the native Android / iOS applications and does not function as a standalone mobile application.
+Run `yarn dev:mobile` or `yarn build:mobile` with the same `.env` configuration. Native Android and iOS apps embed this target in a webview, so it does not run standalone.
 
 ## 🌍 Translations
 
-Localization is managed via Crowdin. You can help translate the application into your language here:
-https://crowdin.com/project/nightwave-plaza
+Translate Nightwave Plaza into your language on Crowdin: https://crowdin.com/project/nightwave-plaza

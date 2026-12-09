@@ -8,7 +8,10 @@
             <img src="@app/assets/img/pc.png" style="width: 64px" alt="" />
             <win-stack gap="xs">
               <p class="lead mb-0">Nightwave Plaza</p>
-              <p class="mb-0">{{ t('win.about.version') }}: {{ appVersion }}{{ version }}</p>
+              <p class="mb-0">
+                {{ t('win.about.version') }}: {{ hostVersion ? `${hostVersion} / ` : ''
+                }}{{ version }}
+              </p>
               <p class="mb-0">&copy; 2015-2026 Nightwave Plaza</p>
             </win-stack>
           </win-row>
@@ -185,25 +188,15 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n';
-  import { isMobile } from '@app/utils/helpers.ts';
-  import { onMounted, ref } from 'vue';
-  import { Native } from '@mobile/bridge/native.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
+  import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
 
   const { t } = useI18n();
   const { openWindow, closeWindow } = useWindows();
+  const { hostVersion } = usePlatform();
 
   const version = __APP_VERSION__ ?? 'n/a';
-  const appVersion = ref('');
-
-  onMounted(() => {
-    if (isMobile()) {
-      Native.getAppVersion().then(version => {
-        appVersion.value = version + ' / ';
-      });
-    }
-  });
 
   function openNews(): void {
     openWindow(Win.NEWS);

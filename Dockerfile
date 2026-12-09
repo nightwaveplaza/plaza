@@ -4,11 +4,9 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 # Vite bakes VITE_* into the bundle at build time, so they must be build args
-ARG VITE_APP=app
 ARG VITE_API_URL=https://api.plaza.one
 ARG VITE_REVERB_APP_ID
-ENV VITE_APP=$VITE_APP \
-    VITE_API_URL=$VITE_API_URL \
+ENV VITE_API_URL=$VITE_API_URL \
     VITE_REVERB_APP_ID=$VITE_REVERB_APP_ID
 
 COPY package.json yarn.lock ./
@@ -19,7 +17,7 @@ COPY . .
 # Translations are not in git, pull fresh ones from Crowdin
 ARG CROWDIN_PERSONAL_TOKEN
 RUN yarn crowdin pull
-RUN yarn build
+RUN yarn build:web
 # Emit the nginx SPA routes map (dist/generated-routes.conf) only for the container
 RUN yarn nginx-routes \
     && test -f dist/generated-routes.conf

@@ -9,32 +9,36 @@ Frontend for **Nightwave Plaza** ([https://plaza.one](https://plaza.one)), a 24/
 ## Commands
 
 ```bash
-yarn dev            # Vite dev server (requires VITE_APP set, see below)
-yarn build          # Production build to VITE_BUILD_PATH (default dist/)
-yarn build-tsc      # Type-check with vue-tsc, then build
-yarn watch          # Rebuild on change (NODE_ENV=development)
+yarn dev:web        # Vite dev server (web)
+yarn dev:mobile     # Vite dev server (mobile webview)
+yarn build:web      # Production web build to VITE_BUILD_PATH (default dist/)
+yarn build:mobile   # Production mobile build to VITE_BUILD_PATH (default dist/)
+yarn watch:web      # Rebuild web target on change (NODE_ENV=development)
+yarn watch:mobile   # Rebuild mobile target on change (NODE_ENV=development)
+yarn preview:web    # Preview a production web build
+yarn preview:mobile # Preview a production mobile build
+yarn typecheck      # Type-check with vue-tsc
 yarn lint           # ESLint over .vue/.ts/.js etc.
-yarn preview        # Preview a production build
 ```
 
-- **Verification:** There is no unit test suite. After making changes, verify your work with `yarn lint` and `npx vue-tsc --noEmit` (or `yarn build-tsc`).
+- **Verification:** There is no unit test suite. After making changes, verify your work with `yarn lint` and `yarn typecheck`.
 - **TypeScript:** `tsconfig.json` is strict (`strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`).
 
-## Build targets — `VITE_APP` is required
+## Build targets
 
-`vite.config.ts` reads `VITE_APP` and throws if unset. It selects the Vite `root` as `src/<VITE_APP>/`:
+Target selection is passed via `VITE_APP` by the `package.json` scripts (`dev:web`, `build:mobile`, etc.), not via `.env`. `vite.config.ts` selects the Vite `root` as `src/<VITE_APP>/`:
 
-- **`VITE_APP=app`** — the web app (`src/app`). `base: '/'`, uses `vue-router` (history mode).
-- **`VITE_APP=mobile`** — a webview embedded in the native Android/iOS apps (`src/mobile`). `base: ''`, no router, adds `@vitejs/plugin-legacy` (targets Chrome ≥51 / iOS ≥12) in production builds. Not a standalone app.
+- **`web` (`yarn dev:web` / `yarn build:web`)** — the web app (`src/web`). `base: '/'`, uses `vue-router` (history mode).
+- **`mobile` (`yarn dev:mobile` / `yarn build:mobile`)** — a webview embedded in the native Android/iOS apps (`src/mobile`). `base: ''`, no router, adds `@vitejs/plugin-legacy` (targets Chrome ≥51 / iOS ≥12) in production builds. Not a standalone app.
 
-Set the target via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_APP`, `VITE_BUILD_PATH`. `import.meta.env.VITE_APP` is checked at runtime by `isMobile()` in `src/app/utils/helpers.ts` — use this helper to branch web vs. mobile behavior.
+Configure environment variables via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_REVERB_APP_ID`, `VITE_BUILD_PATH`. Platform-specific behavior and feature flags live behind `usePlatform()` (`src/app/platform/index.ts`), implemented once per target in `src/web/platform.ts` and `src/mobile/platform.ts`.
 
-**Path aliases** (both Vite and tsconfig): `@ui/*` → `src/ui/*`, `@app/*` → `src/app/*`, `@mobile/*` → `src/mobile/*`, `@locales/*` → `src/locales/*`. `hls.js` is aliased to its light build.
+**Path aliases** (both Vite and tsconfig): `@ui/*` → `src/ui/*`, `@app/*` → `src/app/*`, `@web/*` → `src/web/*`, `@mobile/*` → `src/mobile/*`, `@locales/*` → `src/locales/*`. `hls.js` is aliased to its light build.
 
 ## Architecture
 
 ### Two entry points, shared components & `@ui` UI kit
-`src/app/app.ts` and `src/mobile/app.ts` both create the Vue app, install the internal Windows 95/98 UI kit plugin (`plazaUi` from `@ui/index.ts`, configured with `{ resolveIcon: getIcon }` to decouple icon resolution), and register the component plugin bundles from `src/app/components/{extra,player,windows}` (each folder's `index.ts` is a Vue plugin registering its components globally). Do not manually import globally registered components inside `.vue` files (except `import type` for component refs). `src/ui/` must remain independent of app code — ESLint forbids `@app/*`, `@mobile/*`, and `@locales/*` imports inside `src/ui/**`. The web entry also installs `vue-router`; mobile does not. Both mount `<App>` (from `src/app/views/App.vue` or `src/mobile/App.vue`).
+`src/web/app.ts` and `src/mobile/app.ts` both use `createPlazaApp()` (`src/app/bootstrap.ts`) to create the Vue app, install the internal Windows 95/98 UI kit plugin (`plazaUi` from `@ui/index.ts`, configured with `{ resolveIcon: getIcon }` to decouple icon resolution), register the component plugin bundles from `src/app/components/{extra,player,windows}` (each folder's `index.ts` is a Vue plugin registering its components globally), and install the target's `platform` plugin. Do not manually import globally registered components inside `.vue` files (except `import type` for component refs). `src/ui/` must remain independent of app/target code, and `src/app/` must remain independent of target code — ESLint forbids `@app/*`, `@web/*`, `@mobile/*`, and `@locales/*` imports inside `src/ui/**`, and forbids `@web/*` and `@mobile/*` imports inside `src/app/**`. The web entry also installs `vue-router`; mobile does not. Both mount `<App>` (from `src/web/views/App.vue` or `src/mobile/App.vue`).
 
 ### State management: composables as singletons
 There is **no Vuex or Pinia**. Shared state uses module-level `ref`s declared at the top of composable files in `src/app/composables/` — because ES modules are singletons, every caller of `useWindows()`, `useAuth()`, `useNowPlayingStatus()`, `useAppSettings()`, etc. shares the same reactive state. When adding cross-component state, follow this pattern (declare reactive state outside the exported composable function).
@@ -44,23 +48,23 @@ There is **no Vuex or Pinia**. Shared state uses module-level `ref`s declared at
 **To add a window:** add a `Win` enum value + `registry` entry in `windowsConfig.ts` + a `Window*.vue` component registered in `components/windows/index.ts`.
 
 ### Audio playback — web vs. native
-Playback is abstracted so UI components remain target-agnostic:
-- **Web** (`composables/player/useAudioPlayer.ts`): manages an HTML5 `<audio>` element, streams HLS via `hls.js` (falls back to `mp3`/`mp3_low` from `radio.plaza.one`), drives the MediaSession API and document title, and runs the canvas visualizer (`useVisual`).
-- **Mobile** (`composables/useNativeAudioPlayer.ts`): delegates play/stop to the native layer via the bridge; no in-webview audio element.
+Playback is abstracted behind the `audio` port on `usePlatform()` so UI components remain target-agnostic:
+- **Web** (`src/web/audio/useAudioPlayer.ts`): manages an HTML5 `<audio>` element, streams HLS via `hls.js` (falls back to `mp3`/`mp3_low` from `radio.plaza.one`), drives the MediaSession API and document title, and runs the canvas visualizer (`src/web/audio/useVisual.ts`).
+- **Mobile** (`src/mobile/platform.ts`): delegates play/stop to the native layer via the bridge; no in-webview audio element.
 
-Now-playing metadata, listener count, and reactions arrive over Laravel Reverb (Echo) — see `services/initAppSocket.ts` (connects to `wss://plaza.one/echo`, public channel `status`, events `status` / `listeners` / `reactions`, writes into `useNowPlayingStatus` / `useSocketStore`). The Reverb app key is `VITE_REVERB_APP_ID`. On mobile, the socket connects/disconnects in response to `app:start` / `app:stop` window events fired by the native layer.
+Now-playing metadata, listener count, and reactions arrive over Laravel Reverb (Echo) — see `services/initAppSocket.ts` (connects to `wss://plaza.one/echo`, public channel `status`, events `status` / `listeners` / `reactions`, writes into `useNowPlayingStatus` / `useSocketStore`). The Reverb app key is `VITE_REVERB_APP_ID`. On mobile, `src/mobile/platform.ts` connects/disconnects the socket controller in response to `app:start` / `app:stop` window events fired by the native layer.
 
 ### Native bridge (mobile)
-`src/mobile/bridge/native.ts` exposes a `Native` object that dispatches to `AndroidBridge` or `iOSBridge` depending on whether `AndroidInterface` is defined on `window`. This is the boundary for all webview↔native calls (play/stop audio, auth token, sleep timer, fullscreen, background, theme color, language, app version). Native → JS events are consumed via `composables/useNativeEvents.ts`.
+`src/mobile/bridge/native.ts` exposes a `Native` object that dispatches to `AndroidBridge` or `iOSBridge` depending on whether `AndroidInterface` is defined on `window`. This is the boundary for all webview↔native calls (play/stop audio, auth token, sleep timer, fullscreen, background, theme color, language, app version). Native → JS events and state watchers are wired in `src/mobile/platform.ts`.
 
 ### API layer
-`src/app/api/index.ts` is a thin Axios wrapper (typed `get/post/put/delete`) with `withCredentials` cookie auth for web. Interceptors unwrap `response.data`, and on HTTP **419** transparently refresh the CSRF cookie (`/auth/csrf-cookie`) and retry once. On **mobile**, auth uses a Bearer token instead — `setApiToken()` stores it and pushes it to the native layer; the request interceptor attaches `Authorization: Bearer`. Per-resource calls live in `api/*.api.ts`. Wrap calls with `useApi()` (`composables/useApi.ts`) to get `{ data, error, isLoading, execute }` state.
+`src/app/api/index.ts` is a thin Axios wrapper (typed `get/post/put/delete`) with `withCredentials` cookie auth for web. The response interceptor unwraps `response.data`, while platform plugins attach their own interceptors in `install()`: web refreshes the CSRF cookie (`/auth/csrf-cookie`) on HTTP **419** and retries once; mobile attaches `Authorization: Bearer` using the token managed by `src/mobile/platform.ts`. Per-resource calls live in `api/*.api.ts`. Wrap calls with `useApi()` (`composables/useApi.ts`) to get `{ data, error, isLoading, execute }` state.
 
 ### i18n
 Uses `vue-i18n` with locales in `src/locales/*.json` managed via **Crowdin** (`crowdin.yml`). Default & fallback locale is `en-US`. A custom `postTranslation` hook in `_i18n.ts` falls back to the English string when a translation is empty. **Never hand-edit translated locale files** — only edit `src/locales/en-US.json`.
 
 ### Nginx routes generation
-`scripts/generate-nginx-routes.mjs` (run via `yarn nginx-routes` during Docker build) parses `src/app/router/routes.ts` and emits `dist/generated-routes.conf` (`map $uri$spa_match`) so nginx knows which paths are SPA routes. New web routes added to `routes.ts` are picked up automatically at container build time.
+`scripts/generate-nginx-routes.mjs` (run via `yarn nginx-routes` during Docker build) parses `src/web/router/routes.ts` and emits `dist/generated-routes.conf` (`map $uri$spa_match`) so nginx knows which paths are SPA routes. New web routes added to `routes.ts` are picked up automatically at container build time.
 
 ## UI Design Guidelines (Windows 95/98)
 
@@ -81,9 +85,9 @@ Nightwave Plaza strictly emulates **Windows 95/98** following Microsoft's *The W
 ## Conventions
 
 - **Vue components:** Use `<script setup lang="ts">` with typed `defineProps<...>()` and `defineEmits<...>()`. Follow the existing tag order and formatting enforced by Prettier (`.prettierrc`) and ESLint.
-- **No relative import paths:** Always use `@ui`, `@app`, `@mobile`, or `@locales` aliases (enforced by ESLint). Keep explicit `.ts` / `.vue` extensions on imports (`allowImportingTsExtensions` is enabled).
+- **No relative import paths:** Always use `@ui`, `@app`, `@web`, `@mobile`, or `@locales` aliases (enforced by ESLint). Keep explicit `.ts` / `.vue` extensions on imports (`allowImportingTsExtensions` is enabled).
 - **Unused variables:** Prefix intentionally unused function arguments with `_`.
-- **Styles:** Retro Windows 95/98 widget styles, spacing tokens (`_tokens.scss`), and themes live under `src/ui/styles/`; app- and mobile-specific SCSS lives under `src/app/styles` and `src/mobile/styles`.
+- **Styles:** Retro Windows 95/98 widget styles, spacing tokens (`_tokens.scss`), and themes live under `src/ui/styles/`; shared styles live under `src/app/styles`, and entry stylesheets under `src/web/styles` and `src/mobile/styles`.
 
 ### Comments
 - Comment only non-obvious logic — do not comment self-explanatory code.
@@ -93,4 +97,4 @@ Nightwave Plaza strictly emulates **Windows 95/98** following Microsoft's *The W
 
 ## CI / Release
 
-`.github/workflows/build.yml` pulls Crowdin translations and builds OTA webview bundles for the mobile target on pushes to `master` and `app-v*` / `web-v*` tags.
+`.github/workflows/build.yml` pulls Crowdin translations and runs `verify-builds` (typecheck + `web` and `mobile` builds + bundle marker and nginx route checks) on pushes to `master` and internal PRs, and `build-mobile-ota` for OTA webview bundles on pushes to `master` and `app-v*` tags.

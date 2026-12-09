@@ -3,14 +3,21 @@ import Pusher from 'pusher-js';
 import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus';
 import { useSocketStore } from '@app/composables/useSocketStore.ts';
 import type { StatusResource } from '@app/types';
-import { isMobile } from '@app/utils/helpers.ts';
-import { useEventListener } from '@vueuse/core';
 
-let isInitialized = false;
+export interface AppSocketController {
+  connect(): void;
+  disconnect(): void;
+}
 
-export function initAppSocket(): void {
-  if (isInitialized) return;
-  isInitialized = true;
+const noopController: AppSocketController = {
+  connect: () => {},
+  disconnect: () => {},
+};
+
+let controller: AppSocketController | null = null;
+
+export function initAppSocket(): AppSocketController {
+  if (controller) return controller;
 
   const { setStatus, listeners, reactions } = useNowPlayingStatus();
   const { isConnected, isDead } = useSocketStore();
@@ -18,7 +25,8 @@ export function initAppSocket(): void {
   const appId = import.meta.env.VITE_REVERB_APP_ID;
   if (!appId) {
     isDead.value = true;
-    return;
+    controller = noopController;
+    return controller;
   }
 
   // wsPath is prefixed to /app/<key>, so the socket is wss://plaza.one/echo/app/<key>
@@ -54,18 +62,20 @@ export function initAppSocket(): void {
       reactions.value = data.reactions;
     });
 
-  if (isMobile()) {
-    useEventListener(window, 'app:stop', () => {
+  controller = {
+    connect(): void {
+      const status = echo.connectionStatus();
+      if (status !== 'connected' && status !== 'connecting') {
+        // Reconnect the existing Pusher client so channel subscriptions and status listeners stay attached
+        echo.connector.pusher.connect();
+      }
+    },
+    disconnect(): void {
       if (echo.connectionStatus() === 'connected') {
         echo.disconnect();
       }
-    });
+    },
+  };
 
-    useEventListener(window, 'app:start', () => {
-      const status = echo.connectionStatus();
-      if (status !== 'connected' && status !== 'connecting') {
-        echo.connect();
-      }
-    });
-  }
+  return controller;
 }

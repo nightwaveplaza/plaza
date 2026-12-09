@@ -1,8 +1,14 @@
-import { type WindowHeaderButtons } from '@app/types/enums.ts';
+import { type Win, type WindowHeaderButtons } from '@app/types/enums.ts';
 
 export interface WindowConfig {
   width: number;
   height?: number;
+
+  resizable?: boolean;
+  minWidth?: number;
+  minHeight?: number;
+  maxWidth?: number;
+  maxHeight?: number;
 
   titleKey?: string;
   title?: string;
@@ -12,8 +18,16 @@ export interface WindowConfig {
   icon?: string;
 }
 
+export interface WindowBounds {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+}
+
 export interface WindowState extends WindowConfig {
   id: string;
+  win: Win;
   component: string;
 
   x: number;

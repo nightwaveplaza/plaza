@@ -28,6 +28,7 @@ export type {
   PlazaUiOptions,
   UiIcon,
   UiIconResolver,
+  UiResizeDirection,
   UiSelectOption,
   UiSpacing,
   WinTabItem,

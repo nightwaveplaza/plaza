@@ -1,50 +1,49 @@
 <template>
   <win-window-body fill-height gap="sm">
     <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
-    <win-list v-else ref="list" scroll class="win-flex-grow">
-            <template v-if="favs?.data && !isLoading">
-              <tr
-                v-for="(f, i) in favs.data"
-                :key="i"
-                :class="{ strike: deleted.includes(f.id) }"
-                class="hover"
-              >
-                <td class="artwork-cell" style="width: 62px">
-                  <img :src="f.song.artwork_src" alt="artwork" />
-                </td>
-                <td class="song-cell show-info" @click="showSongInfo(f.song.id)">
-                  <p>
-                    <strong>{{ f.song.artist }}</strong>
-                  </p>
-                  <div class="title">
-                    <p>{{ f.song.title }}</p>
-                  </div>
-                  <div class="date">
-                    <p>
-                      <i>{{ fmtDate(f.created_at) }}</i>
-                    </p>
-                  </div>
-                </td>
-                <td class="win-text-center" style="width: 70px">
-                  <a
-                    v-if="!deleted.includes(f.id)"
-                    class="link favorites-remove"
-                    role="button"
-                    @click="deleteLike(f.id)"
-                    >{{ t('win.user_favorites.remove') }}</a
-                  >
-                </td>
-              </tr>
-              <div class="ps__rail-y" style="display: block; top: 0; right: 0; height: 100%" />
-            </template>
-
-            <div v-else-if="!isLoading" class="favorites-empty">
-              <i18n-t keypath="win.user_favorites.list_empty" tag="i">
-                <template #icon>
-                  <i class="i icon-like" />
-                </template>
-              </i18n-t>
+    <win-list v-else scroll class="win-flex-grow">
+      <template v-if="favs?.data?.length">
+        <tr
+          v-for="(f, i) in favs.data"
+          :key="i"
+          :class="{ strike: deleted.includes(f.id) }"
+          class="hover"
+        >
+          <td class="artwork-cell" style="width: 62px">
+            <img :src="f.song.artwork_src" alt="artwork" />
+          </td>
+          <td class="song-cell show-info" @click="showSongInfo(f.song.id)">
+            <p>
+              <strong>{{ f.song.artist }}</strong>
+            </p>
+            <div class="title">
+              <p>{{ f.song.title }}</p>
             </div>
+            <div class="date">
+              <p>
+                <i>{{ fmtDate(f.created_at) }}</i>
+              </p>
+            </div>
+          </td>
+          <td class="win-text-center nowrap" style="width: 72px">
+            <a
+              v-if="!deleted.includes(f.id)"
+              class="link favorites-remove"
+              role="button"
+              @click="deleteLike(f.id)"
+              >{{ t('win.user_favorites.remove') }}</a
+            >
+          </td>
+        </tr>
+      </template>
+
+      <template v-if="!favs?.data?.length" #empty>
+        <i18n-t keypath="win.user_favorites.list_empty" tag="i">
+          <template #icon>
+            <i class="i icon-like" />
+          </template>
+        </i18n-t>
+      </template>
     </win-list>
 
     <win-actions align="between">
@@ -66,10 +65,10 @@
 
   <win-status-bar>
     <win-status-bar-cell>
-      {{ t('pagination.pages', { n: favs?.meta.last_page }) }}
+      {{ favs ? t('pagination.pages', { n: favs.meta.last_page }) : '...' }}
     </win-status-bar-cell>
-    <win-status-bar-cell grow>
-      {{ t('pagination.songs', { n: favs?.meta.total }) }}
+    <win-status-bar-cell grow truncate>
+      {{ favs ? t('pagination.songs', { n: favs.meta.total }) : '...' }}
     </win-status-bar-cell>
   </win-status-bar>
 </template>
@@ -131,17 +130,6 @@
 
 <style lang="scss">
   #window-user-favorites {
-    .favorites-empty {
-      position: absolute;
-      top: 1px;
-      left: 1px;
-      right: 1px;
-      bottom: 1px;
-      padding-top: 15px;
-      text-align: center;
-      background: white;
-    }
-
     .date {
       font-size: 10px;
       opacity: 0.8;

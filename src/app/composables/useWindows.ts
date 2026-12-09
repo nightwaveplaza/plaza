@@ -1,10 +1,17 @@
 import { ref } from 'vue';
-import { type AlertWindowParams, type SongWindowParams, Win, type WindowState } from '@app/types';
+import {
+  type AlertWindowParams,
+  type SongWindowParams,
+  Win,
+  type WindowBounds,
+  type WindowState,
+} from '@app/types';
 import { registry } from '@app/utils/windowsConfig.ts';
 
 const windows = ref(<Record<string, WindowState>>{});
 const activeWindow = ref('');
 const activeZIndex = ref(100);
+const savedSizes = new Map<Win, { width: number; height?: number }>();
 
 function applyInstanceParams(
   state: WindowState,
@@ -64,10 +71,20 @@ export function useWindows() {
 
     activeZIndex.value++;
 
+    const config = registry[win];
+    const saved = config.resizable ? savedSizes.get(win) : undefined;
+
     windows.value[winId] = {
-      ...registry[win],
+      ...config,
+      ...(saved
+        ? {
+            width: saved.width,
+            ...(saved.height !== undefined ? { height: saved.height } : {}),
+          }
+        : {}),
       params,
       id: winId,
+      win,
       x: 0,
       y: 0,
       isMinimized: false,
@@ -134,11 +151,27 @@ export function useWindows() {
     }
   };
 
-  const moveTo = (winId: Win | string, x: number, y: number): void => {
-    if (winId in windows.value) {
-      windows.value[winId]!.x = x;
-      windows.value[winId]!.y = y;
+  const setBounds = (winId: Win | string, bounds: WindowBounds): void => {
+    const state = windows.value[winId];
+    if (!state) {
+      return;
     }
+
+    if (bounds.x !== undefined) state.x = bounds.x;
+    if (bounds.y !== undefined) state.y = bounds.y;
+    if (bounds.width !== undefined) state.width = bounds.width;
+    if (bounds.height !== undefined) state.height = bounds.height;
+
+    if (state.resizable && (bounds.width !== undefined || bounds.height !== undefined)) {
+      savedSizes.set(state.win, {
+        width: state.width,
+        ...(state.height !== undefined ? { height: state.height } : {}),
+      });
+    }
+  };
+
+  const moveTo = (winId: Win | string, x: number, y: number): void => {
+    setBounds(winId, { x, y });
   };
 
   return {
@@ -149,6 +182,7 @@ export function useWindows() {
     minimizeWindow,
     toggleMinimize,
     pullUp,
+    setBounds,
     moveTo,
   };
 }

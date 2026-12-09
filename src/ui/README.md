@@ -28,6 +28,7 @@ src/ui/
 | Type | Purpose |
 | --- | --- |
 | `UiSpacing` | Spacing size: `none` / `xs` / `sm` / `md` (`--win-space-*` tokens) |
+| `UiResizeDirection` | Window resize direction: `n`, `s`, `e`, `w`, `ne`, `nw`, `se`, `sw` |
 | `UiIcon` | Icon `{ src, srcset? }` |
 | `UiIconResolver` | Function `name => UiIcon \| undefined` |
 | `UiSelectOption<T>` | Option for `WinSelect`: `{ value, label }` |
@@ -59,7 +60,7 @@ src/ui/
 
 | Component | Purpose | Main props |
 | --- | --- | --- |
-| `WinList` | Win95-style list / table | `scroll` (scrolling via simplebar) |
+| `WinList` | Win95-style list / table (supports `#empty` slot outside table) | `scroll` (scrolling via simplebar) |
 | `WinPagination` | Page navigation, emits `change(page)` | `pages`, `disabled` |
 | `WinLoadingBar` | Progress indicator (running blocks) | `height` |
 | `WinLoadingOverlay` | Loading overlay on top of content | `minHeight` |
@@ -75,7 +76,7 @@ src/ui/
 
 | Component | Purpose | Main props |
 | --- | --- | --- |
-| `WinWindowFrame` | Window frame: title, icon, minimize / maximize / close buttons. Emits `minimize`, `maximize`, `close`, `headerPointerdown` (used for dragging) | `title`, `icon`, `active`, `fillHeight`, `showMinimize`, `showMaximize`, `showClose` |
+| `WinWindowFrame` | Window frame: title, icon, minimize / maximize / close buttons. Emits `minimize`, `maximize`, `close`, `headerPointerdown` (dragging), `resizePointerdown` (resizing) | `title`, `icon`, `active`, `fillHeight`, `resizable`, `showMinimize`, `showMaximize`, `showClose` |
 | `WinWindowBody` | Window body with padding and a vertical gap | `padding`, `gap`, `fillHeight` |
 | `WinStack` | Vertical layout (flex column) | `gap`, `align`, `grow` |
 | `WinRow` | Horizontal layout (flex row) | `gap`, `align`, `justify`, `wrap`, `equal`, `stackMobile` |

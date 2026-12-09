@@ -9,11 +9,13 @@
     :icon="windowIcon"
     :active="isActive"
     :fill-height="Boolean(windowState.height)"
+    :resizable="canResize"
     :show-minimize="showMinimizeButton"
     :show-maximize="showMaximizeButton"
     :show-close="showCloseButton"
-    @mousedown="pullUp"
+    @pointerdown="pullUp"
     @header-pointerdown="handleDragStart"
+    @resize-pointerdown="handleResizeStart"
     @minimize="minimize"
     @maximize="toggleFullScreen"
     @close="close"
@@ -23,24 +25,14 @@
 </template>
 
 <script setup lang="ts">
-  import {
-    computed,
-    type CSSProperties,
-    onMounted,
-    provide,
-    type Ref,
-    ref,
-    toRef,
-    watch,
-  } from 'vue';
+  import { computed, type CSSProperties, provide, type Ref, ref, toRef, watch } from 'vue';
   import type WinWindowFrame from '@ui/components/layout/WinWindowFrame.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
-  import { useDraggableWindow } from '@app/composables/useDraggableWindow.ts';
+  import { useWindowGeometry } from '@app/composables/useWindowGeometry.ts';
   import { useI18n } from 'vue-i18n';
   import { WindowHeaderButtons, type WindowState } from '@app/types';
   import { getWindowIcon } from '@app/utils/icons';
   import { usePlatform } from '@app/platform/index.ts';
-  import { useEventListener } from '@vueuse/core';
 
   const emit = defineEmits(['closed']);
   const {
@@ -72,7 +64,8 @@
     { flush: 'sync' },
   );
 
-  const { handleDragStart } = useDraggableWindow(windowRef, props.id);
+  const { canResize, renderedWidth, renderedHeight, handleDragStart, handleResizeStart } =
+    useWindowGeometry(windowRef, props.id);
 
   const windowState: Ref<WindowState> = computed(() => {
     return openedWindows.value[props.id]!;
@@ -83,18 +76,11 @@
     position: 'absolute',
     left: `${windowState.value.x}px`,
     top: `${windowState.value.y}px`,
-    transform: '',
-    width: `${windowState.value.width}px`,
-    maxWidth:
-      windowState.value.width > 0 && windowState.value.width <= 320
-        ? `${windowState.value.width}px`
-        : 'none',
-    maxHeight: windowState.value.height ? `${windowState.value.height}px` : 'none',
-    height: windowState.value.height ? `${actualHeight.value}px` : 'auto',
+    width: `${renderedWidth.value}px`,
+    height: renderedHeight.value !== undefined ? `${renderedHeight.value}px` : 'auto',
   }));
 
   const isActive = computed(() => activeWindow.value === props.id);
-  const actualHeight = ref(windowState.value.height ?? 0);
 
   const windowTitle = computed(() => {
     const { title, titleKey } = windowState.value;
@@ -139,25 +125,6 @@
   function close(): void {
     emit('closed');
     closeWindow(props.id);
-  }
-
-  const calculateHeight = (): void => {
-    if (!windowState.value.height) return;
-
-    const viewportH = window.visualViewport?.height ?? window.innerHeight;
-    const availableSpace = viewportH - 28 - 30; // taskbar height + paddings
-    const maxAllowedHeight = Math.max(40, availableSpace);
-
-    actualHeight.value = Math.min(windowState.value.height, maxAllowedHeight);
-  };
-
-  onMounted(() => {
-    calculateHeight();
-  });
-
-  useEventListener(window, 'resize', calculateHeight);
-  if (window.visualViewport) {
-    useEventListener(window.visualViewport, 'resize', calculateHeight);
   }
 
   defineExpose({

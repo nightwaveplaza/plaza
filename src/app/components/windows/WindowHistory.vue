@@ -1,7 +1,7 @@
 <template>
   <win-window-body fill-height gap="sm">
-    <win-row justify="between">
-      <span v-if="history?.data">
+    <win-row justify="between" gap="sm">
+      <span v-if="history?.data" class="history-range">
         {{
           t('win.history.showing_history', {
             from: fmtDay(history.date_range.from_date),
@@ -10,7 +10,7 @@
         }}
       </span>
       <span v-else />
-      <a href="https://plaza.one/lastfm" target="_blank">Last.fm</a>
+      <a href="https://plaza.one/lastfm" target="_blank" class="win-text-nowrap">Last.fm</a>
     </win-row>
 
     <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
@@ -24,7 +24,7 @@
                   {{ h.song.title }}
                 </p>
               </td>
-              <td class="win-text-end" style="width: 78px">
+              <td class="win-text-end nowrap" style="width: 78px">
                 <p>
                   {{ fmtDay(h.played_at) }}<br />
                   {{ fmtTime(h.played_at) }}
@@ -51,7 +51,7 @@
     <win-status-bar-cell>
       {{ history ? t('pagination.pages', { n: history.meta.last_page }) : '...' }}
     </win-status-bar-cell>
-    <win-status-bar-cell grow>
+    <win-status-bar-cell grow truncate>
       {{ history ? t('pagination.songs', { n: history.meta.total }) : '...' }}
     </win-status-bar-cell>
   </win-status-bar>
@@ -96,6 +96,13 @@
 
 <style lang="scss">
   #window-history {
+    .history-range {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .song-cell {
       padding: var(--win-space-xs) var(--win-space-xs) var(--win-space-xs) 0;
     }

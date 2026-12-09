@@ -11,6 +11,7 @@
   >.inner {
     position: relative;
     padding: 2px;
+    overflow: hidden;
 
     &--fill {
       display: flex;
@@ -19,7 +20,83 @@
     }
   }
 
+  &__resize-handle {
+    position: absolute;
+    z-index: 20;
+    touch-action: none;
+    user-select: none;
+
+    &--n {
+      top: -2px;
+      left: 6px;
+      right: 6px;
+      height: 5px;
+      cursor: ns-resize;
+    }
+
+    &--s {
+      bottom: -2px;
+      left: 6px;
+      right: 14px;
+      height: 5px;
+      cursor: ns-resize;
+    }
+
+    &--w {
+      left: -2px;
+      top: 6px;
+      bottom: 6px;
+      width: 5px;
+      cursor: ew-resize;
+    }
+
+    &--e {
+      right: -2px;
+      top: 6px;
+      bottom: 14px;
+      width: 5px;
+      cursor: ew-resize;
+    }
+
+    &--nw {
+      top: -3px;
+      left: -3px;
+      width: 8px;
+      height: 8px;
+      cursor: nwse-resize;
+    }
+
+    &--ne {
+      top: -3px;
+      right: -3px;
+      width: 8px;
+      height: 8px;
+      cursor: nesw-resize;
+    }
+
+    &--sw {
+      bottom: -3px;
+      left: -3px;
+      width: 8px;
+      height: 8px;
+      cursor: nesw-resize;
+    }
+
+    &--se {
+      bottom: -2px;
+      right: -2px;
+      width: 16px;
+      height: 16px;
+      cursor: nwse-resize;
+    }
+  }
+
   &__header {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 20px;
+    flex-shrink: 0;
     margin: 1px;
     padding: 2px;
     position: relative;
@@ -38,15 +115,26 @@
       background: var(--window-header-gradient-inactive);
     }
 
-    img {
-      float: left;
-      margin-right: 2px;
+    img,
+    .win-window__icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .win-window__title {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .buttons {
-      position: absolute;
-      right: 3px;
-      top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: auto;
       height: 16px;
       line-height: 0;
 

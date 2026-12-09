@@ -10,10 +10,17 @@
     position: relative;
   }
 
+  &__empty {
+    height: 100%;
+    padding: 15px var(--win-space-md);
+    text-align: center;
+  }
+
   table {
     width: 100%;
+    table-layout: fixed;
     border: none;
-    margin: 0 19px 0 1px;
+    margin: 0;
     border-collapse: collapse;
 
     tr {
@@ -30,9 +37,11 @@
 
       td {
         vertical-align: middle;
+        overflow-wrap: anywhere;
 
         &.nowrap {
           white-space: nowrap;
+          overflow-wrap: normal;
         }
 
         &.show-info {

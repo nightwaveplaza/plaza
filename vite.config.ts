@@ -11,11 +11,10 @@ export default ({ mode }: { mode: string }): UserConfig => {
 
   const appType = env.VITE_APP;
 
-  if (!appType) {
-    throw new Error('VITE_APP is not defined');
-  }
-  if (appType === 'app') {
-    throw new Error('VITE_APP=app was renamed to VITE_APP=web. Update your .env file.');
+  if (appType !== 'web' && appType !== 'mobile') {
+    throw new Error(
+      'Target is not set. Run a target script such as `yarn dev:web`, `yarn dev:mobile`, `yarn build:web`, or `yarn build:mobile`.',
+    );
   }
 
   const root: string = resolve(__dirname, 'src/' + appType);

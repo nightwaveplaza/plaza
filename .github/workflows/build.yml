@@ -37,13 +37,13 @@ jobs:
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
       - name: Type-check
-        run: npx vue-tsc --noEmit
+        run: yarn typecheck
 
       - name: Build and verify targets
         run: |
           OUT=$(mktemp -d)
-          VITE_APP=mobile VITE_BUILD_PATH="$OUT/mobile" yarn build
-          VITE_APP=web VITE_BUILD_PATH="$OUT/web" yarn build
+          VITE_BUILD_PATH="$OUT/mobile" yarn build:mobile
+          VITE_BUILD_PATH="$OUT/web" yarn build:web
           NGINX_ROUTES_OUT_DIR="$OUT/web" yarn nginx-routes
 
           test "$(ls "$OUT/mobile/assets" | grep -c hls || true)" -eq 0
@@ -99,7 +99,7 @@ jobs:
       - name: Build mobile target
         run: |
           rm -rf dist
-          VITE_APP=mobile yarn build
+          yarn build:mobile
           mv dist dist-mobile
 
       # --- ZIP MOBILE ---

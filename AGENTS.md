@@ -9,25 +9,29 @@ Frontend for **Nightwave Plaza** ([https://plaza.one](https://plaza.one)), a 24/
 ## Commands
 
 ```bash
-yarn dev            # Vite dev server (requires VITE_APP set, see below)
-yarn build          # Production build to VITE_BUILD_PATH (default dist/)
-yarn build-tsc      # Type-check with vue-tsc, then build
-yarn watch          # Rebuild on change (NODE_ENV=development)
+yarn dev:web        # Vite dev server (web)
+yarn dev:mobile     # Vite dev server (mobile webview)
+yarn build:web      # Production web build to VITE_BUILD_PATH (default dist/)
+yarn build:mobile   # Production mobile build to VITE_BUILD_PATH (default dist/)
+yarn watch:web      # Rebuild web target on change (NODE_ENV=development)
+yarn watch:mobile   # Rebuild mobile target on change (NODE_ENV=development)
+yarn preview:web    # Preview a production web build
+yarn preview:mobile # Preview a production mobile build
+yarn typecheck      # Type-check with vue-tsc
 yarn lint           # ESLint over .vue/.ts/.js etc.
-yarn preview        # Preview a production build
 ```
 
-- **Verification:** There is no unit test suite. After making changes, verify your work with `yarn lint` and `npx vue-tsc --noEmit` (or `yarn build-tsc`).
+- **Verification:** There is no unit test suite. After making changes, verify your work with `yarn lint` and `yarn typecheck`.
 - **TypeScript:** `tsconfig.json` is strict (`strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`).
 
-## Build targets — `VITE_APP` is required
+## Build targets
 
-`vite.config.ts` reads `VITE_APP` and throws if unset. It selects the Vite `root` as `src/<VITE_APP>/`:
+Target selection is passed via `VITE_APP` by the `package.json` scripts (`dev:web`, `build:mobile`, etc.), not via `.env`. `vite.config.ts` selects the Vite `root` as `src/<VITE_APP>/`:
 
-- **`VITE_APP=web`** — the web app (`src/web`). `base: '/'`, uses `vue-router` (history mode).
-- **`VITE_APP=mobile`** — a webview embedded in the native Android/iOS apps (`src/mobile`). `base: ''`, no router, adds `@vitejs/plugin-legacy` (targets Chrome ≥51 / iOS ≥12) in production builds. Not a standalone app.
+- **`web` (`yarn dev:web` / `yarn build:web`)** — the web app (`src/web`). `base: '/'`, uses `vue-router` (history mode).
+- **`mobile` (`yarn dev:mobile` / `yarn build:mobile`)** — a webview embedded in the native Android/iOS apps (`src/mobile`). `base: ''`, no router, adds `@vitejs/plugin-legacy` (targets Chrome ≥51 / iOS ≥12) in production builds. Not a standalone app.
 
-Set the target via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_APP`, `VITE_BUILD_PATH`. Platform-specific behavior and feature flags live behind `usePlatform()` (`src/app/platform/index.ts`), implemented once per target in `src/web/platform.ts` and `src/mobile/platform.ts`.
+Configure environment variables via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_REVERB_APP_ID`, `VITE_BUILD_PATH`. Platform-specific behavior and feature flags live behind `usePlatform()` (`src/app/platform/index.ts`), implemented once per target in `src/web/platform.ts` and `src/mobile/platform.ts`.
 
 **Path aliases** (both Vite and tsconfig): `@ui/*` → `src/ui/*`, `@app/*` → `src/app/*`, `@web/*` → `src/web/*`, `@mobile/*` → `src/mobile/*`, `@locales/*` → `src/locales/*`. `hls.js` is aliased to its light build.
 

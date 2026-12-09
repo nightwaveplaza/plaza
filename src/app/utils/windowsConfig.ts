@@ -45,7 +45,7 @@ export const registry: Record<Win, WindowConfig> = {
     width: 440,
     height: 600,
     resizable: true,
-    minWidth: 320,
+    minWidth: 340,
     minHeight: 280,
     icon: 'chart',
   },

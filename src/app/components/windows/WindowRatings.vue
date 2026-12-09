@@ -26,7 +26,7 @@
     <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
     <win-list v-else-if="songs" scroll class="win-flex-grow">
             <tr v-for="(s, i) in songs.data" :key="i" class="hover">
-              <td style="width: 25px">
+              <td class="nowrap" style="width: 28px">
                 {{ pad((page - 1) * songs.meta.per_page + i + 1) }}
               </td>
               <td class="song-cell show-info" @click="showSongInfo(s.song.id)">
@@ -37,7 +37,7 @@
                   {{ s.song.title }}
                 </p>
               </td>
-              <td class="win-text-end nowrap" style="width: 57px">
+              <td class="win-text-end nowrap" style="width: 64px">
                 {{ s.likes }}<i class="i icon-like" style="color: #c12727" />
               </td>
             </tr>
@@ -63,7 +63,7 @@
     <win-status-bar-cell>
       {{ songs ? t('pagination.pages', { n: songs?.meta.last_page }) : '...' }}
     </win-status-bar-cell>
-    <win-status-bar-cell grow>
+    <win-status-bar-cell grow truncate>
       {{ songs ? t('pagination.songs', { n: songs.meta.total }) : '...' }}
     </win-status-bar-cell>
   </win-status-bar>

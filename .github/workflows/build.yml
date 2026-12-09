@@ -9,6 +9,7 @@ on:
   pull_request:
     branches:
       - master
+  workflow_dispatch:
 
 env:
   VITE_API_URL: https://api.plaza.one
@@ -61,7 +62,7 @@ jobs:
 
   # OTA-deploy
   build-mobile-ota:
-    if: github.event_name == 'push' && (startsWith(github.ref_name, 'app-') || github.ref_name == 'master')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (startsWith(github.ref_name, 'app-') || github.ref_name == 'master'))
     runs-on: ubuntu-latest
 
     steps:

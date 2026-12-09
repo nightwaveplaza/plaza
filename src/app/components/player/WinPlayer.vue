@@ -18,17 +18,14 @@
         </div>
 
         <div class="row my-1 my-sm-2 py-1 gx-0">
-          <div
-            class="col-12 col-md-7 pe-0 pe-md-2"
-            :class="{ 'col-md-7': !isMobile(), 'pe-md-2': !isMobile(), 'col-md-6': isMobile() }"
-          >
+          <div class="col-12 col-md-7 pe-0 pe-md-2">
             <div class="text-field p-0 m-0 player-time-container">
               <win-player-visual v-if="features.visualizer" />
               <win-player-time ref="time" @stop-by-timer="audio.stop" />
             </div>
           </div>
 
-          <div v-if="!isMobile()" class="col col-md-5 d-none d-md-block position-relative">
+          <div v-if="features.volume" class="col col-md-5 d-none d-md-block position-relative">
             <win-player-volume :volume="volume" @update-volume="setVolume" />
           </div>
         </div>
@@ -70,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, ref, watch } from 'vue';
+  import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type WinPlayerTime from '@app/components/player/WinPlayerTime.vue';
   import { PlayerState } from '@app/types/types.ts';
@@ -80,7 +77,6 @@
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { Win } from '@app/types';
   import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
-  import { isMobile } from '@app/utils/helpers.ts';
   import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
   import { usePlatform } from '@app/platform/index.ts';
 
@@ -94,7 +90,7 @@
   const { state } = usePlayerPlayback();
   const { sleepTime } = useSleepTimer();
 
-  const time = !isMobile() ? ref<InstanceType<typeof WinPlayerTime>>() : undefined;
+  const time = ref<InstanceType<typeof WinPlayerTime>>();
 
   const artwork = computed(() => {
     return song.artwork_src ?? 'https://i.plaza.one/artwork_dead.jpg';
@@ -114,8 +110,9 @@
   const isPlaying = computed(() => state.value === PlayerState.PLAYING);
   const timerColor = computed(() => (sleepTime.value > 0 ? '#3455DB' : ''));
 
-  function setVolume(vol: number) {
+  function setVolume(vol: number): void {
     volume.value = vol;
+    time.value?.showText(t('win.player.volume', { volume: vol }));
   }
 
   function play(): void {
@@ -135,12 +132,4 @@
   function openTimerWindow(): void {
     openWindow(Win.PLAYER_TIMER);
   }
-
-  onMounted(() => {
-    if (!isMobile()) {
-      watch(volume, newVolume => {
-        time?.value?.showText(t('win.player.volume', { volume: newVolume }));
-      });
-    }
-  });
 </script>

@@ -37,7 +37,10 @@ export function syncBackgroundNative(): void {
 export default definePlatform({
   features: {
     visualizer: false,
+    volume: false,
+    hls: false,
     rememberMe: false,
+    orientationOnlyResize: true,
   },
   hostVersion,
   audio: {

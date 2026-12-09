@@ -1,5 +1,10 @@
 <template>
-  <div :class="themeName" :data-theme="themeName" :style="{ backgroundColor }" class="app-desktop">
+  <div
+    :class="themeName"
+    :data-theme="themeName"
+    :style="{ backgroundColor: isColorMode ? backgroundColor : 'transparent' }"
+    class="app-desktop"
+  >
     <win-window
       v-for="window in openedWindows"
       :id="window.id"
@@ -28,7 +33,7 @@
   const i18n = useI18n();
   const { openWindow, openedWindows, closeWindow } = useWindows();
   const { themeName, language } = useAppSettings();
-  const { backgroundColor, initBackground } = useBackgrounds();
+  const { backgroundColor, isColorMode, initBackground } = useBackgrounds();
   const { openNewsIfUpdated } = useNewsPopup();
   const { auth } = usePlatform();
 

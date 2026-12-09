@@ -20,7 +20,10 @@ export interface FullscreenControl {
 export interface Platform {
   readonly features: Readonly<{
     visualizer: boolean;
+    volume: boolean;
+    hls: boolean;
     rememberMe: boolean;
+    orientationOnlyResize: boolean;
   }>;
   readonly hostVersion: Readonly<Ref<string>>;
   readonly audio: AudioOutput;

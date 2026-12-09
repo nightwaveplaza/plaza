@@ -6,6 +6,7 @@ import { useAuth } from '@app/composables/useAuth.ts';
 import api, { addResponseErrorInterceptor, retryRequest } from '@app/api/index.ts';
 import { authApi } from '@app/api/auth.api.ts';
 import WinPlayerVisual from '@app/components/player/WinPlayerVisual.vue';
+import WinPlayerVolume from '@app/components/player/WinPlayerVolume.vue';
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retried?: boolean;
@@ -37,7 +38,10 @@ async function interceptCsrfError(err: AxiosError): Promise<unknown> {
 export default definePlatform({
   features: {
     visualizer: true,
+    volume: true,
+    hls: true,
     rememberMe: true,
+    orientationOnlyResize: false,
   },
   hostVersion: ref(''),
   audio: {
@@ -57,6 +61,7 @@ export default definePlatform({
   },
   install(app: App): void {
     app.component('WinPlayerVisual', WinPlayerVisual);
+    app.component('WinPlayerVolume', WinPlayerVolume);
     addResponseErrorInterceptor(interceptCsrfError);
   },
 });

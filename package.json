@@ -14,7 +14,8 @@
     "preview:mobile": "cross-env VITE_APP=mobile vite preview",
     "typecheck": "vue-tsc --noEmit",
     "nginx-routes": "node scripts/generate-nginx-routes.mjs",
-    "lint": "eslint . --ext .vue,.js,.jsx,.mjs,.ts,.tsx,.cts,.mts"
+    "lint": "eslint . --ext .vue,.js,.jsx,.mjs,.ts,.tsx,.cts,.mts",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@crowdin/cli": "^5.5.0",

@@ -82,6 +82,9 @@ jobs:
         env:
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
+      - name: Type-check
+        run: yarn typecheck
+
       - name: Set Version Variable
         run: |
           if [[ "${{ github.ref }}" == refs/tags/app-v* ]]; then

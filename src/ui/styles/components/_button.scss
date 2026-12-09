@@ -73,14 +73,12 @@
       var(--button-shadow-dark),
       var(--button-shadow-light)
     );
-    padding: 4px 6px 3px 8px;
   }
 
   &:active:enabled {
     box-shadow:
       inset 0 0 0 1px var(--button-border-active),
       inset 0 0 0 2px var(--button-shadow-dark);
-    padding: 4px 6px 3px 8px;
   }
 
   &--block {

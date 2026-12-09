@@ -23,7 +23,10 @@
   input {
     display: block;
     width: 100%;
-    text-align:center;
+    height: 23px;
+    padding: 4px;
+    line-height: 15px;
+    text-align: center;
     -moz-appearance: textfield;
 
     &::-webkit-outer-spin-button,

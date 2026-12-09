@@ -94,11 +94,6 @@
     color: var(--taskbar-font-color);
     justify-content: left;
 
-    &:active:enabled,
-    &.active {
-      padding: 4px 5px 2px 7px;
-    }
-
     .win-button__text {
 
       overflow: hidden;

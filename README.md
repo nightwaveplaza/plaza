@@ -6,42 +6,55 @@
 ![Yarn](https://img.shields.io/badge/yarn-1.x-2c8ebb?logo=yarn&logoColor=white)
 [![License](https://img.shields.io/github/license/nightwaveplaza/plaza)](LICENSE)
 
-#  🌃 Nightwave Plaza
+# 🌃 Nightwave Plaza
 
 Nightwave Plaza is a continuously running online radio station focused on vaporwave and future funk.
 
 This repository contains the frontend monorepo powering the Nightwave Plaza web interface and mobile app view.
 
-🌐 https://plaza.one  
+🌐 https://plaza.one
 
 ---
 
 ## 📦 Repo Structure
+
 ```
 src/
-  app/ # Shared application code
-  mobile/ # Mobile-specific code
+  app/     # Shared application core and platform contract
+  web/     # Web target (VITE_APP=web)
+  mobile/  # Mobile webview target (VITE_APP=mobile)
+  ui/      # Windows 95/98 UI kit
+  locales/ # i18n translations managed via Crowdin
 ```
 
 ## 🏗 Build
+
 ### Web
 
-Configure .env:
-```
+Install dependencies and copy `.env.example` to `.env`:
+
+```env
 VITE_API_URL=https://api.plaza.one
-VITE_APP=app
-VITE_BUILD_PATH=/plaza/build
+VITE_REVERB_APP_ID=
+VITE_APP=web
+VITE_BUILD_PATH=dist
 ```
 
-Then build:
+Then run dev server, checks, or production build:
+
 ```bash
-yarn build
+yarn install
+yarn dev        # Local Vite dev server
+yarn lint       # ESLint check
+yarn build-tsc  # Type-check with vue-tsc and build
+yarn build      # Production build to VITE_BUILD_PATH
 ```
 
 The output directory will contain the production-ready bundle.
 
 ### Mobile View
-The mobile build uses the same configuration, but you need to set `VITE_APP=mobile` in your env. 
+
+The mobile build uses the same configuration, with `VITE_APP=mobile` set in `.env`.
 
 It is intended to be embedded inside the native Android / iOS applications and does not function as a standalone mobile application.
 

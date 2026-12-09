@@ -1,19 +1,7 @@
 /// <reference types="vite/client" />
-import type { ifcAndroidInterface } from '@app/types/types.ts';
 
-declare global {
-  interface Window {
-    webkitAudioContext?: typeof AudioContext;
-    webkit?: {
-      messageHandlers?: {
-        ios_app?: {
-          postMessage: (message: { method: string; args: any[] }) => Promise<any>;
-        };
-      };
-    };
-  }
-
-  let AndroidInterface: ifcAndroidInterface;
+interface Window {
+  webkitAudioContext?: typeof AudioContext;
 }
 
 interface ImportMetaEnv {

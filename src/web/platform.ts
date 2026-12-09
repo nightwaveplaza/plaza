@@ -1,12 +1,12 @@
 import { ref, type App } from 'vue';
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { definePlatform } from '@app/platform/index.ts';
-import { useAudioPlayer } from '@app/composables/player/useAudioPlayer.ts';
+import { useAudioPlayer } from '@web/audio/useAudioPlayer.ts';
 import { useAuth } from '@app/composables/useAuth.ts';
 import api, { addResponseErrorInterceptor, retryRequest } from '@app/api/index.ts';
 import { authApi } from '@app/api/auth.api.ts';
-import WinPlayerVisual from '@app/components/player/WinPlayerVisual.vue';
-import WinPlayerVolume from '@app/components/player/WinPlayerVolume.vue';
+import WinPlayerVisual from '@web/components/WinPlayerVisual.vue';
+import WinPlayerVolume from '@web/components/WinPlayerVolume.vue';
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retried?: boolean;

@@ -29,6 +29,9 @@
       "@app/*": [
         "./src/app/*"
       ],
+      "@web/*": [
+        "./src/web/*"
+      ],
       "@mobile/*": [
         "./src/mobile/*"
       ],

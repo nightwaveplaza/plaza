@@ -49,8 +49,8 @@ export default typescriptEslint.config(
         {
           patterns: [
             {
-              group: ['@app/*', '@app', '@mobile/*', '@mobile', '@locales/*', '@locales'],
-              message: 'src/ui must not depend on @app, @mobile, or @locales.',
+              group: ['@app/*', '@app', '@web/*', '@web', '@mobile/*', '@mobile', '@locales/*', '@locales'],
+              message: 'src/ui must not depend on @app, @web, @mobile, or @locales.',
             },
           ],
         },
@@ -65,8 +65,8 @@ export default typescriptEslint.config(
         {
           patterns: [
             {
-              group: ['@mobile/*', '@mobile'],
-              message: 'src/app must not depend on @mobile.',
+              group: ['@web/*', '@web', '@mobile/*', '@mobile'],
+              message: 'src/app must not depend on @web or @mobile.',
             },
           ],
         },

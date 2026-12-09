@@ -4,7 +4,7 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 # Vite bakes VITE_* into the bundle at build time, so they must be build args
-ARG VITE_APP=app
+ARG VITE_APP=web
 ARG VITE_API_URL=https://api.plaza.one
 ARG VITE_REVERB_APP_ID
 ENV VITE_APP=$VITE_APP \

@@ -2,7 +2,7 @@ import Hls, { type ErrorData } from 'hls.js';
 import { effectScope, watch } from 'vue';
 import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
 import { PlayerState } from '@app/types/types.ts';
-import { useVisual } from '@app/composables/player/useVisual.ts';
+import { useVisual } from '@web/audio/useVisual.ts';
 import { useAppSettings } from '@app/composables/useAppSettings.ts';
 import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
 import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';

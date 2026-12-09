@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
   import { onMounted, onUnmounted, ref } from 'vue';
-  import { useAudioPlayer } from '@app/composables/player/useAudioPlayer.ts';
+  import { useAudioPlayer } from '@web/audio/useAudioPlayer.ts';
 
   const { setVisualCanvas } = useAudioPlayer();
   const canvas = ref<HTMLCanvasElement | null>(null);

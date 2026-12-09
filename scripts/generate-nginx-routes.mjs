@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const routesFile = process.env.NGINX_ROUTES_FILE ?? 'src/app/router/routes.ts'
+const routesFile = process.env.NGINX_ROUTES_FILE ?? 'src/web/router/routes.ts'
 const outDir = process.env.NGINX_ROUTES_OUT_DIR ?? 'dist'
 const mapVar = '$spa_match'
 

@@ -14,6 +14,9 @@ export default ({ mode }: { mode: string }): UserConfig => {
   if (!appType) {
     throw new Error('VITE_APP is not defined');
   }
+  if (appType === 'app') {
+    throw new Error('VITE_APP=app was renamed to VITE_APP=web. Update your .env file.');
+  }
 
   const root: string = resolve(__dirname, 'src/' + appType);
   const minify: boolean = env.NODE_ENV !== 'development';
@@ -53,10 +56,10 @@ export default ({ mode }: { mode: string }): UserConfig => {
             if (id.includes('src/ui/styles')) {
               return 'ui';
             }
-            if (id.includes('app/styles/app')) {
+            if (id.includes('web/styles/app')) {
               return 'app';
             }
-            if (id.includes('app/styles/dist')) {
+            if (id.includes('web/styles/dist')) {
               return 'dist';
             }
           },
@@ -74,6 +77,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
     resolve: {
       alias: {
         '@app': fileURLToPath(new URL('./src/app', import.meta.url)),
+        '@web': fileURLToPath(new URL('./src/web', import.meta.url)),
         '@mobile': fileURLToPath(new URL('./src/mobile', import.meta.url)),
         '@locales': fileURLToPath(new URL('./src/locales', import.meta.url)),
         '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)),

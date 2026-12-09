@@ -1,8 +1,8 @@
-import Index from '@app/views/Index.vue';
-import ResetPassword from '@app/views/ResetPassword.vue';
-import UserRegister from '@app/views/UserRegister.vue';
-import SupportUs from '@app/views/SupportUs.vue';
-import PageNotFound from '@app/views/PageNotFound.vue';
+import Index from '@web/views/Index.vue';
+import ResetPassword from '@web/views/ResetPassword.vue';
+import UserRegister from '@web/views/UserRegister.vue';
+import SupportUs from '@web/views/SupportUs.vue';
+import PageNotFound from '@web/views/PageNotFound.vue';
 
 export default [
   {

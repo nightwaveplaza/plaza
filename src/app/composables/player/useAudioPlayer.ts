@@ -45,7 +45,7 @@ let detachAudioListeners: (() => void) | null = null;
 export function useAudioPlayer(): {
   playAudio: () => void;
   stopAudio: () => void;
-  setVisualCanvas: (canvas: HTMLCanvasElement) => void;
+  setVisualCanvas: (canvas: HTMLCanvasElement | null) => void;
 } {
   const { volume } = useVolumeControl();
   const { prepareVisual, startVisual, stopVisual } = useVisual();
@@ -376,7 +376,7 @@ export function useAudioPlayer(): {
     }
   }
 
-  function setVisualCanvas(canvas: HTMLCanvasElement): void {
+  function setVisualCanvas(canvas: HTMLCanvasElement | null): void {
     visualCanvas = canvas;
   }
 

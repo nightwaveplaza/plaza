@@ -11,6 +11,7 @@ import { getIcon } from '@app/utils/icons.ts';
 import plazaExtraComponents from '@app/components/extra';
 import plazaPlayer from '@app/components/player';
 import plazaWindows from '@app/components/windows';
+import platform from '@app/platform/web.ts';
 import App from '@app/views/App.vue';
 
 $altcha.defaults.set({
@@ -37,6 +38,7 @@ app.use(plazaUi, { resolveIcon: getIcon });
 app.use(plazaExtraComponents);
 app.use(plazaPlayer);
 app.use(plazaWindows);
+app.use(platform);
 
 app.component('App', App);
 app.mount('#app');

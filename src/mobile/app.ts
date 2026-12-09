@@ -9,6 +9,7 @@ import { getIcon } from '@app/utils/icons.ts';
 import plazaExtraComponents from '@app/components/extra';
 import plazaPlayer from '@app/components/player';
 import plazaWindows from '@app/components/windows';
+import platform from '@mobile/platform.ts';
 import App from '@mobile/App.vue';
 import { i18n } from '@locales/_i18n.ts';
 
@@ -34,6 +35,7 @@ app.use(plazaUi, { resolveIcon: getIcon });
 app.use(plazaExtraComponents);
 app.use(plazaPlayer);
 app.use(plazaWindows);
+app.use(platform);
 
 app.component('app', App);
 app.mount('#app');

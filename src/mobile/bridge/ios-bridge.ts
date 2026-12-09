@@ -32,7 +32,7 @@ export const iOSBridge = {
     sendMessage<void>('setThemeColor', [theme]),
 };
 
-async function sendMessage<T>(method: string, args: Array<any> = []): Promise<T> {
+async function sendMessage<T>(method: string, args: unknown[] = []): Promise<T> {
   if (!window.webkit?.messageHandlers?.ios_app) {
     return Promise.reject(new Error(`Unable to send message to iOS. Message handler not found`));
   }

@@ -28,7 +28,7 @@ export interface BackgroundCollection {
   data: BackgroundImage[];
 }
 
-export interface BackgroundResponse extends ApiResource<BackgroundImage> {}
+export type BackgroundResponse = ApiResource<BackgroundImage>;
 
 /**
  * History
@@ -44,14 +44,14 @@ export interface HistoryCollection extends PaginatedCollection<History> {
 /**
  * News
  */
-export interface NewsCollection extends PaginatedCollection<News> {}
+export type NewsCollection = PaginatedCollection<News>;
 
-export interface NewsLatestResource extends ApiResource<News> {}
+export type NewsLatestResource = ApiResource<News>;
 
 /**
  * Ratings
  */
-export interface RatingsCollection extends PaginatedCollection<Rating> {}
+export type RatingsCollection = PaginatedCollection<Rating>;
 
 /**
  * Songs
@@ -98,8 +98,8 @@ export interface UserLoginResource {
   token: string | null;
 }
 
-export interface UserFavoritesCollection extends PaginatedCollection<{
+export type UserFavoritesCollection = PaginatedCollection<{
   id: number;
   song: Song;
   created_at: number;
-}> {}
+}>;

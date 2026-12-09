@@ -7,16 +7,16 @@
           <win-row gap="sm" align="center">
             <img src="@app/assets/img/pc.png" style="width: 64px" alt="" />
             <win-stack gap="xs">
-              <p class="lead mb-0">Nightwave Plaza</p>
-              <p class="mb-0">
+              <p class="lead">Nightwave Plaza</p>
+              <p>
                 {{ t('win.about.version') }}: {{ hostVersion ? `${hostVersion} / ` : ''
                 }}{{ version }}
               </p>
-              <p class="mb-0">&copy; 2015-2026 Nightwave Plaza</p>
+              <p>&copy; 2015-2026 Nightwave Plaza</p>
             </win-stack>
           </win-row>
 
-          <p class="mb-0">{{ t('win.about.welcome') }}</p>
+          <p>{{ t('win.about.welcome') }}</p>
 
           <win-group-box :title="t('win.about.contact_info')">
             <table class="is-selectable">
@@ -52,15 +52,15 @@
           </win-group-box>
 
           <win-group-box :title="t('win.about.submissions')">
-            <p class="mb-0">
+            <p>
               {{ t('win.about.submission_form') }}
-              <a href="https://plaza.one/submissions" target="_blank" class="text-nowrap">
+              <a href="https://plaza.one/submissions" target="_blank" class="win-text-nowrap">
                 https://plaza.one/submissions
               </a>
             </p>
           </win-group-box>
 
-          <div class="text-end">
+          <div class="win-text-end">
             <small
               ><a href="https://plaza.one/privacy" target="_blank">{{
                 t('win.about.privacy_policy')
@@ -75,19 +75,19 @@
         <win-stack gap="sm">
           <win-panel>
             <win-row gap="sm" justify="between" align="center">
-              <p class="text-center mb-0 win-flex-grow">{{ t('win.about.mobile_apps') }}</p>
+              <p class="win-text-center win-flex-grow">{{ t('win.about.mobile_apps') }}</p>
               <img src="@app/assets/img/mobilen.gif" alt="" />
             </win-row>
           </win-panel>
           <win-memo>
-            <win-row equal gap="sm" class="py-1">
-              <div class="text-center">
+            <win-row equal gap="sm" class="app-links">
+              <div class="win-text-center">
                 <a href="https://plaza.one/ios" target="_blank" class="app-link">
                   <img src="@app/assets/img/app_ios.png" class="app-icon" alt="" /><br />
                   Apple iOS.app
                 </a>
               </div>
-              <div class="text-center">
+              <div class="win-text-center">
                 <a href="https://plaza.one/googleplay" target="_blank" class="app-link">
                   <img src="@app/assets/img/app_android.png" class="app-icon" alt="" /><br />
                   Android.app
@@ -101,7 +101,7 @@
       <!-- Streams tab -->
       <win-tab name="streams" :label="t('win.about.tab_streams')">
         <win-stack gap="sm">
-          <p class="mb-0">
+          <p>
             <strong>{{ t('win.about.playlists') }}:</strong>
           </p>
           <win-panel>
@@ -119,7 +119,7 @@
             </table>
           </win-panel>
 
-          <p class="mb-0">
+          <p>
             <strong>{{ t('win.about.streams') }}:</strong>
           </p>
           <win-panel>
@@ -153,7 +153,7 @@
       <win-tab name="credits" :label="t('win.about.tab_credits')">
         <win-memo>
           <win-stack gap="sm">
-            <i18n-t keypath="win.about.credits.created_by" tag="p" class="mb-0">
+            <i18n-t keypath="win.about.credits.created_by" tag="p">
               <template #nightwave_plaza>
                 <strong>Nightwave Plaza</strong>
               </template>
@@ -164,8 +164,8 @@
               </template>
             </i18n-t>
 
-            <i18n-t keypath="win.about.credits.music_backgrounds" tag="p" class="mb-0" />
-            <i18n-t keypath="win.about.credits.content_by" tag="p" class="mb-0">
+            <i18n-t keypath="win.about.credits.music_backgrounds" tag="p" />
+            <i18n-t keypath="win.about.credits.content_by" tag="p">
               <template #email>
                 <a href="mailto:mail@plaza.one" target="_blank">mail@plaza.one</a>
               </template>
@@ -225,6 +225,10 @@
     .app-icon {
       width: 36px;
       height: auto;
+    }
+
+    .app-links {
+      padding: var(--win-space-xs) 0;
     }
 
     .app-link {

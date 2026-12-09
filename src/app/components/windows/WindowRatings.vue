@@ -29,16 +29,16 @@
               <td style="width: 25px">
                 {{ pad((page - 1) * songs.meta.per_page + i + 1) }}
               </td>
-              <td class="ps-1 py-1 show-info" @click="showSongInfo(s.song.id)">
-                <p class="mb-0">
+              <td class="song-cell show-info" @click="showSongInfo(s.song.id)">
+                <p>
                   <strong>{{ s.song.artist }}</strong>
                 </p>
-                <p class="mb-0">
+                <p>
                   {{ s.song.title }}
                 </p>
               </td>
-              <td class="text-end nowrap" style="width: 57px">
-                {{ s.likes }}<i class="i icon-like ms-1" style="color: #c12727" />
+              <td class="win-text-end nowrap" style="width: 57px">
+                {{ s.likes }}<i class="i icon-like" style="color: #c12727" />
               </td>
             </tr>
     </win-list>
@@ -120,6 +120,14 @@
   #window-ratings {
     .win-list {
       table {
+        .song-cell {
+          padding: var(--win-space-xs) 0 var(--win-space-xs) var(--win-space-xs);
+        }
+
+        .icon-like {
+          margin-left: var(--win-space-xs);
+        }
+
         .icon-heart {
           text-shadow: none;
           opacity: 0.8;

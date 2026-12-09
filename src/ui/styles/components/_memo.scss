@@ -14,6 +14,10 @@
     padding-right: 12px !important;
   }
 
+  > p + p {
+    margin-top: var(--win-space-xs);
+  }
+
   &.scroll {
     position: absolute;
     top: 0;

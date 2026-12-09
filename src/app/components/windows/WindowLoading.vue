@@ -1,6 +1,6 @@
 <template>
   <win-window-body gap="sm">
-    <p class="text-center mb-0">
+    <p class="win-text-center">
       <strong>{{ t('loading') }}</strong>
     </p>
     <win-loading-bar />

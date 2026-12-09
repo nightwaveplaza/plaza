@@ -2,20 +2,20 @@
   <div class="win-taskbar-wrapper" :class="{ 'is-top': taskbarPosition === 'top' }">
     <win-start-menu />
 
-    <div class="win-taskbar d-flex flex-nowrap">
+    <div class="win-taskbar">
       <win-start-button
-        class="d-none d-sm-inline-flex"
+        class="win-hide-sm"
         style="min-width: 65px; justify-content: center"
       />
 
-      <div class="flex-shrink-0">
-        <div class="divider mx-1" />
+      <div class="divider-wrap">
+        <div class="divider" />
       </div>
 
       <win-button
         v-for="window in openedWindows"
         :key="window.id"
-        class="me-1 flex-grow-1"
+        class="win-taskbar__item"
         :class="{ active: activeWindow === window.id && !window.isMinimized }"
         :icon="getWindowIcon(window)"
         @click="toggleMinimize(window.id)"
@@ -23,9 +23,9 @@
         {{ window.title ? window.title : window.titleKey ? t(window.titleKey) : ' ' }}
       </win-button>
 
-      <div class="local-time ms-auto flex-shrink-0 d-flex align-items-center">
+      <div class="local-time">
         <win-connection-status />
-        <div class="px-2">{{ time }}</div>
+        <div class="local-time__text">{{ time }}</div>
       </div>
     </div>
   </div>

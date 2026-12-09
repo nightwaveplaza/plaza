@@ -87,8 +87,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
     css: {
       preprocessorOptions: {
         scss: {
-          quietDeps: true,
-          silenceDeprecations: ['mixed-decls', 'color-functions', 'global-builtin', 'import'],
+          silenceDeprecations: ['import'],
         },
       },
     },

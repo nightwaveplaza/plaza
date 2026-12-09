@@ -15,6 +15,7 @@
     @include d3-content;
     width: 13px;
     height: 13px;
+    margin-right: var(--win-space-xs);
     position: relative;
     cursor: pointer;
   }

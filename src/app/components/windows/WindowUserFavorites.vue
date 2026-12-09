@@ -9,23 +9,23 @@
                 :class="{ strike: deleted.includes(f.id) }"
                 class="hover"
               >
-                <td class="p-1 ps-0" style="width: 62px">
+                <td class="artwork-cell" style="width: 62px">
                   <img :src="f.song.artwork_src" alt="artwork" />
                 </td>
-                <td class="ps-1 show-info" @click="showSongInfo(f.song.id)">
-                  <p class="mb-0">
+                <td class="song-cell show-info" @click="showSongInfo(f.song.id)">
+                  <p>
                     <strong>{{ f.song.artist }}</strong>
                   </p>
                   <div class="title">
-                    <p class="mb-0">{{ f.song.title }}</p>
+                    <p>{{ f.song.title }}</p>
                   </div>
                   <div class="date">
-                    <p class="mb-0">
+                    <p>
                       <i>{{ fmtDate(f.created_at) }}</i>
                     </p>
                   </div>
                 </td>
-                <td class="text-center" style="width: 70px">
+                <td class="win-text-center" style="width: 70px">
                   <a
                     v-if="!deleted.includes(f.id)"
                     class="link favorites-remove"
@@ -145,6 +145,14 @@
     .date {
       font-size: 10px;
       opacity: 0.8;
+    }
+
+    .artwork-cell {
+      padding: var(--win-space-xs) var(--win-space-xs) var(--win-space-xs) 0;
+    }
+
+    .song-cell {
+      padding-left: var(--win-space-xs);
     }
   }
 </style>

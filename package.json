@@ -53,7 +53,6 @@
   "dependencies": {
     "altcha": "^3.5.0",
     "axios": "^1.21.0",
-    "bootstrap": "5.3.8",
     "country-flag-icons": "^1.6.4",
     "hls.js": "^1.7.4",
     "laravel-echo": "^2.6.3",

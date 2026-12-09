@@ -7,7 +7,7 @@
       <p>{{ t('win.user_profile_delete.warn2') }}</p>
       <p>{{ t('win.user_profile_delete.warn3') }}</p>
       <p>{{ t('win.user_profile_delete.warn4') }}</p>
-      <p class="mb-0">{{ t('win.user_profile_delete.warn5') }}</p>
+      <p>{{ t('win.user_profile_delete.warn5') }}</p>
     </win-memo>
 
     <win-checkbox v-model="deleteConfirm">

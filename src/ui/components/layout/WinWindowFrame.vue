@@ -1,6 +1,6 @@
 <template>
   <div ref="rootEl" class="win-window">
-    <div class="inner" :class="{ 'd-flex flex-column h-100': fillHeight }">
+    <div class="inner" :class="{ 'inner--fill': fillHeight }">
       <div
         class="win-window__header"
         :class="{ inactive: !active }"

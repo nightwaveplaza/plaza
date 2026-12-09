@@ -1,64 +1,64 @@
 <template>
-  <div class="row gx-0">
-    <div class="col-12 col-sm-auto align-self-center mb-2 mb-sm-0">
+  <div class="player-layout">
+    <div class="player-cover-col">
       <div
-        class="cover simple-border ratio ratio-1x1"
+        class="cover simple-border"
         :style="{ 'background-image': `url('${artwork}')` }"
         @click="openSongInfo"
       />
     </div>
 
-    <div class="col-12 col-sm">
-      <div class="player-meta ps-sm-2 is-selectable">
-        <div class="player-artist track-artist mb-2">
+    <div class="player-meta-col">
+      <div class="player-meta is-selectable">
+        <div class="player-artist track-artist">
           {{ song.artist }}
         </div>
         <div class="player-title track-title">
           {{ song.title }}
         </div>
 
-        <div class="row my-1 my-sm-2 py-1 gx-0">
-          <div class="col-12 col-md-7 pe-0 pe-md-2">
-            <div class="text-field p-0 m-0 player-time-container">
+        <div class="win-grid player-status-row">
+          <div class="win-col-12 player-time-col">
+            <div class="text-field player-time-container">
               <win-player-visual v-if="features.visualizer" />
               <win-player-time ref="time" @stop-by-timer="audio.stop" />
             </div>
           </div>
 
-          <div v-if="features.volume" class="col col-md-5 d-none d-md-block position-relative">
+          <div v-if="features.volume" class="win-col-5 player-volume-col">
             <win-player-volume :volume="volume" @update-volume="setVolume" />
           </div>
         </div>
 
-        <div class="row gx-1">
-          <div class="col-8 col-md-7 pe-md-2">
-            <div class="row gx-1">
-              <div :class="{ 'col-7': !isPlaying, 'col-md-5': isPlaying, 'col-5': isPlaying }">
-                <win-button class="w-100 player-play" @click="play()">
+        <div class="win-grid player-controls-row">
+          <div class="win-col-8 player-controls-main">
+            <div class="win-grid win-gap--xs">
+              <div :class="isPlaying ? 'win-col-5' : 'win-col-7'">
+                <win-button block class="player-play" @click="play()">
                   {{ playText }}
                 </win-button>
               </div>
-              <div v-if="isPlaying" class="col-3">
-                <win-button class="w-100" @click="openTimerWindow">
+              <div v-if="isPlaying" class="win-col-3">
+                <win-button block @click="openTimerWindow">
                   <i :style="{ color: timerColor }" class="i icon-clock" />
                 </win-button>
               </div>
-              <div :class="{ 'col-5': !isPlaying, 'col-4': isPlaying }">
+              <div :class="isPlaying ? 'win-col-4' : 'win-col-5'">
                 <win-player-reactions />
               </div>
             </div>
           </div>
 
-          <div class="col-4 col-md-5">
-            <div class="row gx-1 d-none d-sm-flex">
-              <div class="col-6">
-                <win-button class="w-100" icon="person" @click="openWindow(Win.USER)" />
+          <div class="win-col-4 player-controls-extra">
+            <div class="win-grid win-gap--xs win-hide-sm">
+              <div class="win-col-6">
+                <win-button block icon="person" @click="openWindow(Win.USER)" />
               </div>
-              <div class="col-6">
-                <win-button class="w-100" icon="gears" @click="openWindow(Win.SETTINGS)" />
+              <div class="win-col-6">
+                <win-button block icon="gears" @click="openWindow(Win.SETTINGS)" />
               </div>
             </div>
-            <win-start-button class="d-inline-flex w-100 d-sm-none" />
+            <win-start-button block class="win-show-sm" />
           </div>
         </div>
       </div>
@@ -133,3 +133,74 @@
     openWindow(Win.PLAYER_TIMER);
   }
 </script>
+
+<style lang="scss">
+  .player-layout {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+
+    @media (max-width: 575.98px) {
+      flex-direction: column;
+    }
+  }
+
+  .player-cover-col {
+    flex: 0 0 auto;
+    align-self: center;
+
+    @media (max-width: 575.98px) {
+      align-self: stretch;
+    }
+  }
+
+  .player-meta-col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .player-status-row {
+    margin: 8px 0;
+    padding: 4px 0;
+
+    @media (max-width: 575.98px) {
+      margin: 4px 0;
+    }
+
+    .player-time-col {
+      @media (min-width: 768px) {
+        grid-column: span 7;
+        padding-right: 8px;
+      }
+    }
+
+    .player-volume-col {
+      position: relative;
+
+      @media (max-width: 767.98px) {
+        display: none;
+      }
+    }
+  }
+
+  .player-controls-row {
+    column-gap: var(--win-space-xs);
+
+    @media (min-width: 768px) {
+      column-gap: 0;
+    }
+
+    .player-controls-main {
+      @media (min-width: 768px) {
+        grid-column: span 7;
+        padding-right: 8px;
+      }
+    }
+
+    .player-controls-extra {
+      @media (min-width: 768px) {
+        grid-column: span 5;
+      }
+    }
+  }
+</style>

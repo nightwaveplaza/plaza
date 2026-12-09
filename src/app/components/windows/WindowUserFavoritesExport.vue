@@ -1,8 +1,8 @@
 <template>
   <win-window-body>
-    <win-panel class="text-center">
+    <win-panel class="win-text-center">
       <win-stack v-if="data === null" gap="sm" align="center">
-        <p class="mb-0">
+        <p>
           {{ t('win.user_favorites_export.description') }}
         </p>
         <win-button v-if="!isLoading" @click="startExport">
@@ -12,7 +12,7 @@
       </win-stack>
 
       <win-stack v-if="!isLoading && data" gap="sm" align="center">
-        <p class="mb-0">
+        <p>
           {{ t('win.user_favorites_export.success') }}
         </p>
         <a :href="data.link" target="_blank">

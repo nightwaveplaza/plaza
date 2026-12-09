@@ -36,6 +36,8 @@
 }
 
 .win-taskbar {
+  display: flex;
+  flex-wrap: nowrap;
   padding: 3px;
   background-color: var(--button-bg);
   border-top: 1px solid var(--button-bg);
@@ -44,20 +46,38 @@
   position: relative;
   z-index: 9998;
 
+  .divider-wrap {
+    flex-shrink: 0;
+  }
+
   .divider {
     height: 100%;
     width: 3px;
+    margin: 0 var(--win-space-xs);
     box-shadow: var(--window-shadow);
+  }
+
+  &__item {
+    margin-right: var(--win-space-xs);
+    flex-grow: 1;
   }
 
   .local-time {
     color: var(--color);
+    margin-left: auto;
     margin-right: 2px;
     padding: 3px 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
     text-align: center;
     border: 1px solid var(--forms-border-left);
     border-right-color: var(--forms-border-right);
     border-bottom-color: var(--forms-border-right);
+
+    &__text {
+      padding: 0 8px;
+    }
   }
 
   button {

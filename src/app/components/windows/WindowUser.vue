@@ -19,7 +19,7 @@
           <div class="username">
             {{ user?.username }}
           </div>
-          <div class="text-muted">
+          <div class="user-email">
             {{ user?.email }}
           </div>
         </win-stack>
@@ -135,6 +135,10 @@
     .username {
       font-size: 14px;
       font-weight: 700;
+    }
+
+    .user-email {
+      opacity: 0.75;
     }
 
     a {

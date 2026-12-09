@@ -1,5 +1,5 @@
 <template>
-  <win-button class="w-100" :disabled="isLoading" :icon="icon" @click="handleLikeClick">
+  <win-button block :disabled="isLoading" :icon="icon" @click="handleLikeClick">
     {{ totalReactions }}
   </win-button>
 </template>

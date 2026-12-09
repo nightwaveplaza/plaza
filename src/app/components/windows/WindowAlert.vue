@@ -2,7 +2,7 @@
   <win-window-body>
     <div class="alert-content">
       <img :src="iconSrc" width="32" height="32" class="alert-icon" alt="" draggable="false" />
-      <p class="alert-text mb-0 lh-sm" v-html="params.text" />
+      <p class="alert-text" v-html="params.text" />
     </div>
 
     <win-actions align="center">
@@ -47,6 +47,7 @@
 
     .alert-text {
       min-width: 0;
+      line-height: 1.25;
       overflow-wrap: break-word;
     }
   }

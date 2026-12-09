@@ -4,13 +4,13 @@
       <win-row gap="md" align="start" stack-mobile class="win-flex-grow">
         <win-row gap="md" align="center" class="login-intro">
           <img alt="" class="img-key" height="48" width="45" src="@app/assets/img/key.png" />
-          <p class="mb-0 d-sm-none">
+          <p class="win-show-sm">
             {{ t('win.user_login.type_username') }}
           </p>
         </win-row>
 
         <win-stack gap="sm" grow class="login-fields">
-          <p class="mb-0 d-none d-sm-block">
+          <p class="win-hide-sm">
             {{ t('win.user_login.type_username') }}
           </p>
 

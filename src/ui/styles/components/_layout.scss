@@ -155,3 +155,39 @@
     }
   }
 }
+
+.win-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+@for $i from 1 through 12 {
+  .win-col-#{$i} {
+    grid-column: span #{$i};
+    min-width: 0;
+  }
+}
+
+.win-text-center {
+  text-align: center;
+}
+
+.win-text-end {
+  text-align: right;
+}
+
+.win-text-nowrap {
+  white-space: nowrap;
+}
+
+.win-hide-sm {
+  @media (max-width: $breakpoint-sm) {
+    display: none !important;
+  }
+}
+
+.win-show-sm {
+  @media (min-width: 576px) {
+    display: none !important;
+  }
+}

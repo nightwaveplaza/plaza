@@ -1,5 +1,5 @@
 <template>
-  <win-menu class="text-end">
+  <win-menu class="win-text-end">
     <win-menu-action @click="open(Win.USER_PROFILE_DELETE)">
       {{ t('win.user_profile_delete.title') }}
     </win-menu-action>

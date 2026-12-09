@@ -1,27 +1,26 @@
 <template>
-  <div class="row gx-0 pagination">
-    <div v-if="activePage > 1" class="col-4 pe-1">
+  <div class="win-grid pagination">
+    <div v-if="activePage > 1" class="win-col-4 pagination__prev">
       <WinButton
-        class="d-block"
+        block
         :disabled="props.disabled"
         icon="left_arrow"
         @click="nextPage(-1)"
       />
     </div>
-    <div class="col-4">
+    <div class="win-col-4">
       <input
         ref="pageInput"
         v-model.number="page"
         type="number"
-        class="d-block"
         :readonly="props.disabled"
         @keydown="allowNumbersOnly"
         @change="applyInput"
       />
     </div>
-    <div v-if="pages > 1 && activePage < pages" class="col-4 ps-1">
+    <div v-if="pages > 1 && activePage < pages" class="win-col-4 pagination__next">
       <WinButton
-        class="d-block"
+        block
         :disabled="props.disabled"
         icon="right_arrow"
         @click="nextPage(1)"

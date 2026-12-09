@@ -5,7 +5,7 @@
         <img class="img-keys" src="@app/assets/img/keys-5.png" alt="keys" />
       </div>
       <win-stack gap="sm" grow>
-        <p class="mb-0">{{ t('win.user_reset.instruction') }}</p>
+        <p>{{ t('win.user_reset.instruction') }}</p>
         <win-field :label="`${t('fields.email')}:`" for-id="email">
           <win-input
             id="email"

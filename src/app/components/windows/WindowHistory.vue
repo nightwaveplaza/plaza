@@ -16,16 +16,16 @@
     <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
     <win-list v-else scroll class="win-flex-grow">
             <tr v-for="h in history?.data" :key="h.song.id">
-              <td class="pe-1 py-1 show-info" @click="showSongInfo(h.song.id)">
-                <p class="mb-0">
+              <td class="song-cell show-info" @click="showSongInfo(h.song.id)">
+                <p>
                   <strong>{{ h.song.artist }}</strong>
                 </p>
-                <p class="mb-0">
+                <p>
                   {{ h.song.title }}
                 </p>
               </td>
-              <td class="text-end" style="width: 78px">
-                <p class="mb-0">
+              <td class="win-text-end" style="width: 78px">
+                <p>
                   {{ fmtDay(h.played_at) }}<br />
                   {{ fmtTime(h.played_at) }}
                 </p>
@@ -93,3 +93,11 @@
     fetchHistory();
   });
 </script>
+
+<style lang="scss">
+  #window-history {
+    .song-cell {
+      padding: var(--win-space-xs) var(--win-space-xs) var(--win-space-xs) 0;
+    }
+  }
+</style>

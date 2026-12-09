@@ -11,6 +11,12 @@
   >.inner {
     position: relative;
     padding: 2px;
+
+    &--fill {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
   }
 
   &__header {

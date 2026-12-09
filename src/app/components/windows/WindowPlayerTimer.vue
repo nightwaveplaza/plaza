@@ -1,14 +1,14 @@
 <template>
   <win-window-body>
-    <win-stack v-if="active" gap="xs" align="center" class="text-center">
-      <p class="mb-0">{{ t('win.player_timer.title') }}</p>
-      <p class="time-left mb-0">
+    <win-stack v-if="active" gap="xs" align="center" class="win-text-center">
+      <p>{{ t('win.player_timer.title') }}</p>
+      <p class="time-left">
         {{ timeText }}
       </p>
     </win-stack>
 
     <win-stack v-else gap="md">
-      <p class="text-center mb-0">
+      <p class="win-text-center">
         {{ t('win.player_timer.info') }}
       </p>
 

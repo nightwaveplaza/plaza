@@ -2,7 +2,7 @@
   <win-window-body>
     <win-list ref="list" scroll>
       <tr v-for="(lang, n) in _locales" :key="n" class="hover">
-        <td class="p-2 lang-icon" v-html="_flags[n]" />
+        <td class="lang-icon" v-html="_flags[n]" />
         <td
           class="show-info"
           :class="{ selected: n === language }"
@@ -13,13 +13,12 @@
       </tr>
     </win-list>
 
-    <win-panel class="text-center">
+    <win-panel class="win-text-center">
       <win-stack gap="xs">
         <i18n-t
           v-if="te('win.settings_language.translation_author_name')"
           keypath="win.settings_language.translation_by"
           tag="p"
-          class="mb-0"
         >
           <template #author>
             <a :href="t('win.settings_language.translation_author_link')" target="_blank">
@@ -28,9 +27,9 @@
           </template>
         </i18n-t>
 
-        <p class="mb-0">{{ t('win.settings_language.want_to_help') }}</p>
+        <p>{{ t('win.settings_language.want_to_help') }}</p>
 
-        <p class="mb-0">
+        <p>
           <a href="https://translate.plaza.one" target="_blank">{{
             t('win.settings_language.crowdin_project')
           }}</a>
@@ -83,6 +82,7 @@
 
       .lang-icon {
         width: 36px;
+        padding: 8px;
         line-height: 0;
       }
 

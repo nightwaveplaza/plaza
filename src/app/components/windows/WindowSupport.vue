@@ -2,7 +2,7 @@
   <win-window-body>
     <win-row gap="sm" align="center">
       <img src="@app/assets/img/plaza.png" style="width: 64px" class="simple-border" alt="" />
-      <i18n-t keypath="win.support.description" tag="p" class="mb-0">
+      <i18n-t keypath="win.support.description" tag="p">
         <template #nightwave_plaza>
           <strong>Nightwave Plaza</strong>
         </template>
@@ -11,20 +11,20 @@
 
     <win-group-box :title="t('win.support.select_platform')">
       <win-memo>
-        <win-row equal gap="sm" class="py-1">
-          <div class="text-center">
+        <win-row equal gap="sm" class="platform-links">
+          <div class="win-text-center">
             <a href="https://www.patreon.com/nightwaveplaza" target="_blank" class="app-link">
               <img src="@app/assets/img/patreon.png" class="app-icon" alt="" /><br />
               Patreon
             </a>
           </div>
-          <div class="text-center">
+          <div class="win-text-center">
             <a href="https://boosty.to/nightwaveplaza" target="_blank" class="app-link">
               <img src="@app/assets/img/boosty.png" class="app-icon" alt="" /><br />
               Boosty
             </a>
           </div>
-          <div class="text-center">
+          <div class="win-text-center">
             <a href="https://www.paypal.com/paypalme/potatoru" target="_blank" class="app-link">
               <img src="@app/assets/img/paypal.png" class="app-icon" alt="" /><br />
               PayPal
@@ -34,7 +34,7 @@
       </win-memo>
     </win-group-box>
 
-    <p class="mb-0">
+    <p>
       <b>{{ t('win.support.thanks') }}</b>
     </p>
 
@@ -60,6 +60,10 @@
     .app-icon {
       width: 40px;
       height: auto;
+    }
+
+    .platform-links {
+      padding: var(--win-space-xs) 0;
     }
 
     .app-link {

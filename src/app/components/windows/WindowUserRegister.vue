@@ -3,15 +3,15 @@
     <win-row gap="md" align="stretch">
       <img
         alt="register"
-        class="img-register d-none d-sm-block"
+        class="img-register win-hide-sm"
         src="@app/assets/img/register.png"
       />
 
       <win-stack gap="sm" grow>
         <win-stack gap="md" grow>
           <win-stack gap="xs">
-            <p class="lead mb-0">{{ t('win.user_register.user_information') }}:</p>
-            <p class="mb-0">
+            <p class="lead">{{ t('win.user_register.user_information') }}:</p>
+            <p>
               {{ t('win.user_register.please_fill') }}
             </p>
           </win-stack>

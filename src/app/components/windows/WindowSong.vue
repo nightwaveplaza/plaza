@@ -3,19 +3,19 @@
     <win-panel>
       <win-row gap="md" align="center">
         <win-stack gap="xs" grow class="is-selectable song-meta">
-          <p class="mb-0">
+          <p>
             <strong>{{ t('win.song.artist') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.artist ?? '...' }}</span>
           </p>
-          <p class="mb-0">
+          <p>
             <strong>{{ t('win.song.album') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.album ?? '...' }}</span>
           </p>
-          <p class="mb-0">
+          <p>
             <strong>{{ t('win.song.song_title') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.title ?? '...' }}</span>
           </p>
-          <p class="mb-0">
+          <p>
             <i class="i icon-clock" /> {{ song ? songLength : '...' }} &nbsp;
             <i class="i icon-like" style="color: #c12727" />
             {{ song?.stats.likes ?? '...' }}

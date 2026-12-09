@@ -1,7 +1,7 @@
 <template>
   <label class="win-checkbox">
     <input v-model="checked" type="checkbox" />
-    <span class="checkmark me-1"></span>
+    <span class="checkmark"></span>
     <span class="label-text"><slot /></span>
   </label>
 </template>

@@ -28,7 +28,7 @@
               {{ background.image?.source }}
             </a>
           </p>
-          <p class="mb-0">
+          <p>
             <b>{{ t('win.settings.author') }}: </b>
             <a v-if="background.image?.author_link !== ''" :href="background.image?.author_link">
               {{ background.image?.author }}
@@ -47,7 +47,7 @@
           </win-button>
         </win-row>
 
-        <i18n-t keypath="win.settings.bg_notice" tag="p" class="mb-0">
+        <i18n-t keypath="win.settings.bg_notice" tag="p">
           <template #link>
             <a href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
           </template>

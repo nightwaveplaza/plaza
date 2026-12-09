@@ -1,6 +1,14 @@
 .pagination {
   width: 100px;
 
+  &__prev {
+    padding-right: var(--win-space-xs);
+  }
+
+  &__next {
+    padding-left: var(--win-space-xs);
+  }
+
   button {
     line-height: 13px;
 
@@ -14,6 +22,8 @@
   }
 
   input {
+    display: block;
+    width: 100%;
     line-height: 17px;
     text-align:center;
     -moz-appearance: textfield;

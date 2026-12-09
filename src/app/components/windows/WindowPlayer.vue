@@ -1,6 +1,6 @@
 <template>
   <!-- Menu -->
-  <win-menu class="d-none d-sm-block">
+  <win-menu class="win-hide-sm">
     <win-menu-action @click="openWindow(Win.ABOUT)">
       {{ t('start_menu.about') }}
     </win-menu-action>
@@ -16,7 +16,7 @@
   </win-menu>
 
   <!-- Player -->
-  <div class="player-container p-2">
+  <div class="player-container">
     <win-player />
   </div>
 
@@ -46,7 +46,7 @@
 <style lang="scss">
   #window-player {
     .player-container {
-      padding: 3px;
+      padding: 8px;
       margin: 1px 1px 0 1px;
       border: 1px solid var(--forms-border-left);
       border-right-color: var(--forms-border-right);
@@ -55,6 +55,7 @@
 
     .player-artist {
       margin-top: 2px;
+      margin-bottom: 8px;
       font-weight: 700;
       font-size: 14px;
       line-height: 100%;
@@ -69,14 +70,23 @@
       background: #efe6eb;
       padding: 0;
       line-height: 0;
-      //height: auto;
       width: 112px;
+      aspect-ratio: 1 / 1;
       cursor: pointer;
       background-size: cover;
+
+      @supports not (aspect-ratio: 1 / 1) {
+        &::before {
+          content: '';
+          display: block;
+          padding-top: 100%;
+        }
+      }
     }
 
     .player-time-container {
-      margin: 6px 0 3px 0;
+      padding: 0;
+      margin: 0;
       position: relative;
     }
 

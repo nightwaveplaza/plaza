@@ -1,4 +1,4 @@
-import { nextTick, ref, watch } from 'vue';
+import { effectScope, nextTick, ref, watch } from 'vue';
 import { useAppSettings } from '@app/composables/useAppSettings.ts';
 import { usePlatform } from '@app/platform/index.ts';
 
@@ -47,14 +47,29 @@ function computeWorkArea(): WorkArea {
   };
 }
 
+function isSameWorkArea(a: WorkArea, b: WorkArea): boolean {
+  return (
+    a.top === b.top &&
+    a.left === b.left &&
+    a.right === b.right &&
+    a.bottom === b.bottom &&
+    a.width === b.width &&
+    a.height === b.height
+  );
+}
+
 const workArea = ref<WorkArea>(computeWorkArea());
 let initialized = false;
 let lastViewportW = window.innerWidth;
 let resizeTimer: ReturnType<typeof setTimeout> | undefined;
 
 function refreshWorkArea(): void {
-  workArea.value = computeWorkArea();
+  const next = computeWorkArea();
   lastViewportW = window.innerWidth;
+
+  if (!isSameWorkArea(workArea.value, next)) {
+    workArea.value = next;
+  }
 }
 
 export function useWorkArea() {
@@ -77,9 +92,12 @@ export function useWorkArea() {
       window.visualViewport.addEventListener('resize', handleViewportResize);
     }
 
-    watch(taskbarPosition, async () => {
-      await nextTick();
-      refreshWorkArea();
+    const scope = effectScope(true);
+    scope.run(() => {
+      watch(taskbarPosition, async () => {
+        await nextTick();
+        refreshWorkArea();
+      });
     });
 
     initialized = true;

@@ -39,11 +39,7 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   const isCentered = ref(true);
 
   const canResize = computed(() =>
-    Boolean(
-      features.windowResize &&
-      openedWindows.value[winId]?.resizable &&
-      workArea.value.width > MOBILE_BREAKPOINT,
-    ),
+    Boolean(features.windowResize && openedWindows.value[winId]?.resizable),
   );
 
   const renderedWidth = computed(() => {
@@ -51,7 +47,7 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
     if (!state) return 0;
 
     const area = workArea.value;
-    if (area.width <= MOBILE_BREAKPOINT) {
+    if (!canResize.value && area.width <= MOBILE_BREAKPOINT) {
       return Math.min(state.width, Math.floor(area.width * 0.9));
     }
     return Math.min(state.width, area.width);
@@ -63,7 +59,7 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
 
     const area = workArea.value;
     const maxH =
-      area.width <= MOBILE_BREAKPOINT
+      !canResize.value && area.width <= MOBILE_BREAKPOINT
         ? Math.max(40, area.height - MOBILE_VERTICAL_MARGIN)
         : Math.max(40, area.height);
     return Math.min(state.height, maxH);
@@ -86,8 +82,15 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   let rafId: number | null = null;
   let resizeCapturedEl: HTMLElement | null = null;
 
+  const isWindowVisible = (el: HTMLElement | null): el is HTMLElement => {
+    const winState = openedWindows.value[winId];
+    if (!el || !winState || winState.isMinimized) return false;
+    if (el.offsetParent === null) return false;
+    return el.offsetWidth > 0 || el.offsetHeight > 0;
+  };
+
   const centerWindow = (): void => {
-    if (!windowRef.value) return;
+    if (!isWindowVisible(windowRef.value)) return;
 
     const el = windowRef.value;
     const area = workArea.value;
@@ -99,7 +102,7 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   };
 
   const clampToBounds = (): void => {
-    if (!windowRef.value) return;
+    if (!isWindowVisible(windowRef.value)) return;
 
     const winState = openedWindows.value[winId];
     if (!winState) return;
@@ -299,6 +302,18 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
 
   const stopPointer = (e: PointerEvent): void => {
     if (isResizing.value) {
+      if (
+        e.type === 'pointerup' &&
+        (rafId !== null || e.clientX !== latestPointerX || e.clientY !== latestPointerY)
+      ) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        latestPointerX = e.clientX;
+        latestPointerY = e.clientY;
+        applyResizeFrame();
+      }
       cleanupResize(e.pointerId);
       return;
     }
@@ -332,6 +347,20 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
       clampToBounds();
     }
   });
+
+  watch(
+    () => openedWindows.value[winId]?.isMinimized,
+    async (minimized, wasMinimized) => {
+      if (wasMinimized && minimized === false) {
+        await nextTick();
+        if (isCentered.value) {
+          centerWindow();
+        } else {
+          clampToBounds();
+        }
+      }
+    },
+  );
 
   onMounted(async () => {
     await nextTick();

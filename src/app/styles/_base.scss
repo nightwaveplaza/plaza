@@ -184,10 +184,3 @@ button:not(:disabled),
   image-rendering: crisp-edges;
 }
 
-/* MQ */
-@media (max-width: 500px) {
-  .win-window {
-    width: 90% !important;
-  }
-}
-

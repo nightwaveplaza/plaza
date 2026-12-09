@@ -129,9 +129,5 @@
     .player-meta {
       text-align: center;
     }
-
-    #window-player .win-window {
-      width: 90% !important;
-    }
   }
 </style>

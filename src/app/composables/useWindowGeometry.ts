@@ -1,5 +1,5 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue';
-import { useEventListener } from '@vueuse/core';
+import { useEventListener, useMediaQuery } from '@vueuse/core';
 import type { UiResizeDirection } from '@ui/types.ts';
 import { useWindows } from '@app/composables/useWindows.ts';
 import { usePlatform } from '@app/platform/index.ts';
@@ -8,6 +8,8 @@ import type { WindowBounds } from '@app/types';
 
 const SNAP_SIZE = 5;
 const DOUBLE_CLICK_DELAY = 300;
+const DOUBLE_CLICK_DISTANCE = 6;
+const DRAG_MOVE_THRESHOLD = 4;
 const MOBILE_BREAKPOINT = 500;
 const MOBILE_VERTICAL_MARGIN = 24;
 const DEFAULT_MIN_WIDTH = 200;
@@ -29,6 +31,8 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
+const isCoarsePointer = useMediaQuery('(pointer: coarse)');
+
 export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: string) {
   const { openedWindows, pullUp, setBounds, moveTo } = useWindows();
   const { features } = usePlatform();
@@ -39,7 +43,9 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   const isCentered = ref(true);
 
   const canResize = computed(() =>
-    Boolean(features.windowResize && openedWindows.value[winId]?.resizable),
+    Boolean(
+      features.windowResize && openedWindows.value[winId]?.resizable && !isCoarsePointer.value,
+    ),
   );
 
   const renderedWidth = computed(() => {
@@ -70,6 +76,9 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   let winStartX = 0;
   let winStartY = 0;
   let lastPointerDownTime = 0;
+  let lastPointerDownX = 0;
+  let lastPointerDownY = 0;
+  let dragMoved = false;
   let dragCapturedEl: HTMLElement | null = null;
 
   let resizeStartX = 0;
@@ -133,12 +142,19 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
     pullUp(winId);
 
     const currentTime = Date.now();
-    if (currentTime - lastPointerDownTime < DOUBLE_CLICK_DELAY) {
+    const clickDistance = Math.hypot(e.clientX - lastPointerDownX, e.clientY - lastPointerDownY);
+    if (
+      currentTime - lastPointerDownTime < DOUBLE_CLICK_DELAY &&
+      clickDistance <= DOUBLE_CLICK_DISTANCE
+    ) {
       centerWindow();
       lastPointerDownTime = 0;
       return;
     }
     lastPointerDownTime = currentTime;
+    lastPointerDownX = e.clientX;
+    lastPointerDownY = e.clientY;
+    dragMoved = false;
 
     isDragging.value = true;
     startX = e.clientX;
@@ -282,6 +298,10 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
     if (!isDragging.value || !windowRef.value) return;
     e.preventDefault();
 
+    if (!dragMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > DRAG_MOVE_THRESHOLD) {
+      dragMoved = true;
+    }
+
     const area = workArea.value;
     const rect = windowRef.value.getBoundingClientRect();
     let nextX = winStartX + (e.clientX - startX);
@@ -321,6 +341,11 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
     if (!isDragging.value) return;
     isDragging.value = false;
 
+    if (dragMoved) {
+      lastPointerDownTime = 0;
+      dragMoved = false;
+    }
+
     if (dragCapturedEl) {
       try {
         if (dragCapturedEl.hasPointerCapture?.(e.pointerId)) {
@@ -339,7 +364,7 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   useEventListener(window, 'pointerup', stopPointer);
   useEventListener(window, 'pointercancel', stopPointer);
 
-  watch(workArea, async () => {
+  watch([workArea, canResize], async () => {
     await nextTick();
     if (isCentered.value) {
       centerWindow();

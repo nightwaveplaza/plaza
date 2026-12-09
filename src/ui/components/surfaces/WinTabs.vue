@@ -4,6 +4,7 @@
       <WinButton
         v-for="tab in tabs"
         :key="tab.name"
+        compact
         class="win-tabs__button"
         :class="{ 'is-active': activeTab === tab.name }"
         @click="activeTab = tab.name"

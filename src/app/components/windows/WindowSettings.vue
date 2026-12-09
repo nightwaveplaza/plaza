@@ -37,8 +37,8 @@
         </win-memo>
 
         <win-row gap="xs">
-          <win-button class="bg-nav-btn" @click="nextBackground(-1)"> &lt; </win-button>
-          <win-button class="bg-nav-btn" @click="nextBackground(1)"> &gt; </win-button>
+          <win-button compact class="bg-nav-btn" @click="nextBackground(-1)"> &lt; </win-button>
+          <win-button compact class="bg-nav-btn" @click="nextBackground(1)"> &gt; </win-button>
           <win-button class="win-flex-grow" :active="isRandomMode" @click="setRandomBackground">
             {{ t('win.settings.btn_random') }}
           </win-button>

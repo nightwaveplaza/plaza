@@ -34,12 +34,12 @@
           <div class="win-col-8 player-controls-main">
             <div class="win-grid win-gap--xs">
               <div :class="isPlaying ? 'win-col-5' : 'win-col-7'">
-                <win-button block class="player-play" @click="play()">
+                <win-button block compact class="player-play" @click="play()">
                   {{ playText }}
                 </win-button>
               </div>
               <div v-if="isPlaying" class="win-col-3">
-                <win-button block @click="openTimerWindow">
+                <win-button block compact @click="openTimerWindow">
                   <i :style="{ color: timerColor }" class="i icon-clock" />
                 </win-button>
               </div>
@@ -52,10 +52,10 @@
           <div class="win-col-4 player-controls-extra">
             <div class="win-grid win-gap--xs win-hide-sm">
               <div class="win-col-6">
-                <win-button block icon="person" @click="openWindow(Win.USER)" />
+                <win-button block compact icon="person" @click="openWindow(Win.USER)" />
               </div>
               <div class="win-col-6">
-                <win-button block icon="gears" @click="openWindow(Win.SETTINGS)" />
+                <win-button block compact icon="gears" @click="openWindow(Win.SETTINGS)" />
               </div>
             </div>
             <win-start-button block class="win-show-sm" />

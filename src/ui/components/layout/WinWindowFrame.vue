@@ -16,13 +16,13 @@
         />
         {{ title }}
         <div v-if="showMinimize || showMaximize || showClose" class="buttons">
-          <WinButton v-if="showMinimize" class="button-minimize" @click="emit('minimize')">
+          <WinButton v-if="showMinimize" compact class="button-minimize" @click="emit('minimize')">
             <span />
           </WinButton>
-          <WinButton v-if="showMaximize" class="button-maximize" @click="emit('maximize')">
+          <WinButton v-if="showMaximize" compact class="button-maximize" @click="emit('maximize')">
             <span />
           </WinButton>
-          <WinButton v-if="showClose" class="button-close" @click="emit('close')">
+          <WinButton v-if="showClose" compact class="button-close" @click="emit('close')">
             <span />
           </WinButton>
         </div>

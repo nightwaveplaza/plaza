@@ -39,7 +39,7 @@ src/ui/
 
 | Component | Purpose | Main props |
 | --- | --- | --- |
-| `WinButton` | Command button | `primary` (default button), `block`, `active`, `disabled`, `icon`, `type` |
+| `WinButton` | Command button | `primary` (default button), `block`, `compact` (omit 75px min-width), `active`, `disabled`, `icon`, `type` |
 | `WinCheckbox` | Checkbox | `v-model` (boolean) |
 | `WinInput` | Single-line text input | `v-model`, `type`, `block`, `numeric`, `align`, `disabled`, `readonly`; exposes `focus()` |
 | `WinSelect` | Drop-down list | `v-model`, `options: UiSelectOption[]`, `id`, `disabled` |

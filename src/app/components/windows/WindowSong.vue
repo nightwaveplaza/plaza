@@ -50,7 +50,7 @@
         <win-button :disabled="!song || song.data.preview_src === null" @click="play">
           {{ playText }}
         </win-button>
-        <win-button class="favorite-btn" :disabled="!song || sending" @click="favoriteSong">
+        <win-button compact class="favorite-btn" :disabled="!song || sending" @click="favoriteSong">
           <i class="icon-favorite i" :style="{ color: favoriteColor }" />
         </win-button>
       </win-row>

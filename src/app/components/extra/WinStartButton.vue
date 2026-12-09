@@ -4,6 +4,7 @@
     class="btn-start"
     :class="{ active: isOpen }"
     :block="block"
+    compact
     @click="toggleMenu"
   ></win-button>
 </template>

@@ -15,6 +15,7 @@
       <win-button
         v-for="window in openedWindows"
         :key="window.id"
+        compact
         class="win-taskbar__item"
         :class="{ active: activeWindow === window.id && !window.isMinimized }"
         :icon="getWindowIcon(window)"

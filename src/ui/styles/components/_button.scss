@@ -8,6 +8,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-width: var(--win-button-min-width);
 
   text-align: center;
   white-space: nowrap;
@@ -66,5 +67,9 @@
   &--block {
     display: flex;
     width: 100%;
+  }
+
+  &--compact {
+    min-width: 0;
   }
 }

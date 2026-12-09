@@ -5,6 +5,7 @@
     :class="{
       'win-button--primary': primary,
       'win-button--block': block,
+      'win-button--compact': compact,
       active,
     }"
     :disabled="disabled"
@@ -37,6 +38,7 @@
       icon?: string | UiIcon;
       primary?: boolean;
       block?: boolean;
+      compact?: boolean;
       active?: boolean;
       type?: 'button' | 'submit' | 'reset';
     }>(),
@@ -45,6 +47,7 @@
       icon: '',
       primary: false,
       block: false,
+      compact: false,
       active: false,
       type: 'button',
     },

@@ -13,8 +13,8 @@
       </p>
 
       <win-row gap="xs" align="center">
-        <win-button @click="add(-10)">-10</win-button>
-        <win-button @click="add(-5)">-5</win-button>
+        <win-button compact @click="add(-10)">-10</win-button>
+        <win-button compact @click="add(-5)">-5</win-button>
         <win-input
           v-model.number="minutes"
           class="win-flex-grow"
@@ -23,8 +23,8 @@
           numeric
           align="center"
         />
-        <win-button @click="add(5)">+5</win-button>
-        <win-button @click="add(10)">+10</win-button>
+        <win-button compact @click="add(5)">+5</win-button>
+        <win-button compact @click="add(10)">+10</win-button>
       </win-row>
     </win-stack>
 

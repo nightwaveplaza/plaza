@@ -3,6 +3,7 @@
     <div v-if="activePage > 1" class="win-col-4 pagination__prev">
       <WinButton
         block
+        compact
         :disabled="props.disabled"
         icon="left_arrow"
         @click="nextPage(-1)"
@@ -21,6 +22,7 @@
     <div v-if="pages > 1 && activePage < pages" class="win-col-4 pagination__next">
       <WinButton
         block
+        compact
         :disabled="props.disabled"
         icon="right_arrow"
         @click="nextPage(1)"

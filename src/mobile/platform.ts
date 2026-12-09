@@ -10,8 +10,7 @@ import { useAuth } from '@app/composables/useAuth.ts';
 import { initAppSocket } from '@app/services/initAppSocket.ts';
 import { addRequestInterceptor } from '@app/api/index.ts';
 import { authApi } from '@app/api/auth.api.ts';
-import { PlayerState } from '@app/types/types.ts';
-import { type UserLoginForm, type UserLoginResource, Win } from '@app/types';
+import { PlayerState, type UserLoginForm, type UserLoginResource, Win } from '@app/types';
 import { Native } from '@mobile/bridge/native.ts';
 
 const hostVersion = ref('');

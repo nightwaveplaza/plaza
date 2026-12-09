@@ -16,7 +16,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n';
   import { computed, inject, type Ref } from 'vue';
-  import type { AlertWindowParams } from '@app/types/types.ts';
+  import type { AlertWindowParams } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';
   import msgInfoIcon from '@app/assets/img/msg_info.png';
   import msgWarningIcon from '@app/assets/img/msg_warning.png';

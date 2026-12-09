@@ -70,12 +70,11 @@
   import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type WinPlayerTime from '@app/components/player/WinPlayerTime.vue';
-  import { PlayerState } from '@app/types/types.ts';
   import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
-  import { Win } from '@app/types';
+  import { PlayerState, Win } from '@app/types';
   import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
   import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
   import { usePlatform } from '@app/platform/index.ts';

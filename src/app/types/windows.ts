@@ -33,9 +33,3 @@ export interface AlertWindowParams {
 export interface SongWindowParams {
   songId: string;
 }
-
-export enum PlayerState {
-  IDLE = 0,
-  LOADING = 1,
-  PLAYING = 2,
-}

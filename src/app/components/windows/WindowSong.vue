@@ -73,7 +73,7 @@
 <script setup lang="ts">
   import { computed, inject, onBeforeUnmount, onMounted, type Ref, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import type { SongWindowParams } from '@app/types/types';
+  import type { SongWindowParams } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { fmtDate, fmtDuration } from '@app/utils/timeFormats.ts';

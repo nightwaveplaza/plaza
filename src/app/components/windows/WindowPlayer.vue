@@ -46,11 +46,11 @@
 <style lang="scss">
   #window-player {
     .player-container {
-      padding: 8px;
+      padding: 9px;
       margin: 1px 1px 0 1px;
-      border: 1px solid var(--forms-border-left);
-      border-right-color: var(--forms-border-right);
-      border-bottom-color: var(--forms-border-right);
+      box-shadow:
+        inset -1px -1px 0 0 var(--forms-border-right),
+        inset 0 0 0 1px var(--forms-border-left);
     }
 
     .player-artist {

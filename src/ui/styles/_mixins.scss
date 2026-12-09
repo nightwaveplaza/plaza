@@ -6,27 +6,49 @@
   color: var(--color);
 }
 
+@mixin d3-line($tl, $rb) {
+  border: 0;
+  box-shadow:
+    inset -1px -1px 0 0 $rb,
+    inset 0 0 0 1px $tl;
+}
+
+@mixin d3-box($outer-tl, $outer-rb, $inner-tl, $inner-rb) {
+  border: 0;
+  box-shadow:
+    inset -1px -1px 0 0 $outer-rb,
+    inset 0 0 0 1px $outer-tl,
+    inset -2px -2px 0 0 $inner-rb,
+    inset 0 0 0 2px $inner-tl;
+}
+
 @mixin d3-object() {
-  border: 1px solid var(--button-border-left);
-  border-right-color: var(--button-border-right);
-  border-bottom-color: var(--button-border-right);
-  box-shadow: var(--button-shadow);
+  @include d3-box(
+    var(--button-border-left),
+    var(--button-border-right),
+    var(--button-shadow-light),
+    var(--button-shadow-dark)
+  );
   background-color: var(--button-bg);
 }
 
 @mixin d3-window() {
-  box-shadow: var(--window-shadow);
-  border: 1px solid var(--window-border-left);
-  border-right-color: var(--window-border-right);
-  border-bottom-color: var(--window-border-right);
+  @include d3-box(
+    var(--window-border-left),
+    var(--window-border-right),
+    var(--window-shadow-light),
+    var(--window-shadow-dark)
+  );
   background-color: var(--button-bg);
 }
 
 @mixin d3-content() {
-  box-shadow: var(--forms-shadow);
-  border: 1px solid var(--forms-border-left);
-  border-right-color: var(--forms-border-right);
-  border-bottom-color: var(--forms-border-right);
+  @include d3-box(
+    var(--forms-border-left),
+    var(--forms-border-right),
+    var(--forms-shadow-dark),
+    var(--forms-shadow-light)
+  );
   background-color: var(--input-bg);
 }
 

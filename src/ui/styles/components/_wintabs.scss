@@ -3,44 +3,90 @@
 .win-tabs {
   position: relative;
 
-  .win-tabs__button {
-    border-radius: 3px 3px 0 0;
-    border-bottom: none;
-    margin-bottom: -2px;
-    padding-bottom: 5px;
+  > div:first-child {
+    display: flex;
+    align-items: flex-end;
+  }
 
+  .win-tabs__button {
+    height: 18px;
+    line-height: 14px;
+    margin: 2px 0 0 0;
+    padding: 2px 6px;
+    border-radius: 0;
     position: relative;
-    top: 2px;
     z-index: 9900;
+    clip-path: polygon(
+      2px 0,
+      calc(100% - 2px) 0,
+      calc(100% - 2px) 1px,
+      calc(100% - 1px) 1px,
+      calc(100% - 1px) 2px,
+      100% 2px,
+      100% 100%,
+      0 100%,
+      0 2px,
+      1px 2px,
+      1px 1px,
+      2px 1px
+    );
+    box-shadow:
+      inset -1px 0 0 0 var(--button-border-right),
+      inset 1px 1px 0 0 var(--button-border-left),
+      inset -2px 0 0 0 var(--button-shadow-dark),
+      inset 2px 2px 0 0 var(--button-shadow-light);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    &::before {
+      left: 1px;
+      background: var(--button-border-left);
+    }
+
+    &::after {
+      right: 1px;
+      background: var(--button-border-right);
+    }
+
+    &:active:enabled {
+      padding: 2px 6px;
+      box-shadow:
+        inset -1px 0 0 0 var(--button-border-right),
+        inset 1px 1px 0 0 var(--button-border-left),
+        inset -2px 0 0 0 var(--button-shadow-dark),
+        inset 2px 2px 0 0 var(--button-shadow-light);
+    }
+
+    &:focus-visible {
+      outline: 1px dotted var(--color);
+      outline-offset: -4px;
+    }
 
     &.is-active {
+      height: 22px;
+      margin-top: 0;
+      margin-bottom: -2px;
+      padding: 2px 8px 4px 8px;
       z-index: 9902;
-      top: 0;
 
-      &::after {
-        margin-right: -1px;
-        border-left: 1px var(--window-border-left) solid;
-        content: '';
-        position: absolute;
-        bottom: -3px;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: var(--button-bg);
-        z-index: 1;
+      &:active:enabled {
+        padding: 2px 8px 4px 8px;
       }
     }
 
     // overflow left and right tabs
     &:not(:first-child):not(:last-child) {
       &.is-active {
-        margin-left: -3px;
-        margin-right: -3px;
-
-        &::after {
-          border-left: none;
-          margin-left: -1px;
-        }
+        margin-left: -2px;
+        margin-right: -2px;
       }
     }
 
@@ -55,17 +101,13 @@
     &:last-child {
       &.is-active {
         margin-left: -2px;
-
-        &::after {
-          border-left: none;
-          margin-left: -1px;
-        }
       }
     }
   }
 
   &__panel {
     @include d3-object;
+    padding: 1px;
     position: relative;
     z-index: 9901;
   }

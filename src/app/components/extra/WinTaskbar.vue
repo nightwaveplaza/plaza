@@ -5,7 +5,7 @@
     <div class="win-taskbar">
       <win-start-button
         class="win-hide-sm"
-        style="min-width: 65px; justify-content: center"
+        style="min-width: 54px; justify-content: center"
       />
 
       <div class="divider-wrap">

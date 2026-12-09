@@ -9,6 +9,8 @@ div[data-theme="theme-rose"] {
   --button-border-left: #e7d8dc;
   --button-border-right: #000000;
   --button-border-active: #000000;
+  --button-shadow-light: #cfafb7;
+  --button-shadow-dark: #9f6070;
 
   --button-shadow:
           inset -1px 0px 0 0 #9f6070,
@@ -22,6 +24,8 @@ div[data-theme="theme-rose"] {
 
   --window-border-left: #cfafb7;
   --window-border-right: #000000;
+  --window-shadow-light: #e7d8dc;
+  --window-shadow-dark: #9f6070;
   --window-shadow:
           inset -1px 0px 0 0 #9f6070,
           inset -1px 1px 0 0 #e7d8dc,
@@ -35,6 +39,8 @@ div[data-theme="theme-rose"] {
 
   --forms-border-left: #9f6070;
   --forms-border-right: #e7d8dc;
+  --forms-shadow-dark: #000000;
+  --forms-shadow-light: #ceadb8;
   --forms-shadow:
           inset -1px 0px 0 0 #ceadb8,
           inset -1px 1px 0 0 #000000,
@@ -44,6 +50,8 @@ div[data-theme="theme-rose"] {
   --taskbar-font-color: #000000;
   --taskbar-shadow-color: #e9d6dc;
   --taskbar-btn-dots-bg: #e9d6dc !important;
+  --taskbar-btn-shadow-dark: #9f6170;
+  --taskbar-btn-shadow-light: #e7d8dc;
   --taskbar-btn-shadow:
           inset -1px 0px 0 0 #e7d8dc,
           inset -1px 1px 0 0 #9f6170,

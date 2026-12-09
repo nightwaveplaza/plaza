@@ -1,3 +1,5 @@
+@import "mixins";
+
 a {
   color: var(--color-link);
   text-decoration: underline;
@@ -9,11 +11,15 @@ a {
   &:hover,
   &:active,
   &:visited,
-  &:focus {
+  &:focus:not(:focus-visible) {
     color: var(--color-link);
     text-decoration: underline;
     cursor: pointer;
     outline: 0;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--color);
   }
 
   &.button {
@@ -26,7 +32,5 @@ a {
 }
 
 .simple-border {
-  border: 1px solid var(--forms-border-left);
-  border-right-color: var(--forms-border-right);
-  border-bottom-color: var(--forms-border-right);
+  @include d3-line(var(--forms-border-left), var(--forms-border-right));
 }

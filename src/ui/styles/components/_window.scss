@@ -10,7 +10,7 @@
 
   >.inner {
     position: relative;
-    padding: 2px;
+    padding: 3px;
     overflow: hidden;
 
     &--fill {
@@ -18,6 +18,10 @@
       flex-direction: column;
       height: 100%;
     }
+  }
+
+  &--resizable > .inner {
+    padding: 4px;
   }
 
   &__resize-handle {
@@ -95,13 +99,14 @@
     display: flex;
     align-items: center;
     gap: 3px;
-    min-height: 20px;
+    height: 18px;
+    min-height: 18px;
     flex-shrink: 0;
-    margin: 1px;
-    padding: 2px;
+    margin: 0;
+    padding: 1px 2px;
     position: relative;
     font-weight: bold;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 16px;
     color: var(--window-header-color);
     background: var(--window-header-gradient);
@@ -132,29 +137,46 @@
     .buttons {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 0;
       flex-shrink: 0;
       margin-left: auto;
-      height: 16px;
+      height: 14px;
       line-height: 0;
 
+      .button-close:not(:first-child) {
+        margin-left: 2px;
+      }
+
       button {
+        @include d3-object;
+
         margin: 0;
         padding: 2px;
-        height: 16px;
+        height: 14px;
         width: 16px;
 
-        span {
-          height: 100%;
-          width: 100%;
-          display: block;
-          background-size: cover;
-          background-repeat: no-repeat;
-          background-position: center;
-          cursor: pointer;
+        &:active:enabled,
+        &.active {
+          box-shadow:
+            inset 0 0 0 1px var(--button-border-active),
+            inset 0 0 0 2px var(--button-shadow-dark);
+          padding: 3px 1px 1px 3px;
         }
 
-        @include d3-object
+        &:focus-visible {
+          outline-offset: -3px;
+        }
+
+        span {
+          height: 10px;
+          width: 12px;
+          display: block;
+          background-size: 12px 10px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          image-rendering: pixelated;
+          cursor: pointer;
+        }
       }
 
       .button-maximize span {

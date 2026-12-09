@@ -3,8 +3,10 @@
 .select, .win-select {
   @include d3-content;
 
+  box-sizing: border-box;
+  height: 21px;
   cursor: pointer;
-  padding: 1px;
+  padding: 2px;
   position: relative;
   line-height: 110%;
 
@@ -13,14 +15,16 @@
     cursor: pointer;
     content: ' ';
     position: absolute;
-    right: 1px;
-    top: 1px;
-    bottom: 1px;
-    width: 18px;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 16px;
     pointer-events: none;
     background-image: var(--select-dropdown-icon);
+    background-size: 7px 4px;
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: 4px 6px;
+    image-rendering: pixelated;
   }
 
   select {
@@ -31,11 +35,11 @@
     box-sizing: border-box;
     cursor: pointer;
     margin: 0;
-    padding: 0 20px 0 3px;
-    height: 18px;
+    padding: 0 18px 0 3px;
+    height: 17px;
     min-height: 0;
     font-size: 11px;
-    line-height: 18px;
+    line-height: 17px;
     border: 0;
     width: 100%;
     color: var(--color);

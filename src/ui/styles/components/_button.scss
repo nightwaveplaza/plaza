@@ -13,8 +13,8 @@
   text-align: center;
   white-space: nowrap;
   line-height: 16px;
-  outline: none !important;
-  padding: 2px 6px 3px 6px;
+  outline: none;
+  padding: 3px 7px 4px 7px;
   cursor: pointer;
   box-sizing: border-box;
   text-decoration: none !important;
@@ -42,6 +42,11 @@
     color: var(--color);
   }
 
+  &:focus-visible {
+    outline: 1px dotted var(--color);
+    outline-offset: -4px;
+  }
+
   &:disabled {
     color: var(--color-disabled);
     text-shadow: 1px 1px white;
@@ -52,16 +57,30 @@
     }
   }
 
-  &:active:enabled, &.active {
-    box-shadow: var(--button-active-shadow);
-    border-left-color: var(--button-border-active);
-    border-top-color: var(--button-border-active);
-    border-right-color: var(--button-border-active);
-    border-bottom-color: var(--button-border-active);
+  &--primary {
+    box-shadow:
+      inset 0 0 0 1px var(--button-border-active),
+      inset -2px -2px 0 0 var(--button-border-right),
+      inset 0 0 0 2px var(--button-border-left),
+      inset -3px -3px 0 0 var(--button-shadow-dark),
+      inset 0 0 0 3px var(--button-shadow-light);
   }
 
-  &--primary {
-    font-weight: bold;
+  &.active {
+    @include d3-box(
+      var(--button-border-right),
+      var(--button-border-left),
+      var(--button-shadow-dark),
+      var(--button-shadow-light)
+    );
+    padding: 4px 6px 3px 8px;
+  }
+
+  &:active:enabled {
+    box-shadow:
+      inset 0 0 0 1px var(--button-border-active),
+      inset 0 0 0 2px var(--button-shadow-dark);
+    padding: 4px 6px 3px 8px;
   }
 
   &--block {

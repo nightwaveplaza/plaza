@@ -12,6 +12,8 @@
   --button-border-left: #ffffff;
   --button-border-right: #000000;
   --button-border-active: #000000;
+  --button-shadow-light: #dfdfdf;
+  --button-shadow-dark: #808080;
 
   // right, top, bottom, left
   --button-shadow:
@@ -26,6 +28,8 @@
 
   --window-border-left: #dfdfdf;
   --window-border-right: #000000;
+  --window-shadow-light: #ffffff;
+  --window-shadow-dark: #808080;
 
   // right, top, bottom, left
   --window-shadow:
@@ -39,13 +43,15 @@
   --window-header-color-inactive: #c0c0c0;
   --window-header-gradient: linear-gradient(to right, #000080, #1084d0);
   --window-header-gradient-inactive: linear-gradient(to right, #808080, #c0c0c0);
-  --window-header-button-max: url("data:image/svg+xml,%3Csvg viewBox='0 0 9 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3C/defs%3E%3Crect x='0' y='0' width='1' height='9' style='fill: rgb(0, 0, 0);'%3E%3C/rect%3E%3Crect x='0' y='0' width='9' height='2' style='fill: rgb(0, 0, 0);'%3E%3C/rect%3E%3Crect x='8' y='0' width='1' height='9' style='fill: rgb(0, 0, 0);'%3E%3C/rect%3E%3Crect x='0' y='8' width='9' height='1' style='fill: rgb(0, 0, 0);'%3E%3C/rect%3E%3C/svg%3E");
-  --window-header-button-min: url("data:image/svg+xml,%3Csvg viewBox='0 0 9 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3C/defs%3E%3Crect x='1' y='7' width='6' height='2' style='fill: rgb(0, 0, 0);'%3E%3C/rect%3E%3C/svg%3E");
-  --window-header-button-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9'%3E%3Cline style='stroke: rgb(0, 0, 0);' x1='1' y1='1' x2='8' y2='8'%3E%3C/line%3E%3Cline style='stroke: rgb(0, 0, 0);' x1='8' y1='1' x2='1' y2='8'%3E%3C/line%3E%3C/svg%3E");
+  --window-header-button-max: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h9v2H1zM1 2h1v6H1zM9 2h1v6H9zM1 8h9v1H1z'/%3E%3C/svg%3E");
+  --window-header-button-min: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10' shape-rendering='crispEdges'%3E%3Crect x='2' y='7' width='6' height='2' fill='%23000'/%3E%3C/svg%3E");
+  --window-header-button-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M2 1h2v1H2zM8 1h2v1H8zM3 2h2v1H3zM7 2h2v1H7zM4 3h4v1H4zM5 4h2v1H5zM4 5h4v1H4zM3 6h2v1H3zM7 6h2v1H7zM2 7h2v1H2zM8 7h2v1H8z'/%3E%3C/svg%3E");
 
   --input-bg: #ffffff;
   --forms-border-left: #808080;
   --forms-border-right: #ffffff;
+  --forms-shadow-dark: #000000;
+  --forms-shadow-light: #dfdfdf;
   --forms-shadow:
           inset -1px 0px 0 0 #dfdfdf,
           inset -1px 1px 0 0 #000000,
@@ -55,11 +61,14 @@
   --taskbar-font-color: #000000;
   --taskbar-shadow-color: #ffffff;
   --taskbar-btn-dots-bg: url('@ui/styles/icons/bg-dots-gray.png');
+  --taskbar-btn-shadow-dark: #808080;
+  --taskbar-btn-shadow-light: #dfdfdf;
   --taskbar-btn-shadow:
           inset -1px 0px 0 0 #dfdfdf,
           inset -1px 1px 0 0 #808080,
           inset -1px -1px 0 0 #dfdfdf,
           inset 0px 0px 0 1px #808080
 ;
-  --select-dropdown-icon: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' preserveAspectRatio='xMidYMid meet' viewBox='0 0 18 18' width='18' height='18'%3E%3Cdefs%3E%3Cpath d='M6.19 8.51L4 6.01L8.38 6L12.76 6L10.57 8.5L8.38 11L6.19 8.51Z' id='a3xRoeOAmW'%3E%3C/path%3E%3C/defs%3E%3Cg%3E%3Cg%3E%3Cg%3E%3Cuse xlink:href='%23a3xRoeOAmW' opacity='1' fill='%23000000' fill-opacity='1'%3E%3C/use%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --select-dropdown-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M3 0h1v1H3zM2 1h3v1H2zM1 2h5v1H1zM0 3h7v1H0z'/%3E%3C/svg%3E");
 }

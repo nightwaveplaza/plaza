@@ -1,5 +1,8 @@
+@import "../mixins";
+
 .pagination {
   width: 100px;
+  align-items: center;
 
   &__prev {
     padding-right: var(--win-space-xs);
@@ -13,18 +16,13 @@
     line-height: 13px;
 
     &.active {
-      box-shadow: 1px 1px 0 0 black inset;
-      border-top-color: #808080;
-      border-left-color: #808080;
-      border-right-color: #dfdfdf;
-      border-bottom-color: #dfdfdf;
+      @include d3-box(#808080, #dfdfdf, #000000, #c0c0c0);
     }
   }
 
   input {
     display: block;
     width: 100%;
-    line-height: 17px;
     text-align:center;
     -moz-appearance: textfield;
 

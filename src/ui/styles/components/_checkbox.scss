@@ -2,13 +2,22 @@
 @import "../variables";
 
 .win-checkbox {
+  position: relative;
   display: inline-flex;
   align-items: center;
   cursor: pointer;
   margin-bottom: 0;
 
   input[type="checkbox"] {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
   }
 
   .checkmark {
@@ -26,7 +35,7 @@
     inset: 0;
     background-image: url('@ui/styles/icons/checkmark.svg');
     background-size: 7px 7px;
-    background-position: 2px 2px;
+    background-position: 3px 3px;
     background-repeat: no-repeat;
     image-rendering: pixelated;
     cursor: pointer;
@@ -34,5 +43,10 @@
 
   .label-text {
     cursor: pointer;
+  }
+
+  input:focus-visible ~ .label-text {
+    outline: 1px dotted var(--color);
+    outline-offset: 1px;
   }
 }

@@ -57,17 +57,17 @@
   .progress-track {
     position: relative;
     height: v-bind(cssHeight);
-    border: 1px solid var(--forms-border-left);
-    border-right-color: var(--forms-border-right);
-    border-bottom-color: var(--forms-border-right);
+    box-shadow:
+      inset -1px -1px 0 0 var(--forms-border-right),
+      inset 0 0 0 1px var(--forms-border-left);
     background-color: var(--button-bg);
     overflow: hidden;
   }
 
   .progress-blocks {
     position: absolute;
-    top: 2px;
-    bottom: 2px;
+    top: 3px;
+    bottom: 3px;
     display: flex;
     gap: 1px;
     animation-name: bounce;

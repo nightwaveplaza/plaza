@@ -1,24 +1,28 @@
+@import "../mixins";
+
 .win-group-box {
   &__body {
-    border: 1px solid var(--forms-border-left);
-    box-shadow: var(--window-shadow);
-    border-right-color: var(--forms-border-right);
-    border-bottom-color: var(--forms-border-right);
+    @include d3-box(
+      var(--forms-border-left),
+      var(--forms-border-right),
+      var(--window-shadow-light),
+      var(--window-shadow-dark)
+    );
 
     &--pad-none {
-      padding: var(--win-space-md) 0 0;
+      padding: calc(var(--win-space-md) + 1px) 1px 1px;
     }
 
     &--pad-xs {
-      padding: calc(var(--win-space-md) + 2px) var(--win-space-xs) var(--win-space-xs);
+      padding: calc(var(--win-space-md) + 3px) calc(var(--win-space-xs) + 1px) calc(var(--win-space-xs) + 1px);
     }
 
     &--pad-sm {
-      padding: calc(var(--win-space-md) + 2px) var(--win-space-sm) var(--win-space-sm);
+      padding: calc(var(--win-space-md) + 3px) calc(var(--win-space-sm) + 1px) calc(var(--win-space-sm) + 1px);
     }
 
     &--pad-md {
-      padding: calc(var(--win-space-md) + 2px) var(--win-space-md) var(--win-space-md);
+      padding: calc(var(--win-space-md) + 3px) calc(var(--win-space-md) + 1px) calc(var(--win-space-md) + 1px);
     }
   }
 

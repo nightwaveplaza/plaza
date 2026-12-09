@@ -1,3 +1,5 @@
+@import "../mixins";
+
 .win-taskbar-wrapper {
   position: absolute;
   left: 0;
@@ -14,9 +16,11 @@
     padding-bottom: 0;
 
     .win-taskbar {
-      border-top: none;
-      border-bottom: 1px solid var(--button-bg) !important;
-      box-shadow: inset 0 -1px 0 0 var(--taskbar-shadow-color) !important;
+      padding: 2px 2px 4px 2px;
+      border-bottom: 0 !important;
+      box-shadow:
+        inset 0 -1px 0 0 var(--window-border-left),
+        inset 0 -2px 0 0 var(--taskbar-shadow-color) !important;
     }
 
     .win-start-menu {
@@ -38,10 +42,12 @@
 .win-taskbar {
   display: flex;
   flex-wrap: nowrap;
-  padding: 3px;
+  padding: 4px 2px 2px 2px;
   background-color: var(--button-bg);
-  border-top: 1px solid var(--button-bg);
-  box-shadow: inset 0 1px 0 0 var(--taskbar-shadow-color);
+  border-top: 0;
+  box-shadow:
+    inset 0 1px 0 0 var(--window-border-left),
+    inset 0 2px 0 0 var(--taskbar-shadow-color);
 
   position: relative;
   z-index: 9998;
@@ -66,14 +72,13 @@
     color: var(--color);
     margin-left: auto;
     margin-right: 2px;
-    padding: 3px 0;
+    height: 22px;
+    padding: 0 1px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     text-align: center;
-    border: 1px solid var(--forms-border-left);
-    border-right-color: var(--forms-border-right);
-    border-bottom-color: var(--forms-border-right);
+    @include d3-line(var(--forms-border-left), var(--forms-border-right));
 
     &__text {
       padding: 0 8px;
@@ -81,11 +86,18 @@
   }
 
   button {
+    height: 22px;
+    padding: 3px 6px;
     max-width: 150px;
     overflow: hidden;
     cursor: pointer;
     color: var(--taskbar-font-color);
     justify-content: left;
+
+    &:active:enabled,
+    &.active {
+      padding: 4px 5px 2px 7px;
+    }
 
     .win-button__text {
 
@@ -99,11 +111,12 @@
     &.active {
       font-weight: bold;
       background: var(--taskbar-btn-dots-bg);
-      box-shadow: var(--taskbar-btn-shadow);
-      border-top-color: var(--button-border-right);
-      border-left-color: var(--button-border-right);
-      border-right-color: var(--button-border-left);
-      border-bottom-color: var(--button-border-left);
+      @include d3-box(
+        var(--button-border-right),
+        var(--button-border-left),
+        var(--taskbar-btn-shadow-dark),
+        var(--taskbar-btn-shadow-light)
+      );
     }
   }
 }

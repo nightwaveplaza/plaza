@@ -5,6 +5,7 @@
   @include d3-content;
 
   width: 100%;
+  padding: 2px;
 
   &.scroll {
     position: relative;
@@ -62,9 +63,8 @@
           background: #efe6eb;
           padding: 0;
           line-height: 0;
-          border: 1px #808080 solid;
-          border-right-color: #dfdfdf;
-          border-bottom-color: #dfdfdf;
+          padding: 1px;
+          @include d3-line(#808080, #dfdfdf);
         }
       }
     }

@@ -19,8 +19,8 @@ Android
     font-size: 12px;
 
     &:focus {
-      outline: none;
-      border: 1px #000000 dashed;
+      outline: 1px dotted var(--color);
+      outline-offset: -3px;
     }
   }
 

@@ -5,8 +5,9 @@ input, .win-input {
   @include d3-content;
   color: inherit !important;
 
-  line-height: 16px;
-  padding: 2px;
+  height: 21px;
+  line-height: 15px;
+  padding: 3px 4px;
   box-sizing: border-box;
 
   &:focus {

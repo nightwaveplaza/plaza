@@ -55,7 +55,10 @@
 <style lang="scss">
   .win-captcha {
     overflow: hidden;
-    padding: 4px 8px;
+
+    &.win-panel {
+      padding: 4px 8px;
+    }
 
     &__header {
       display: flex;

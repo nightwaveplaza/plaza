@@ -30,7 +30,6 @@ Copy `.env.example` to `.env`:
 ```env
 VITE_API_URL=https://api.plaza.one
 VITE_REVERB_APP_ID=
-VITE_BUILD_PATH=dist
 ```
 
 Install dependencies and run:
@@ -40,7 +39,7 @@ yarn install
 yarn dev:web     # Start Vite dev server
 yarn lint        # Run ESLint
 yarn typecheck   # Type-check with vue-tsc
-yarn build:web   # Build production bundle to VITE_BUILD_PATH
+yarn build:web   # Build production bundle to dist/
 ```
 
 ### Mobile View

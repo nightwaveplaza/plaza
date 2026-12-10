@@ -31,7 +31,7 @@ Target selection is passed via `VITE_APP` by the `package.json` scripts (`dev:we
 - **`web` (`yarn dev:web` / `yarn build:web`)** — the web app (`src/web`). `base: '/'`, uses `vue-router` (history mode).
 - **`mobile` (`yarn dev:mobile` / `yarn build:mobile`)** — a webview embedded in the native Android/iOS apps (`src/mobile`). `base: ''`, no router, adds `@vitejs/plugin-legacy` (targets Chrome ≥51 / iOS ≥12) in production builds. Not a standalone app.
 
-Configure environment variables via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_REVERB_APP_ID`, `VITE_BUILD_PATH`. Platform-specific behavior and feature flags live behind `usePlatform()` (`src/app/platform/index.ts`), implemented once per target in `src/web/platform.ts` and `src/mobile/platform.ts`.
+Configure environment variables via `.env` (copy `.env.example`). Key vars: `VITE_API_URL` (backend, `[https://api.plaza.one](https://api.plaza.one)`), `VITE_REVERB_APP_ID`. Platform-specific behavior and feature flags live behind `usePlatform()` (`src/app/platform/index.ts`), implemented once per target in `src/web/platform.ts` and `src/mobile/platform.ts`.
 
 **Path aliases** (both Vite and tsconfig): `@ui/*` → `src/ui/*`, `@app/*` → `src/app/*`, `@web/*` → `src/web/*`, `@mobile/*` → `src/mobile/*`, `@locales/*` → `src/locales/*`. `hls.js` is aliased to its light build.
 

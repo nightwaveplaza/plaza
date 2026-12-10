@@ -11,6 +11,7 @@ on:
 env:
   VITE_API_URL: https://api.plaza.one
   VITE_REVERB_APP_ID: ${{ secrets.VITE_REVERB_APP_ID }}
+  CDN_URL: https://assets.plaza.one
 
 jobs:
   build-mobile-ota:
@@ -39,13 +40,14 @@ jobs:
             RAW_VERSION=$(echo ${{ github.ref_name }} | sed 's/app-v//')
             echo "IS_DEV=false" >> $GITHUB_ENV
             echo "APP_VERSION=$RAW_VERSION" >> $GITHUB_ENV
-            echo "S3_PATH=$RAW_VERSION/build-mobile-$RAW_VERSION.zip" >> $GITHUB_ENV
+            echo "S3_PATH=app/$RAW_VERSION/build-mobile-$RAW_VERSION.zip" >> $GITHUB_ENV
             echo "::notice::Raw version $RAW_VERSION"
           else
             echo "::notice::Snapshot build selected"
+            SHORT_SHA="${GITHUB_SHA::7}"
             echo "IS_DEV=true" >> $GITHUB_ENV
-            echo "APP_VERSION=snapshot" >> $GITHUB_ENV
-            echo "S3_PATH=dev/build-mobile-snapshot.zip" >> $GITHUB_ENV
+            echo "APP_VERSION=snapshot-$SHORT_SHA" >> $GITHUB_ENV
+            echo "S3_PATH=app/dev/build-mobile-snapshot-$SHORT_SHA.zip" >> $GITHUB_ENV
           fi
 
       # --- BUILD MOBILE ---
@@ -63,17 +65,17 @@ jobs:
           cd ..
 
       # --- UPLOAD RELEASE TO S3 ---
-      - name: Upload to MinIO
+      - name: Upload to S3
         run: |
           aws s3 cp build-mobile-${{ env.APP_VERSION }}.zip \
-            s3://${{ env.MINIO_BUCKET }}/${{ env.S3_PATH }} \
-            --endpoint-url ${{ env.MINIO_ENDPOINT }}
+            s3://${{ env.S3_BUCKET }}/${{ env.S3_PATH }} \
+            --endpoint-url ${{ env.S3_ENDPOINT }}
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.MINIO_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.MINIO_SECRET_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
           AWS_REGION: us-east-1
-          MINIO_BUCKET: ${{ secrets.MINIO_BUCKET }}
-          MINIO_ENDPOINT: ${{ secrets.MINIO_ENDPOINT }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
 
       - name: Update version manifest
         if: env.IS_DEV == 'false'
@@ -82,18 +84,18 @@ jobs:
           MIN_ANDROID=$(jq -r '.min_android_version' version_manifest.json)
           MIN_IOS=$(jq -r '.min_ios_version' version_manifest.json)
           
-          ANDROID_MANIFEST="manifest-android.json"
-          IOS_MANIFEST="manifest-ios.json"
+          ANDROID_MANIFEST="app/manifest-android.json"
+          IOS_MANIFEST="app/manifest-ios.json"
           
           # Set download url
-          DOWNLOAD_URL="${{ env.MINIO_ENDPOINT }}/${{ env.MINIO_BUCKET }}/${{ env.APP_VERSION }}/build-mobile-${{ env.APP_VERSION }}.zip"
+          DOWNLOAD_URL="${{ env.CDN_URL }}/${{ env.S3_PATH }}"
           
           # Calculate hash
           FILE_HASH=$(sha256sum build-mobile-${{ env.APP_VERSION }}.zip | awk '{ print $1 }')
           
           # Update Android manifest
-          aws s3 cp s3://${{ env.MINIO_BUCKET }}/$ANDROID_MANIFEST ./android.json \
-            --endpoint-url ${{ env.MINIO_ENDPOINT }} || echo '{"versions":[]}' > android.json
+          aws s3 cp s3://${{ env.S3_BUCKET }}/$ANDROID_MANIFEST ./android.json \
+            --endpoint-url ${{ env.S3_ENDPOINT }} || echo '{"versions":[]}' > android.json
           
           jq --arg av "$MIN_ANDROID" \
              --arg vv "${{ env.APP_VERSION }}" \
@@ -103,12 +105,12 @@ jobs:
               if ($new_list | any(.min_android == ($av|tonumber))) then .versions = $new_list else .versions += [{"min_android": ($av|tonumber), "view_version": ($vv|tonumber), "url": $url, "sha256": $hash}] end' \
              android.json > new_android.json
           
-          aws s3 cp new_android.json s3://${{ env.MINIO_BUCKET }}/$ANDROID_MANIFEST \
-            --endpoint-url ${{ env.MINIO_ENDPOINT }}
+          aws s3 cp new_android.json s3://${{ env.S3_BUCKET }}/$ANDROID_MANIFEST \
+            --endpoint-url ${{ env.S3_ENDPOINT }}
           
           # Update iOS manifest
-          aws s3 cp s3://${{ env.MINIO_BUCKET }}/$IOS_MANIFEST ./ios.json \
-            --endpoint-url ${{ env.MINIO_ENDPOINT }} || echo '{"versions":[]}' > ios.json
+          aws s3 cp s3://${{ env.S3_BUCKET }}/$IOS_MANIFEST ./ios.json \
+            --endpoint-url ${{ env.S3_ENDPOINT }} || echo '{"versions":[]}' > ios.json
           
           jq --arg iv "$MIN_IOS" \
              --arg vv "${{ env.APP_VERSION }}" \
@@ -118,12 +120,37 @@ jobs:
               if ($new_list | any(.min_ios == ($iv|tonumber))) then .versions = $new_list else .versions += [{"min_ios": ($iv|tonumber), "view_version": ($vv|tonumber), "url": $url, "sha256": $hash}] end' \
              ios.json > new_ios.json
           
-          aws s3 cp new_ios.json s3://${{ env.MINIO_BUCKET }}/$IOS_MANIFEST \
-            --endpoint-url ${{ env.MINIO_ENDPOINT }}
+          aws s3 cp new_ios.json s3://${{ env.S3_BUCKET }}/$IOS_MANIFEST \
+            --endpoint-url ${{ env.S3_ENDPOINT }}
 
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.MINIO_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.MINIO_SECRET_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
           AWS_REGION: us-east-1
-          MINIO_BUCKET: ${{ secrets.MINIO_BUCKET }}
-          MINIO_ENDPOINT: ${{ secrets.MINIO_ENDPOINT }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+
+      - name: Update dev manifest
+        if: env.IS_DEV == 'true'
+        run: |
+          DEV_MANIFEST="app/dev-manifest.json"
+          DOWNLOAD_URL="${{ env.CDN_URL }}/${{ env.S3_PATH }}"
+          FILE_HASH=$(sha256sum build-mobile-${{ env.APP_VERSION }}.zip | awk '{ print $1 }')
+          UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          jq -n \
+             --arg commit "${GITHUB_SHA::7}" \
+             --arg url "$DOWNLOAD_URL" \
+             --arg hash "$FILE_HASH" \
+             --arg updated_at "$UPDATED_AT" \
+             '{"commit": $commit, "url": $url, "sha256": $hash, "updated_at": $updated_at}' \
+             > dev-manifest.json
+
+          aws s3 cp dev-manifest.json s3://${{ env.S3_BUCKET }}/$DEV_MANIFEST \
+            --endpoint-url ${{ env.S3_ENDPOINT }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-1
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}

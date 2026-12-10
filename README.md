@@ -1,5 +1,5 @@
 [![Crowdin](https://badges.crowdin.net/nightwave-plaza/localized.svg)](https://crowdin.com/project/nightwave-plaza)
-![Node](https://img.shields.io/badge/node-%3E%3D22.x-339933?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%3E%3D24.x-339933?logo=node.js&logoColor=white)
 ![Vue](https://img.shields.io/badge/vue-3.x-42b883?logo=vue.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/vite-8.x-646cff?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-6.x-3178c6?logo=typescript&logoColor=white)

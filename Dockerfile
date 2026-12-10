@@ -14,9 +14,6 @@ RUN yarn install --frozen-lockfile
 
 COPY . .
 
-# Translations are not in git, pull fresh ones from Crowdin
-ARG CROWDIN_PERSONAL_TOKEN
-RUN yarn crowdin pull
 RUN yarn build:web
 # Emit the nginx SPA routes map (dist/generated-routes.conf) only for the container
 RUN yarn nginx-routes \

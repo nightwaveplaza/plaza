@@ -861,60 +861,6 @@
     hashery "^1.5.1"
     keyv "^5.6.0"
 
-"@crowdin/cli-darwin-arm64@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-darwin-arm64/-/cli-darwin-arm64-5.6.1.tgz#d6cc805b6af45ef5f4a199c4591b57f784051175"
-  integrity sha512-ytiWlzWC1q5SxxFpSJefxcpmXWv4jqIvJMV+o4Bqjr77NCRXOrZtyv1eryfcLbVHGCSfhUK8yx7NqLBbYZEi3g==
-
-"@crowdin/cli-darwin-x64@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-darwin-x64/-/cli-darwin-x64-5.6.1.tgz#90ee199d64ee04f8b13d8342b994982d52f66db8"
-  integrity sha512-CuTs7WKgEP3S3GDt2OGmmHUj6Vm6m6d+Z1SeyIdM0CSk2K6/ygR9t0NKw5wIkkmCRaf0mEeJaAKVd0zoi8d+uA==
-
-"@crowdin/cli-linux-arm64-musl@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-linux-arm64-musl/-/cli-linux-arm64-musl-5.6.1.tgz#2dfe3b207b9abacaaddcdd620a1eb03633de9277"
-  integrity sha512-Ltew8jmDhlOjZwMaV/YeV3pNH7YcpQHEVfTCJww4ZjtkozNyCrHVEc1Y/8Vg+WgbcIr0LSOBYGQZfwpCiqmBNQ==
-
-"@crowdin/cli-linux-arm64@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-linux-arm64/-/cli-linux-arm64-5.6.1.tgz#591d6cf1df0b7ecc64204b90830e97fa877afe1c"
-  integrity sha512-9Z3Rst4C+RN8pOJ3He0dsuvukzRjTByBIVubyTrtoBZpQhASjNFI1I4xeHHCFJTozokS2cQHRAaoD/0yLj8eFQ==
-
-"@crowdin/cli-linux-x64-musl@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-linux-x64-musl/-/cli-linux-x64-musl-5.6.1.tgz#962103bb5bb3c0b781e5904242547c13a7a29390"
-  integrity sha512-/wBfNJmQA419dQL2LLbWBy/WsBmwOv4ulkZSTavBj5BT3rebGMr6xQdFxtFo1AWOHe5Ku0pCZ7bI4T0xrdzK/g==
-
-"@crowdin/cli-linux-x64@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-linux-x64/-/cli-linux-x64-5.6.1.tgz#01af0e9e62b5c3d90eb771fde08be43db44f44c9"
-  integrity sha512-0LLBchFfQsoBu4jv00D9bWujsh2N14hPPy1N0hu2JsfWeHXbHPG3PpP6jcxdY52UVJ0XYZO7q9D4S5O7rU/Nkg==
-
-"@crowdin/cli-win32-arm64@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-win32-arm64/-/cli-win32-arm64-5.6.1.tgz#1f101b9f656e1d2153e4f193b9b7a9a52b157d1f"
-  integrity sha512-obdt7IGfuyW5YMp4mZWHi377el37SIKAD0VhzB6/QKsA50gewwvvdBoSXlMrRbpBw9NwMIhXS1gVBy9yobhH3g==
-
-"@crowdin/cli-win32-x64@5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli-win32-x64/-/cli-win32-x64-5.6.1.tgz#efb548549978c66f1f2a461c2dbda201ad699576"
-  integrity sha512-Mnu6IYUayL78U/MPPA6NJ0adnVDGZnDa7Zipxzf7sz2QPh/nM2MkEHOX0Ikt7NF53jUhWITvMPTa966omhSh8g==
-
-"@crowdin/cli@^5.6.1":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@crowdin/cli/-/cli-5.6.1.tgz#b627f856a30b3b9169008eb1d5c74e087524d989"
-  integrity sha512-eAZ0LRwIAhtg/lVd+nqPNwKj9TUsvXR6tYaxWUb7NcjTvcudVSOy19D8yvsqXpa45EcWIs0KaIWjRLRKxKbQYw==
-  optionalDependencies:
-    "@crowdin/cli-darwin-arm64" "5.6.1"
-    "@crowdin/cli-darwin-x64" "5.6.1"
-    "@crowdin/cli-linux-arm64" "5.6.1"
-    "@crowdin/cli-linux-arm64-musl" "5.6.1"
-    "@crowdin/cli-linux-x64" "5.6.1"
-    "@crowdin/cli-linux-x64-musl" "5.6.1"
-    "@crowdin/cli-win32-arm64" "5.6.1"
-    "@crowdin/cli-win32-x64" "5.6.1"
-
 "@epic-web/invariant@^1.0.0":
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/@epic-web/invariant/-/invariant-1.0.0.tgz#1073e5dee6dd540410784990eb73e4acd25c9813"

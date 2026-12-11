@@ -1,5 +1,5 @@
 const VISUAL_BARS = 'rgba(255,255,255,0.6)';
-const MAX_FREQ_VISUAL = 14000;
+const MAX_FREQ_VISUAL = 10000;
 
 let canvasWidth = 0;
 let canvasHeight = 0;

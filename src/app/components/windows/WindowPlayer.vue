@@ -88,6 +88,7 @@
       padding: 0;
       margin: 0;
       position: relative;
+      background-color: var(--button-bg);
     }
 
     .player-time {
@@ -110,12 +111,12 @@
     .player-visual {
       padding: 0;
       margin: 0;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      top: 1px;
+      left: 1px;
+      right: 1px;
+      bottom: 1px;
       z-index: 1;
       position: absolute;
     }

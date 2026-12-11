@@ -19,7 +19,7 @@
 
         <div class="win-grid player-status-row">
           <div class="win-col-12 player-time-col">
-            <div class="text-field player-time-container">
+            <div class="simple-border player-time-container">
               <win-player-visual v-if="features.visualizer" />
               <win-player-time ref="time" @stop-by-timer="audio.stop" />
             </div>

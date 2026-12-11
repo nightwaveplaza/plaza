@@ -155,9 +155,7 @@
     }
 
     .news-loading {
-      background:
-        url('@ui/styles/icons/loading.png') center center / 36px 36px no-repeat,
-        var(--tip-bg);
+      background: var(--tip-bg);
     }
 
     .news-article {

@@ -9,18 +9,22 @@
   cursor: text;
 
   &--pad-none {
+    --win-memo-pad: 0px;
     padding: 1px;
   }
 
   &--pad-xs {
+    --win-memo-pad: var(--win-space-xs);
     padding: calc(var(--win-space-xs) + 1px);
   }
 
   &--pad-sm {
+    --win-memo-pad: var(--win-space-sm);
     padding: calc(var(--win-space-sm) + 1px);
   }
 
   &--pad-md {
+    --win-memo-pad: var(--win-space-md);
     padding: calc(var(--win-space-md) + 1px);
   }
 
@@ -34,11 +38,22 @@
   }
 
   &.scroll {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
+    position: relative;
+    padding: 2px;
+    cursor: default;
+
+    .simplebar-content {
+      padding: var(--win-memo-pad) !important;
+      cursor: text;
+
+      > p + p {
+        margin-top: var(--win-space-xs);
+      }
+    }
+
+    [data-simplebar].simplebar-scrollable-y .simplebar-content {
+      padding-right: calc(var(--win-memo-pad) + 16px) !important;
+    }
   }
 
   .a {

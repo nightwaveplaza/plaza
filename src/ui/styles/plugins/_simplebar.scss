@@ -37,6 +37,7 @@
 
     /* please don't change 'position' */
     position: absolute;
+    cursor: default;
   }
 
   &.simplebar-horizontal {
@@ -71,10 +72,11 @@
     /*right: 2px;*/
     /* please don't change 'position' */
     position: absolute;
+    cursor: default;
   }
 }
 
-.win-list__scroll-btn {
+.win-scroll-btn {
   @include d3-window;
 
   display: none;
@@ -106,6 +108,10 @@
   }
 }
 
-.win-list [data-simplebar].simplebar-scrollable-y ~ .win-list__scroll-btn {
+[data-simplebar].simplebar-scrollable-y .simplebar-track.simplebar-vertical {
+  pointer-events: auto;
+}
+
+[data-simplebar].simplebar-scrollable-y ~ .win-scroll-btn {
   display: block;
 }

@@ -116,7 +116,11 @@
       "btn_forgot_password": "Forgot password?"
     },
     "news": {
-      "title": "News"
+      "title": "News",
+      "btn_next": "Next >",
+      "btn_prev": "< Prev",
+      "show_on_new": "Show when new posts arrive",
+      "counter": "{current} of {total}"
     },
     "user_password": {
       "title": "Change Password"

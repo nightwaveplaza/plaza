@@ -9,6 +9,7 @@ import { newsApi } from '@app/api/news.api.ts';
  * Fetch the latest news and open news window
  */
 const latestNewsRead = useLocalStorage<number>('latestNewsRead', 0);
+const showNewsPopup = useLocalStorage<boolean>('showNewsPopup', true);
 
 export function useNewsPopup() {
   const { openWindow } = useWindows();
@@ -20,6 +21,10 @@ export function useNewsPopup() {
    * Shows news window with 3-second delay if new content is available
    */
   const openNewsIfUpdated = async (): Promise<void> => {
+    if (!showNewsPopup.value) {
+      return;
+    }
+
     try {
       const res = await getLastUpdated();
       const fetchedNewsId = res.data.id;
@@ -34,5 +39,5 @@ export function useNewsPopup() {
     }
   };
 
-  return { openNewsIfUpdated };
+  return { showNewsPopup, openNewsIfUpdated };
 }

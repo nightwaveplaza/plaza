@@ -52,7 +52,7 @@ src/ui/
 | --- | --- | --- |
 | `WinPanel` | Raised container panel | `padding` |
 | `WinGroupBox` | Titled frame for a group of related controls | `title`, `padding` |
-| `WinMemo` | Sunken area for multi-line text | `padding` |
+| `WinMemo` | Sunken area for multi-line text | `padding`, `scroll` (scrolling via simplebar) |
 | `WinTabs` | Tab container (renders the tab headers) | none |
 | `WinTab` | A single tab inside `WinTabs` | `name`, `label` |
 

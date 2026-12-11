@@ -27,7 +27,7 @@ export const registry: Record<Win, WindowConfig> = {
   },
   [Win.NEWS]: {
     titleKey: 'win.news.title',
-    width: 350,
+    width: 460,
     icon: 'document',
   },
   [Win.PLAYER]: {

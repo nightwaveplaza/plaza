@@ -1,232 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "Про Plaza",
+    "ratings": "Рейтинги",
+    "play_history": "Попередні треки",
+    "support_us": "Підтримати нас",
+    "my_favorites": "Вибране",
+    "my_profile": "Мій профіль",
+    "settings": "Налаштування"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "Випадково",
+      "application": "Налаштування застосунку",
+      "bottom": "Унизу",
+      "author": "Автор",
+      "appearance": "Зовнішній вигляд",
+      "btn_solid": "Заливка",
+      "source": "Джерело",
+      "taskbar": "Панель завдань",
+      "theme": "Тема",
+      "title": "Налаштування застосунку",
+      "top": "Вгорі",
+      "language": "Змінити мову",
+      "audio_quality": "Якість звуку",
+      "low_quality": "Низька якість",
+      "bg_notice": "Усі фонові зображення знайдено в мережі Інтернет. Знаєте автора? {link}",
+      "background": "Налаштування фону",
+      "let_us_know": "Повідомте нам!",
+      "quality_changed": "Якість звуку було змінено. Зупиніть та запустіть відтворення заново."
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "Новини",
+      "privacy_policy": "Політика конфіденційності",
+      "tab_apps": "Програми",
+      "tab_credits": "Автори",
+      "tab_streams": "Потоки",
+      "playlists": "Плейлисти",
+      "title": "Про Plaza",
+      "version": "Версія",
+      "contact_info": "Контактна інформація",
+      "submissions": "Запропонувати музику",
+      "mobile_apps": "Доступні офіційні додатки для Android та iOS. Завантажте їх зараз, щоб слухати на своєму мобільному пристрої.",
+      "streams": "Потоки",
+      "welcome": "Ласкаво просимо на 24/7 онлайн-радіостанцію, що транслює музику в стилях vaporwave та future funk.",
+      "submission_form": "Хочете надіслати музику для ефіру? Будь ласка, скористайтеся цією формою:",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "{nightwave_plaza} веб-сайт та додатки створено та підтримується {author}.",
+        "music_backgrounds": "Вся музика та фони належать їхнім відповідним авторам.",
+        "content_by": "Музичний контент надається артистами та лейблами. Якщо у вас є зауваження щодо авторських прав, будь ласка, надішліть електронного листа на адресу {email}."
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "Відображення історії: {from} — {to}",
+      "title": "Попередні треки"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "Стоп",
+      "listeners": "Слухачі: {listeners}",
+      "user": "Увійшов як: {user}",
+      "volume": "Гучність: {volume}%",
+      "welcome": "З поверненням!",
+      "btn_play": "Грати"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "Місячний",
+      "btn_overtime": "Усі записи",
+      "btn_weekly": "Щотижня",
+      "title": "Рейтинги"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "Виберіть мову",
+      "title": "Вибір мови",
+      "want_to_help": "Хочете допомогти з перекладом Nightwave Plaza?",
+      "crowdin_project": "Приєднуйтесь до нашого проекту Crowdin!",
+      "translation_author_name": "mr. plaza",
+      "translation_author_link": "https://plaza.one",
+      "translation_by": "Переклад наданий {author}."
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "Альбом",
+      "artist": "Автор",
+      "btn_play_preview": "Переглянути",
+      "btn_stop": "Стоп ({time})",
+      "song_title": "Назва",
+      "title": "Інформація про пісню",
+      "first_played": "Перший зіграний"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "Підтримати нас",
+      "thanks": "Дякуємо за ваші пожертви. Усі внески йдуть безпосередньо на фінансування станції.",
+      "description": "{nightwave_plaza} це безкоштовна, некомерційна радіостанція, що фінансується слухачами. Щоб підтримати нашу поточну роботу з хостингу та обслуговування серверів, будь ласка, виберіть платформу нижче.",
+      "select_platform": "Оберіть платформу"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "Вийти",
+      "title": "Мій профіль",
+      "registered": "Зареєструвалася",
+      "statistics": "Статистика",
+      "likes": "Лайки",
+      "favorites": "Вибране",
+      "account": "Акаунт"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "Видалити",
+      "title": "Вибране",
+      "list_empty": "Ваш список порожній. Натисніть кнопку {icon}, щоб додати пісні."
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "Реєстрація",
+      "btn_reset": "Скинути",
+      "btn_sign_in": "Вхід",
+      "remember_me": "Запам'ятати мене",
+      "title": "Вхід",
+      "type_username": "Введіть ім'я користувача та пароль, щоб увійти в Nightwave Plaza.",
+      "btn_forgot_password": "Забули пароль?"
     },
     "news": {
-      "title": "",
+      "title": "Новини",
       "btn_next": "",
       "btn_prev": "",
       "show_on_new": "",
       "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "Змінити пароль"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "Реєстрація",
+      "please_fill": "Будь ласка, заповніть усі обов'язкові поля.",
+      "success": "Реєстрація успішна",
+      "title": "Реєстрація",
+      "welcome": "Ласкаво просимо до Nightwave Plaza, {user}!",
+      "user_information": "Дані користувача"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "Скинути пароль",
+      "instruction": "Введіть свою адресу електронної пошти, щоб отримати посилання для скидання пароля."
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "Таймер сну",
+      "start": "Запустити таймер",
+      "timer_set": "Таймер активований.",
+      "info": "Встановіть таймер для автоматичного зупинки відтворення.",
+      "alert": "Відтворення зупиниться через {minutes} хвилин.",
+      "stop": "Зупинити таймер"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "Редагувати профіль"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "Видалити обліковий запис",
+      "understand": "Я розумію, видаліть мій обліковий запис.",
+      "warn1": "Ця дія призведе до остаточного видалення вашого облікового запису Nightwave Plaza.",
+      "warn2": "— Акаунт буде негайно видалено.",
+      "warn3": "— Усі ваші дані будуть назавжди втрачені.",
+      "warn4": "— Відновлення облікового запису неможливе.",
+      "warn5": "— Ви можете зареєструватися знову з тим самим іменем користувача та електронною адресою (якщо вони доступні)."
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "Експорт",
+      "title": "Експорт обраного",
+      "description": "Експортуйте список улюблених у файл CSV. Натисніть нижче, щоб почати.",
+      "success": "Експорт успішний! Ваш файл готовий до завантаження.",
+      "error": "Експорт не вдався. Спробуйте ще раз пізніше.",
+      "btn_download": "Завантаження"
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "Скасування",
+    "ok": "OK",
+    "change": "Змінити",
+    "close": "Закрити",
+    "save": "Зберегти"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "Помилка",
+    "user_fetch": "Не вдалося отримати дані користувача.",
+    "server": "Внутрішня помилка сервера.",
+    "enter_user_pass": "Будь ласка, введіть ім'я користувача та пароль.",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "Невірна адреса електронної пошти.",
+      "email_required": "Електронна адреса є обов'язковою.",
+      "username_min": "Ім'я користувача занадто коротке.",
+      "username_max": "Ім'я користувача занадто довге.",
+      "password_match": "Паролі не збігаються.",
+      "email_unique": "Користувач з таким електронною адресою вже зареєстрований.",
+      "username_required": "Будь ласка, введіть ім'я користувача.",
+      "password_required": "Необхідно ввести пароль.",
+      "current_password_invalid": "Неправильний поточний пароль.",
+      "captcha_invalid": "Неправильна відповідь на капчу.",
+      "password_min": "Пароль занадто короткий.",
+      "current_password_required": "Потрібно ввести поточний пароль.",
+      "username_unique": "Ім'я користувача вже зайняте.",
+      "username_alphadash": "Ім'я користувача може містити лише літери, цифри та символи підкреслення.",
+      "delete_confirm_required": "Ви повинні підтвердити видалення облікового запису."
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "Мережа недоступна.",
+    "invalid_user_password": "Неправильне ім'я користувача або пароль.",
+    "user_not_found": "Користувача не знайдено.",
+    "song_not_found": "Пісню не знайдено.",
+    "please_sign": "Будь ласка, увійдіть у свій обліковий запис Nightwave Plaza, щоб отримати доступ до цієї функції.",
+    "reset_link_invalid": "Посилання для скидання пароля недійсне або термін його дії закінчився."
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "Введіть поточний пароль, щоб продовжити",
+    "new_password": "Новий пароль",
+    "password": "Пароль",
+    "repeat_password": "Повторіть пароль",
+    "username": "Ім'я користувача",
+    "email": "Електронна пошта",
+    "user_details": "Подробиці користувача",
+    "security_check": "Перевірка безпеки..."
   },
-  "loading": "",
+  "loading": "Завантаження…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "Автентифікацію виконано!",
+    "nice": "Г А Р Н О",
+    "password_changed": "Пароль успішно оновлено!",
+    "reset_success": "Інструкції щодо скидання пароля надіслано на вашу електронну адресу.",
+    "success": "Успішно!",
+    "saved": "Збережено",
+    "reaction_tip": "Пісня сподобалася! Двічі натисніть кнопку «Подобається», щоб додати її до улюблених. Спробуйте!",
+    "profile_updated": "Профіль оновлено.",
+    "profile_deleted": "Ваш обліковий запис було видалено."
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "Сторінки: {n}",
+    "songs": "Пісні: {n}"
   },
-  "name": ""
+  "name": "Українська"
 }

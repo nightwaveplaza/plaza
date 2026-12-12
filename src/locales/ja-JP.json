@@ -1,232 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "概要",
+    "ratings": "評価",
+    "play_history": "プレイ履歴",
+    "support_us": "支援",
+    "my_favorites": "お気に入り",
+    "my_profile": "プロフィール",
+    "settings": "設定"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "ランダム",
+      "application": "設定",
+      "bottom": "下部",
+      "author": "作者",
+      "appearance": "外観の設定",
+      "btn_solid": "単色",
+      "source": "画像元",
+      "taskbar": "タスクバー",
+      "theme": "テーマ",
+      "title": "アプリケーションの設定",
+      "top": "上部",
+      "language": "言語の変更",
+      "audio_quality": "音質",
+      "low_quality": "低音質",
+      "bg_notice": "すべての背景画像はインターネットで見つけました。作者をご存知ですか? {link}",
+      "background": "バックグラウンド設定",
+      "let_us_know": "連絡する！",
+      "quality_changed": "オーディオ品質が変更されました。再生を再開してください。"
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "ニュース",
+      "privacy_policy": "プライバシーポリシー",
+      "tab_apps": "Apps",
+      "tab_credits": "クレジット",
+      "tab_streams": "ストリーム",
+      "playlists": "プレイリスト",
+      "title": "概要",
+      "version": "バージョン",
+      "contact_info": "連絡先情報",
+      "submissions": "提出",
+      "mobile_apps": "公式のAndroidおよびiOSアプリがご利用いただけます。今すぐダウンロードして、モバイル端末でお楽しみください。",
+      "streams": "ストリーム",
+      "welcome": "24時間利用可能なオンラインVaporwave・Future funkラジオへようこそ。",
+      "submission_form": "放送用の楽曲をご提供いただけますか？以下のフォームをご利用ください：",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "{nightwave_plaza} ウェブサイトとアプリは、 {author} が作成、管理しています。",
+        "music_backgrounds": "すべての音楽と背景は、それぞれの著者に帰属します。",
+        "content_by": "音楽コンテンツはアーティストおよびレーベルから提供されています。著作権に関するお問い合わせは、 {email} までメールにてご連絡ください。"
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "履歴を表示しています: {from} — {to}",
+      "title": "履歴"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "停止",
+      "listeners": "同時視聴者: {listeners}",
+      "user": "ユーザー名: {user}",
+      "volume": "音量: {volume} %",
+      "welcome": "ようこそ",
+      "btn_play": "再生"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "月間",
+      "btn_overtime": "全体",
+      "btn_weekly": "週間",
+      "title": "評価"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "言語",
+      "title": "言語設定",
+      "want_to_help": "Nightwave Plazaの翻訳を手伝ってくれませんか？",
+      "crowdin_project": "Crowdinプロジェクトに参加しましょう！",
+      "translation_author_name": "Harve(はーべ)",
+      "translation_author_link": "https://x.com/Sample0315",
+      "translation_by": "訳: {author}。"
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "アルバム",
+      "artist": "作者",
+      "btn_play_preview": "プレビュー",
+      "btn_stop": "停止 ( {time} )",
+      "song_title": "タイトル",
+      "title": "楽曲情報",
+      "first_played": "初回再生日"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "支援",
+      "thanks": "寄付に感謝します。寄付はそのままNightwave Plaza運営の資金として活用されます。",
+      "description": "{nightwave_plaza} は、リスナーの皆様からの寄付によって運営されている無料の非営利ラジオ局です。サーバーのホスティングおよび維持管理を継続的に行うため、以下のプラットフォームからお選びください。",
+      "select_platform": "プラットフォームを選択"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "ログアウト",
+      "title": "プロフィール",
+      "registered": "登録済み",
+      "statistics": "統計",
+      "likes": "いいね",
+      "favorites": "お気に入り",
+      "account": "アカウント"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "削除",
+      "title": "お気に入り",
+      "list_empty": "リストは空です。 {icon} ボタンを押すと曲がこの一覧に追加されます。"
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "登録",
+      "btn_reset": "リセット",
+      "btn_sign_in": "ログイン",
+      "remember_me": "ログイン情報を記憶",
+      "title": "ログイン",
+      "type_username": "ユーザー名とパスワードを入力してください。",
+      "btn_forgot_password": "パスワードをお忘れですか?"
     },
     "news": {
-      "title": "",
+      "title": "ニュース",
       "btn_next": "",
       "btn_prev": "",
       "show_on_new": "",
       "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "パスワードの変更"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "登録",
+      "please_fill": "すべての必須項目を入力してください。",
+      "success": "登録完了",
+      "title": "登録",
+      "welcome": "ようこそ 、 {user} さん !",
+      "user_information": "ユーザー情報"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "パスワードを再設定する",
+      "instruction": "メールアドレスを入力してください。パスワードをリセットするためのリンクが記載されたメールが送信されます。"
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "スリープタイマー",
+      "start": "開始",
+      "timer_set": "タイマーセット",
+      "info": "スリープタイマーの時間を設定します。 設定時間経過後、音楽は自動的に停止します。",
+      "alert": "{minutes} 分後、音楽は自動停止します。",
+      "stop": "停止"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "プロファイルの編集"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "アカウント削除",
+      "understand": "了解しました。アカウントを削除してください。",
+      "warn1": "この操作を行うと、Nightwave Plazaのアカウントが完全に削除されます。",
+      "warn2": "— アカウントは直ちに削除されます。",
+      "warn3": "— すべてのデータが永久に失われます。",
+      "warn4": "— アカウントの復元はできません。",
+      "warn5": "— 同じユーザー名とメールアドレス（利用可能な場合）で再度登録することができます。"
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "エクスポート",
+      "title": "エクスポート",
+      "description": "お気に入りリストをCSVファイルにエクスポートします。",
+      "success": "エクスポート完了！",
+      "error": "エクスポート失敗。時間を空けて再度お試しください。",
+      "btn_download": "ダウンロード"
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "キャンセル",
+    "ok": "OK",
+    "change": "変更",
+    "close": "閉じる",
+    "save": "保存"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "エラー",
+    "user_fetch": "ユーザーデータを取得できません。",
+    "server": "内部サーバーエラー",
+    "enter_user_pass": "ユーザー名とパスワードを入力してください。",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "メールアドレスが誤っています。",
+      "email_required": "メールアドレスを入力してください。",
+      "username_min": "ユーザー名が短すぎます。",
+      "username_max": "ユーザー名が長すぎます。",
+      "password_match": "パスワードが一致しません。",
+      "email_unique": "このメールアドレスはすでに使用されています。",
+      "username_required": "ユーザー名を入力してください。",
+      "password_required": "パスワードを入力してください。",
+      "current_password_invalid": "パスワードが間違っています。",
+      "captcha_invalid": "captcha認証に失敗しました。",
+      "password_min": "パスワードが短すぎます。",
+      "current_password_required": "現在のパスワードを入力してください。",
+      "username_unique": "このユーザー名はすでに使われています。",
+      "username_alphadash": "ユーザー名が不適切です。文字、数字、アンダースコアのみ有効です。",
+      "delete_confirm_required": "アカウントの削除を確認する必要があります。"
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "ネットワークをご利用できません。",
+    "invalid_user_password": "ユーザー名とパスワードが一致しません。",
+    "user_not_found": "ユーザーが見つかりません。",
+    "song_not_found": "曲が見つかりません。",
+    "please_sign": "この機能を使うにはログインしてください。",
+    "reset_link_invalid": "パスワードのリセット期限を過ぎているか、無効なアドレスです。"
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "現在のパスワード",
+    "new_password": "新しいパスワード",
+    "password": "パスワード",
+    "repeat_password": "パスワードを繰り返し",
+    "username": "ユーザー名",
+    "email": "メールアドレス",
+    "user_details": "ユーザーの詳細",
+    "security_check": "セキュリティチェック中..."
   },
-  "loading": "",
+  "loading": "読み込み中…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "認証成功！",
+    "nice": "ナ・イ・ス",
+    "password_changed": "パスワードが変更されました！",
+    "reset_success": "パスワード変更用のメールが入力したアドレスあてに送信されました。",
+    "success": "成功！",
+    "saved": "保存されました",
+    "reaction_tip": "この曲を気に入りましたね。「いいね！」ボタンを 2 回押すと、曲がお気に入りリストに追加されます。",
+    "profile_updated": "プロフィールが更新されました。",
+    "profile_deleted": "アカウントが削除されました。"
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "ページ: {n}",
+    "songs": "曲: {n}"
   },
-  "name": ""
+  "name": "日本語"
 }

@@ -1,232 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "Sobre",
+    "ratings": "Més populars",
+    "play_history": "Historial",
+    "support_us": "Dona'ns suport",
+    "my_favorites": "Els meus preferits",
+    "my_profile": "El meu perfil",
+    "settings": "Configuració"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "Aleatori",
+      "application": "Configuracions de l'aplicació",
+      "bottom": "A baix",
+      "author": "Autor",
+      "appearance": "Configuracions d'aparença",
+      "btn_solid": "Sòlid",
+      "source": "Font",
+      "taskbar": "Barra de tasques",
+      "theme": "Tema",
+      "title": "Configuracions d'aplicació",
+      "top": "A dalt",
+      "language": "Canvi d'idioma",
+      "audio_quality": "Qualitat d'àudio",
+      "low_quality": "Qualitat baixa",
+      "bg_notice": "Totes les imatges de fons han estat trobades a l'Internet. Coneixes l'autor? {link}",
+      "background": "Configuracions de fons",
+      "let_us_know": "Fes-nos-ho saber!",
+      "quality_changed": "La qualitat de l'àudio ha canviat. Si us plau, reiniciï la reproducció."
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "Novetats",
+      "privacy_policy": "Política de privacitat",
+      "tab_apps": "Aplicacions",
+      "tab_credits": "Crèdits",
+      "tab_streams": "Transmissions",
+      "playlists": "Llistes de reproducció",
+      "title": "Sobre",
+      "version": "Versió",
+      "contact_info": "Informació de contacte",
+      "submissions": "Els vostres enviaments",
+      "mobile_apps": "Les aplicacions oficials per a Android i iOS estan disponibles. Descarrega-les ara per escoltar al teu dispositiu mòbil.",
+      "streams": "Transmissions",
+      "welcome": "Benvinguts a l'estació de ràdio vaporwave i future funk online 24/7.",
+      "submission_form": "Vols enviar-nos música per a transmetre? Si us plau, utilitzi {link}:",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "Pàgina web {nightwave_plaza} i aplicacions creades i mantingudes per {author}.",
+        "music_backgrounds": "Tota la música i els fons pertanyen als seus respectius autors.",
+        "content_by": "El contingut musical és proporcionat per artistes i discogràfiques. Si teniu cap dubte sobre drets d'autor, envieu un correu electrònic a {email}."
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "Mostrant historial: {from} — {to}",
+      "title": "Historial de reproduccions"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "Aturar",
+      "listeners": "Oients: {listeners}",
+      "user": "Registrat com: {user}",
+      "volume": "Volum: {volume}%",
+      "welcome": "Benvingut de nou!",
+      "btn_play": "Reproduir"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "Mensual",
+      "btn_overtime": "Des de sempre",
+      "btn_weekly": "Setmanal",
+      "title": "Més populars"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "Selecciona un idioma",
+      "title": "Selecció d'idioma",
+      "want_to_help": "Vols ajudar a traduir Nightwave Plaza?",
+      "crowdin_project": "Uneix-te al nostre projecte de Crowdin!",
+      "translation_author_name": "Ecco1312",
+      "translation_author_link": "https://plaza.one",
+      "translation_by": "Aquesta traducció ha estat feta per {author}."
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "Àlbum",
+      "artist": "Artista",
+      "btn_play_preview": "Reproduir vista prèvia",
+      "btn_stop": "Aturar ({time})",
+      "song_title": "Títol",
+      "title": "Informació de la cançó",
+      "first_played": "Primera reproducció"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "Ajudeu-nos",
+      "thanks": "Gràcies per les donacions, aniran directament a finançar l'estació.",
+      "description": "{nightwave_plaza} és una emissora de ràdio gratuïta i no comercial finançada pels oients. Per donar suport a l'allotjament i el manteniment continuats dels nostres servidors, si us plau, seleccioneu una plataforma a continuació.",
+      "select_platform": "Selecciona la plataforma"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "Tancar sessió",
+      "title": "El meu perfil",
+      "registered": "Registrat",
+      "statistics": "Estadístiques",
+      "likes": "M'agrada",
+      "favorites": "Preferits",
+      "account": "Compte"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "Eliminar",
+      "title": "Els meus preferits",
+      "list_empty": "La teva llista és buida. Fes clic al botó {icon} per afegir cançons a aquesta llista."
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "Registrar-se",
+      "btn_reset": "Reiniciar",
+      "btn_sign_in": "Iniciar sessió",
+      "remember_me": "Recordar usuari",
+      "title": "Iniciar sessió",
+      "type_username": "Escriu un nom d'usuari i passaport per iniciar sessió a Nightwave Plaza.",
+      "btn_forgot_password": "Olbidat la contrasenya?"
     },
     "news": {
-      "title": "",
+      "title": "Novetats",
       "btn_next": "",
       "btn_prev": "",
       "show_on_new": "",
       "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "Canviar contrasenya"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "Registri's",
+      "please_fill": "Ompliu tots els camps obligatoris.",
+      "success": "Registre complert",
+      "title": "Registre",
+      "welcome": "Benvingut a Nightwave Plaza, {user}!",
+      "user_information": "Informació d'usuari"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "Restablir contrasenya",
+      "instruction": "Introdueixi la seva adreça de correu electrònic i polsi el botó - li enviarem un correu electrònic amb un enllaç per a reiniciar la seva contrasenya."
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "Temporitzador",
+      "start": "Començar",
+      "timer_set": "Temporitzador activat.",
+      "info": "Configuri el temps pel temporitzador. La música pararà automàticament.",
+      "alert": "La música pararà d'aquí {minutes} minut(s).",
+      "stop": "Aturar"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "Edita Perfil"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "Suprimeix Compte",
+      "understand": "Entesos, esborra el meu compte.",
+      "warn1": "Aquesta acció esborrarà completament el teu compte a Nightwave Plaza.",
+      "warn2": "— El compte s'eliminarà immediatament.",
+      "warn3": "— Totes les teves dades es perdran per sempre.",
+      "warn4": "— La recuperació no és possible.",
+      "warn5": "— Pots registrar-te un altre cop amb el mateix nom d'usuari i adreça de correu electrònic (si està disponible)."
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "Exportar",
+      "title": "Exportar preferits",
+      "description": "Exporta la teva llista de preferits com a fitxer CSV. Fes clic a sota per començar.",
+      "success": "Exportat amb èxit! El teu fitxer està llest per descarregar.",
+      "error": "Exportació fallida. Si us plau, torna a provar-ho més tard.",
+      "btn_download": "Descarregar."
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "Cancel·lar",
+    "ok": "Acceptar",
+    "change": "Canviar",
+    "close": "Tancar",
+    "save": "Desar"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "Error",
+    "user_fetch": "No és possible obtenir informació d'usuari.",
+    "server": "Error intern del servidor.",
+    "enter_user_pass": "Si us plau, introdueixi nom d'usuari i contrasenya.",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "L'adreça de correu electrònic és incorrecta.",
+      "email_required": "Si us plau, introdueixi el correu electrònic.",
+      "username_min": "El nom d'usuari és massa curt.",
+      "username_max": "El nom d'usuari és massa llarg.",
+      "password_match": "Les contrasenyes no coincideixen.",
+      "email_unique": "Ja existeix un usuari amb aquest correu electrònic.",
+      "username_required": "Si us plau, introdueixi nom d'usuari.",
+      "password_required": "Si us plau, introdueixi contrasenya.",
+      "current_password_invalid": "La contrasenya actual és incorrecta.",
+      "captcha_invalid": "La resposta al captcha és invàlida.",
+      "password_min": "La contrasenya és massa curta.",
+      "current_password_required": "Introdueixi la contrasenya actual.",
+      "username_unique": "Aquest nom d'usuari ja existeix.",
+      "username_alphadash": "Nom d'usuari incorrecte. Només admet lletres, xifres i guió baix.",
+      "delete_confirm_required": "Heu de confirmar l'eliminació del compte."
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "Xarxa no disponible.",
+    "invalid_user_password": "El nom d'usuari i la contrasenya no coincideixen.",
+    "user_not_found": "Usuari no trobat.",
+    "song_not_found": "Cançó no trobada.",
+    "please_sign": "Si us plau, iniciï sessió al seu compte de Nightwave Plaza per fer ús d'aquesta funció.",
+    "reset_link_invalid": "L'enllaç per a restablir la contrasenya ha expirat o no és vàlid."
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "Contrasenya actual",
+    "new_password": "Nova contrasenya",
+    "password": "Contrasenya",
+    "repeat_password": "Repeteixi la contrasenya",
+    "username": "Nom d'usuari",
+    "email": "Correu electrònic",
+    "user_details": "Detalls d'usuari",
+    "security_check": "Comprovació de seguretat..."
   },
-  "loading": "",
+  "loading": "Carregant…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "Autentificació amb èxit!",
+    "nice": "G U A I",
+    "password_changed": "La contrasenya ha canviat!",
+    "reset_success": "Les instruccions han sigut enviades al seu correu electrònic.",
+    "success": "Èxit!",
+    "saved": "Guardat",
+    "reaction_tip": "T'ha agradat la cançó. Molt bé! Pitjant el botó \"M'agrada\" dos cops afegirà la cançó a la llista dels teus preferits. Prova-ho!",
+    "profile_updated": "El teu perfil ha sigut actualitzat.",
+    "profile_deleted": "El teu compte ha estat esborrat."
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "Pàgines: {n}",
+    "songs": "Cançons: {n}"
   },
-  "name": ""
+  "name": "Català"
 }

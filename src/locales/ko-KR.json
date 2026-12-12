@@ -1,228 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "정보",
+    "ratings": "인기 순위",
+    "play_history": "재생 기록",
+    "support_us": "후원하기",
+    "my_favorites": "내 즐겨찾기",
+    "my_profile": "내 프로필",
+    "settings": "설정"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "무작위",
+      "application": "응용 프로그램 설정",
+      "bottom": "아래쪽",
+      "author": "작가",
+      "appearance": "모양 설정",
+      "btn_solid": "단색",
+      "source": "출처",
+      "taskbar": "작업 표시줄",
+      "theme": "테마",
+      "title": "응용 프로그램 설정",
+      "top": "위쪽",
+      "language": "언어 변경",
+      "audio_quality": "오디오 품질",
+      "low_quality": "낮은 품질",
+      "bg_notice": "배경 이미지는 인터넷에서 가져옵니다. 이미지 제작자를 알고 계십니까? {link}",
+      "background": "배경 설정",
+      "let_us_know": "알려 주세요!",
+      "quality_changed": "오디오 품질이 변경되었습니다. 재생을 다시 시작해 주세요."
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "새 소식",
+      "privacy_policy": "개인정보 보호",
+      "tab_apps": "앱",
+      "tab_credits": "제작진",
+      "tab_streams": "스트림",
+      "playlists": "재생 목록",
+      "title": "정보",
+      "version": "버전",
+      "contact_info": "연락처",
+      "submissions": "곡 신청",
+      "mobile_apps": "Android와 iOS용 공식 앱이 있습니다. 지금 다운로드하고 모바일에서도 음악을 들어 보세요.",
+      "streams": "스트림",
+      "welcome": "24/7로 방송하는 온라인 베이퍼웨이브 및 퓨처 펑크 라디오에 오신 것을 환영합니다.",
+      "submission_form": "방송할 음악을 제출하고 싶으신가요? 이 양식을 이용해 주세요:",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "{nightwave_plaza} 웹사이트와 앱은 {author}가 제작하고 관리합니다.",
+        "music_backgrounds": "모든 음악과 배경 이미지에 대한 권리는 각각의 저작자에게 있습니다.",
+        "content_by": "음악 콘텐츠는 아티스트와 음반사가 제공합니다. 저작권 관련 문의가 있으시면 {email}으로 이메일을 보내 주세요."
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "표시 기간: {from} — {to}",
+      "title": "재생 기록"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "정지",
+      "listeners": "청취자: {listeners}",
+      "user": "사용자: {user}",
+      "volume": "음량: {volume}%",
+      "welcome": "다시 오신 것을 환영합니다!",
+      "btn_play": "재생"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "월간",
+      "btn_overtime": "전체 기간",
+      "btn_weekly": "주간",
+      "title": "인기 순위"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "언어 선택",
+      "title": "언어 선택",
+      "want_to_help": "Nightwave Plaza 번역을 돕고 싶으신가요?",
+      "crowdin_project": "저희 Crowdin 프로젝트에 참여해 주세요!",
+      "translation_author_name": "soizo",
+      "translation_author_link": "https://github.com/soizo/",
+      "translation_by": "번역 제공: {author}."
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "앨범",
+      "artist": "아티스트",
+      "btn_play_preview": "미리 듣기",
+      "btn_stop": "정지 ({time})",
+      "song_title": "제목",
+      "title": "곡 정보",
+      "first_played": "최초 재생일"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "후원하기",
+      "thanks": "후원해 주셔서 감사합니다. 모든 후원금은 방송국 운영에 직접 사용됩니다.",
+      "description": "{nightwave_plaza}는 청취자들의 후원으로 운영되는 무료 비상업적 라디오 방송국입니다. 서버 운영과 유지 보수를 지원하시려면 아래 플랫폼 중 하나를 선택해 주세요.",
+      "select_platform": "후원 플랫폼 선택"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "로그오프",
+      "title": "내 프로필",
+      "registered": "등록일",
+      "statistics": "통계",
+      "likes": "좋아요",
+      "favorites": "즐겨찾기",
+      "account": "계정"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "제거",
+      "title": "내 즐겨찾기",
+      "list_empty": "목록이 비어 있습니다. 곡을 추가하려면 {icon} 버튼을 클릭하세요."
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "등록",
+      "btn_reset": "재설정",
+      "btn_sign_in": "로그온",
+      "remember_me": "로그온 정보 저장",
+      "title": "로그온",
+      "type_username": "Nightwave Plaza에 로그온하려면 사용자 이름과 암호를 입력하십시오.",
+      "btn_forgot_password": "암호를 잊으셨습니까?"
     },
     "news": {
-      "title": ""
+      "title": "새 소식",
+      "btn_next": "",
+      "btn_prev": "",
+      "show_on_new": "",
+      "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "암호 변경"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "등록",
+      "please_fill": "필수 항목을 모두 입력하십시오.",
+      "success": "등록 완료",
+      "title": "사용자 등록",
+      "welcome": "{user}님, Nightwave Plaza에 오신 것을 환영합니다!",
+      "user_information": "사용자 정보"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "암호 재설정",
+      "instruction": "암호 재설정 링크를 받으려면 전자 메일 주소를 입력하십시오."
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "취침 타이머",
+      "start": "타이머 시작",
+      "timer_set": "타이머가 시작됐습니다.",
+      "info": "재생 자동 정지 타이머를 설정하세요.",
+      "alert": "{minutes}분 후 재생이 정지됩니다.",
+      "stop": "타이머 취소"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "프로필 편집"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "계정 삭제",
+      "understand": "확인했습니다. 계정을 삭제합니다.",
+      "warn1": "이 작업을 수행하면 Nightwave Plaza 계정이 영구적으로 삭제됩니다.",
+      "warn2": "— 계정이 즉시 삭제됩니다.",
+      "warn3": "— 모든 데이터가 영구적으로 사라집니다.",
+      "warn4": "— 계정을 복구할 수 없습니다.",
+      "warn5": "— 같은 사용자 이름과 전자 메일 주소를 사용할 수 있다면 다시 등록할 수 있습니다."
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "내보내기",
+      "title": "즐겨찾기 내보내기",
+      "description": "즐겨찾기 목록을 CSV 파일로 내보내려면 아래 단추를 클릭하십시오.",
+      "success": "내보내기 완료! 파일을 다운로드할 수 있습니다.",
+      "error": "내보내기에 실패했습니다. 나중에 다시 시도하십시오.",
+      "btn_download": "다운로드"
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "취소",
+    "ok": "확인",
+    "change": "변경",
+    "close": "닫기",
+    "save": "저장"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "오류",
+    "user_fetch": "사용자 데이터를 가져오지 못했습니다.",
+    "server": "서버 내부 오류가 발생했습니다.",
+    "enter_user_pass": "사용자 이름과 암호를 입력하십시오.",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "전자 메일 주소가 올바르지 않습니다.",
+      "email_required": "전자 메일 주소를 입력하십시오.",
+      "username_min": "사용자 이름이 너무 짧습니다.",
+      "username_max": "사용자 이름이 너무 깁니다.",
+      "password_match": "암호가 일치하지 않습니다.",
+      "email_unique": "이미 등록된 전자 메일 주소입니다.",
+      "username_required": "사용자 이름을 입력하십시오.",
+      "password_required": "암호를 입력하십시오.",
+      "current_password_invalid": "현재 암호가 올바르지 않습니다.",
+      "captcha_invalid": "보안 확인에 실패했습니다.",
+      "password_min": "암호가 너무 짧습니다.",
+      "current_password_required": "현재 암호를 입력하십시오.",
+      "username_unique": "이미 사용 중인 사용자 이름입니다.",
+      "username_alphadash": "사용자 이름에는 영문자, 숫자, 밑줄(_)만 사용할 수 있습니다.",
+      "delete_confirm_required": "계정 삭제를 확인하십시오."
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "네트워크를 사용할 수 없습니다.",
+    "invalid_user_password": "사용자 이름 또는 암호가 올바르지 않습니다.",
+    "user_not_found": "사용자를 찾을 수 없습니다.",
+    "song_not_found": "곡을 찾을 수 없습니다.",
+    "please_sign": "이 기능을 사용하려면 Nightwave Plaza 계정으로 로그온하십시오.",
+    "reset_link_invalid": "암호 재설정 링크가 유효하지 않거나 만료되었습니다."
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "계속하려면 현재 암호를 입력하십시오",
+    "new_password": "새 암호",
+    "password": "암호",
+    "repeat_password": "암호 확인",
+    "username": "사용자 이름",
+    "email": "전자 메일",
+    "user_details": "사용자 정보",
+    "security_check": "보안 검사..."
   },
-  "loading": "",
+  "loading": "불러오는 중…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "인증에 성공했습니다!",
+    "nice": "ＮＩＣＥ",
+    "password_changed": "암호가 변경되었습니다!",
+    "reset_success": "암호 재설정 안내를 전자 메일로 보냈습니다.",
+    "success": "성공!",
+    "saved": "저장됨",
+    "reaction_tip": "좋아요를 눌렀어요! 좋아요 버튼을 두 번 클릭하면 즐겨찾기에 추가할 수 있어요. 한번 해 보세요!",
+    "profile_updated": "프로필이 수정되었습니다.",
+    "profile_deleted": "계정이 삭제되었습니다."
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "페이지: {n}",
+    "songs": "곡 수: {n}"
   },
-  "name": ""
+  "name": "한국어"
 }

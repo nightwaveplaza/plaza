@@ -1,142 +1,146 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "Sobre",
+    "ratings": "Classificações",
+    "play_history": "Histórico de Reprodução",
+    "support_us": "Apoie-nos",
+    "my_favorites": "Os Meus Favoritos",
+    "my_profile": "O Meu Perfil",
+    "settings": "Definições"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "Aleatório",
+      "application": "Definições da Aplicação",
+      "bottom": "Inferior",
+      "author": "Autor",
+      "appearance": "Definições de Aparência",
+      "btn_solid": "Sólido",
+      "source": "Fonte",
+      "taskbar": "Barra de Tarefas",
+      "theme": "Tema",
+      "title": "Definições da Aplicação",
+      "top": "Superior",
+      "language": "Alterar idioma",
+      "audio_quality": "Qualidade de Áudio",
+      "low_quality": "Baixa Qualidade",
+      "bg_notice": "As imagens de fundo provêm da Internet. Conhece o autor? {link}",
+      "background": "Definições de Fundo",
+      "let_us_know": " Conte-nos! ",
+      "quality_changed": "A qualidade do áudio mudou. Por favor, reinicie a reprodução."
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "Notícias",
+      "privacy_policy": "Política de Privacidade",
+      "tab_apps": "Aplicações",
+      "tab_credits": "Créditos",
+      "tab_streams": "Transmissões",
+      "playlists": "Listas de Reprodução",
+      "title": "Sobre",
+      "version": "Versão",
+      "contact_info": "Informações de Contacto",
+      "submissions": "Submissões",
+      "mobile_apps": "Estão disponíveis aplicações oficiais para Android e iOS. Descarregue-as agora para ouvir no seu dispositivo móvel.",
+      "streams": "Transmissões",
+      "welcome": "Bem-vindo à estação de rádio online de vaporwave e future funk, que transmite 24/7.",
+      "submission_form": "Quer enviar músicas para a transmissão? Por favor, utilize este formulário:",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "{nightwave_plaza} O site e as aplicações são criados e mantidos por {author}.",
+        "music_backgrounds": "Todas as músicas e imagens de fundo pertencem aos seus respetivos autores.",
+        "content_by": "O conteúdo musical é fornecido por artistas e editoras. Se tiver alguma questão relacionada com direitos de autor, envie um e-mail para {email}."
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "A exibir o histórico: {from} — {to}",
+      "title": "Histórico de Reprodução"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "Parar",
+      "listeners": "Ouvintes: {listeners}",
+      "user": "Sessão iniciada como: {user}",
+      "volume": "Volume: {volume}%",
+      "welcome": "Bem-vind@ de Volta!",
+      "btn_play": "Ouvir"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "Mensal",
+      "btn_overtime": "Sempre",
+      "btn_weekly": "Semanal",
+      "title": "Classificações"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "Selecionar Idioma",
+      "title": "Seleção de Idioma",
+      "want_to_help": "Quer ajudar a traduzir o Nightwave Plaza?",
+      "crowdin_project": "Junte-se ao nosso projeto no Crowdin!",
+      "translation_author_name": "mr. plaza",
+      "translation_author_link": "https://plaza.one",
+      "translation_by": "Tradução fornecida por {author}."
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "Álbum",
+      "artist": "Artista",
+      "btn_play_preview": "Reproduzir Prévia",
+      "btn_stop": "Parar ({time})",
+      "song_title": "Título",
+      "title": "Informações da Música",
+      "first_played": "Primeira Reprodução"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "Apoie-nos",
+      "thanks": "Obrigado pelas vossas doações. Todas as contribuições revertem diretamente para o financiamento da estação.",
+      "description": "{nightwave_plaza} é uma estação de rádio gratuita e sem fins lucrativos, financiada pelos ouvintes. Para apoiar a hospedagem e a manutenção contínuas do nosso servidor, selecione uma plataforma abaixo.",
+      "select_platform": "Selecionar Plataforma"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "Terminar Sessão",
+      "title": "O Meu Perfil",
+      "registered": "Registado",
+      "statistics": "Estatísticas",
+      "likes": "Gostos",
+      "favorites": "Favoritos",
+      "account": "Conta"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "Remover",
+      "title": "Os Meus Favoritos",
+      "list_empty": "A sua lista está vazia. Clique no botão « {icon} » para adicionar músicas."
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "Registar",
+      "btn_reset": "Repor",
+      "btn_sign_in": "Iniciar Sessão",
+      "remember_me": "Lembrar-me",
+      "title": "Iniciar Sessão",
+      "type_username": "Digite um nome de utilizador e uma palavra-passe para iniciar sessão no Nightwave Plaza.",
+      "btn_forgot_password": "Esqueceu-se da palavra-passe?"
     },
     "news": {
-      "title": ""
+      "title": "Notícias",
+      "btn_next": "",
+      "btn_prev": "",
+      "show_on_new": "",
+      "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "Alterar a Palavra-passe"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "Registar",
+      "please_fill": "Por favor, preencha todos os campos obrigatórios.",
+      "success": "Registo Concluído",
+      "title": "Registo",
+      "welcome": "Bem-vind@ ao Nightwave Plaza, {user}!",
+      "user_information": "Informação do Utilizador"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "Redefinir a Palavra-passe",
+      "instruction": "Introduza o seu endereço de e-mail para receber um link e repor a palavra-passe."
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
+      "title": "Temporizador de Sono",
+      "start": "Iniciar Temporizador",
+      "timer_set": "Temporizador ativo.",
       "info": "",
       "alert": "",
       "stop": ""
@@ -166,7 +170,7 @@
     "cancel": "",
     "ok": "",
     "change": "",
-    "close": "",
+    "close": "Fechar",
     "save": ""
   },
   "errors": {
@@ -221,8 +225,8 @@
     "profile_deleted": ""
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "Páginas: {n}",
+    "songs": "Músicas: {n}"
   },
   "name": ""
 }

@@ -1,228 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "关于",
+    "ratings": "排行榜",
+    "play_history": "播放历史",
+    "support_us": "支持我们",
+    "my_favorites": "我的收藏",
+    "my_profile": "我的资料",
+    "settings": "设置"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "随机",
+      "application": "应用设置",
+      "bottom": "底部",
+      "author": "作者",
+      "appearance": "外观设置",
+      "btn_solid": "填色",
+      "source": "来源",
+      "taskbar": "任务栏",
+      "theme": "主题",
+      "title": "应用设置",
+      "top": "顶部",
+      "language": "更改语言",
+      "audio_quality": "音质",
+      "low_quality": "低音质",
+      "bg_notice": "背景图片来自网络。你知道作者？{link}",
+      "background": "背景设置",
+      "let_us_know": "告诉我们！",
+      "quality_changed": "音质已更改。请重新开始播放。"
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "新消息",
+      "privacy_policy": "隐私政策",
+      "tab_apps": "应用",
+      "tab_credits": "鸣谢",
+      "tab_streams": "串流",
+      "playlists": "播放列表",
+      "title": "关于",
+      "version": "版本",
+      "contact_info": "联系信息",
+      "submissions": "提交",
+      "mobile_apps": "现在下载官方 Android 和 iOS 应用就能在你的移动设备上收听。",
+      "streams": "串流",
+      "welcome": "欢迎来到 24/7 在线蒸汽波和未来放克电台。",
+      "submission_form": "想提交音乐供广播吗？请填写这个表单：",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "{nightwave_plaza} 网站和应用是 {author} 创造并维护的。",
+        "music_backgrounds": "所有音乐和背景都归各自作者所有。",
+        "content_by": "音乐内容由艺术家和厂牌提供。如果你对任何版权有担忧，请发邮件到 {email}。"
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "显示历史：{from} — {to}",
+      "title": "播放历史"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "停止",
+      "listeners": "正在收听：{listeners} 人",
+      "user": "已登录为：{user}",
+      "volume": "音量：{volume}%",
+      "welcome": "欢迎回来！",
+      "btn_play": "播放"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "月榜",
+      "btn_overtime": "总榜",
+      "btn_weekly": "周榜",
+      "title": "排行榜"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "选择语言",
+      "title": "选择语言",
+      "want_to_help": "想帮助翻译 Nightwave Plaza 吗？",
+      "crowdin_project": "加入我们的 Crowdin 项目！",
+      "translation_author_name": "soizo",
+      "translation_author_link": "https://github.com/soizo/",
+      "translation_by": "翻译由 {author} 提供。"
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "专辑",
+      "artist": "艺术家",
+      "btn_play_preview": "播放预览",
+      "btn_stop": "停止 ({time})",
+      "song_title": "标题",
+      "title": "歌曲信息",
+      "first_played": "首次播放"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "支持我们",
+      "thanks": "谢谢你的捐助。所有捐款都会直接用于资助电台。",
+      "description": "{nightwave_plaza} 是个免费、非商业的广播电台，资助来自听众。要支持我们继续托管服务器以及维护，就请在下方选一个平台。",
+      "select_platform": "选择平台"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "退出登录",
+      "title": "我的资料",
+      "registered": "注册时间",
+      "statistics": "统计",
+      "likes": "喜欢数",
+      "favorites": "收藏数",
+      "account": "账号"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "移除",
+      "title": "我的收藏",
+      "list_empty": "你的列表是空的。点击  {icon} 按钮添加歌曲。"
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "注册",
+      "btn_reset": "重置",
+      "btn_sign_in": "登录",
+      "remember_me": "记住我",
+      "title": "登录",
+      "type_username": "输入用户名和密码来登录 Nightwave Plaza .",
+      "btn_forgot_password": "忘记密码？"
     },
     "news": {
-      "title": ""
+      "title": "新消息",
+      "btn_next": "",
+      "btn_prev": "",
+      "show_on_new": "",
+      "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "更改密码"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "注册",
+      "please_fill": "请填写全部字段。",
+      "success": "注册成功",
+      "title": "注册",
+      "welcome": "欢迎来到 Nightwave Plaza , {user}！",
+      "user_information": "用户信息"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "重置密码",
+      "instruction": "输入你的邮箱地址来接收密码重置链接。"
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "定时关闭",
+      "start": "开始计时",
+      "timer_set": "已开启计时。",
+      "info": "设置计时器以自动停止播放。",
+      "alert": "{minutes} 分钟后会停止播放。",
+      "stop": "结束计时"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "编辑资料"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "删除账号",
+      "understand": "我明白，删除我的账号。",
+      "warn1": "此操作会永久删除你的 Nightwave Plaza 账号。",
+      "warn2": "— 账号会被立即删除。",
+      "warn3": "— 你的全部数据都会永久丢失。",
+      "warn4": "— 账户不可能恢复。",
+      "warn5": "— 你可以用相同的邮箱和用户名再次注册（如果可用）"
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "导出",
+      "title": "导出收藏",
+      "description": "导出你的收藏为 CSV 文件。点击下方开始。",
+      "success": "导出成功！你的文件已准备好下载。",
+      "error": "导出失败。请稍后再试。",
+      "btn_download": "下载"
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "取消",
+    "ok": "确定",
+    "change": "更改",
+    "close": "关闭",
+    "save": "保存"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "错误",
+    "user_fetch": "取回用户数据失败。",
+    "server": "服务器内部错误。",
+    "enter_user_pass": "请输入一个用户名和密码。",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "无效邮箱地址。",
+      "email_required": "需要邮箱。",
+      "username_min": "用户名太短了。",
+      "username_max": "用户名太长了。",
+      "password_match": "密码不匹配。",
+      "email_unique": "该邮件用户已被注册。",
+      "username_required": "请输入用户名。",
+      "password_required": "需要密码。",
+      "current_password_invalid": "当前密码不正确。",
+      "captcha_invalid": "人机验证响应无效",
+      "password_min": "密码太短了。",
+      "current_password_required": "需要当前密码。",
+      "username_unique": "用户名已被使用。",
+      "username_alphadash": "用户名只能包含字母、数字和下划线。",
+      "delete_confirm_required": "你须确认账号已删除。"
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "网络不可用。",
+    "invalid_user_password": "无效用户名或密码。",
+    "user_not_found": "用户未找到。",
+    "song_not_found": "歌曲未找到。",
+    "please_sign": "请登录你的 Nightwave Plaza 账号使用此功能。",
+    "reset_link_invalid": "密码重置链接无效或过期。"
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "请输入你目前的密码来继续",
+    "new_password": "新密码",
+    "password": "密码",
+    "repeat_password": "重复密码",
+    "username": "用户名",
+    "email": "邮箱",
+    "user_details": "用户信息",
+    "security_check": "安全检查…"
   },
-  "loading": "",
+  "loading": "加载中…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "认证成功！",
+    "nice": "ＮＩＣＥ",
+    "password_changed": "密码更新成功！",
+    "reset_success": "密码重置说明已发到你的邮箱。",
+    "success": "成功！",
+    "saved": "已保存",
+    "reaction_tip": "喜欢了这首歌！双击喜欢按钮来收藏。试试吧！",
+    "profile_updated": "资料已更新。",
+    "profile_deleted": "你的账户已被删除。"
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "页数：{n}",
+    "songs": "歌曲：{n} 首"
   },
-  "name": ""
+  "name": "简体中文"
 }

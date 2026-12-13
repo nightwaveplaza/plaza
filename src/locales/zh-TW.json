@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "消息",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "下一頁 >",
+      "btn_prev": "< 上一頁",
+      "show_on_new": "有新動態時顯示",
+      "counter": "{current} / {total}"
     },
     "user_password": {
       "title": "更改密碼"

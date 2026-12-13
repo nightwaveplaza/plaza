@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Notizie",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "Succ. >",
+      "btn_prev": "< Prec.",
+      "show_on_new": "Mostra quando ci sono nuovi post",
+      "counter": "{current} di {total}"
     },
     "user_password": {
       "title": "Cambia Password"

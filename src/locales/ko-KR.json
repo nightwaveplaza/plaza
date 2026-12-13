@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "새 소식",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "다음 >",
+      "btn_prev": "< 이전",
+      "show_on_new": "새 글이 올라오면 표시",
+      "counter": "{current} / {total}"
     },
     "user_password": {
       "title": "암호 변경"

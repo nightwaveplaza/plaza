@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Новости",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "След. >",
+      "btn_prev": "Пред. >",
+      "show_on_new": "Показывать при появлении новостей",
+      "counter": "{current} из {total}"
     },
     "user_password": {
       "title": "Изменить пароль"

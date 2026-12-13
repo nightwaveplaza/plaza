@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "ニュース",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "次へ >",
+      "btn_prev": "< 前へ",
+      "show_on_new": "新しい投稿があるときに表示",
+      "counter": "{current} / {total}"
     },
     "user_password": {
       "title": "パスワードの変更"

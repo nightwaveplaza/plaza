@@ -164,6 +164,10 @@
       "success": "导出成功！你的文件已准备好下载。",
       "error": "导出失败。请稍后再试。",
       "btn_download": "下载"
+    },
+    "loading": {
+      "title": "",
+      "status": ""
     }
   },
   "buttons": {

@@ -166,8 +166,8 @@
       "btn_download": "Télécharger"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Connexion à Nightwave Plaza",
+      "status": "État: Numérotation..."
     }
   },
   "buttons": {

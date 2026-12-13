@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Haberler",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "Sonraki >",
+      "btn_prev": "< Önceki",
+      "show_on_new": "Yeni gönderiler geldiğinde göster",
+      "counter": "{current} / {total}"
     },
     "user_password": {
       "title": "Şifremi değiştir"

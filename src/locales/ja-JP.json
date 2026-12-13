@@ -166,8 +166,8 @@
       "btn_download": "ダウンロード"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Nightwave Plaza に接続中",
+      "status": "状態: ダイヤル中..."
     }
   },
   "buttons": {

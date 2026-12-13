@@ -164,6 +164,10 @@
       "success": "エクスポート完了！",
       "error": "エクスポート失敗。時間を空けて再度お試しください。",
       "btn_download": "ダウンロード"
+    },
+    "loading": {
+      "title": "",
+      "status": ""
     }
   },
   "buttons": {

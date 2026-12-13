@@ -11,6 +11,7 @@
         <win-sprite
           v-else
           :src="loadingSpriteUrl"
+          :src2x="loadingSprite2xUrl"
           :frames="15"
           :frame-duration="100"
           aria-hidden="true"
@@ -42,6 +43,7 @@
   import { useApi } from '@app/composables/useApi.ts';
   import { userFavoritesApi } from '@app/api/userFavorites.api.ts';
   import loadingSpriteUrl from '@ui/styles/icons/loading.png';
+  import loadingSprite2xUrl from '@ui/styles/icons/loading@2x.png';
 
   const { t } = useI18n();
   const { closeWindow } = useWindows();

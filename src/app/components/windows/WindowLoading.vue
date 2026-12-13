@@ -3,6 +3,7 @@
     <div class="loading-layout">
       <win-sprite
         :src="dialupSpriteUrl"
+        :src2x="dialupSprite2xUrl"
         :frame-width="32"
         :frame-height="32"
         :frames="6"
@@ -27,6 +28,7 @@
   import { useI18n } from 'vue-i18n';
   import { usePlatform } from '@app/platform/index.ts';
   import dialupSpriteUrl from '@app/assets/img/dialup-connecting.png';
+  import dialupSprite2xUrl from '@app/assets/img/dialup-connecting@2x.png';
 
   const { t } = useI18n();
   const { hostVersion } = usePlatform();

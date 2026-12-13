@@ -1,9 +1,9 @@
 <template>
-  <div class="win-connection-status" :class="{ connected: isConnected, 'on-off': blink }" />
+  <win-icon :icon="statusIcon" :size="16" class="win-connection-status" />
 </template>
 
 <script setup lang="ts">
-  import { ref, watch } from 'vue';
+  import { computed, onBeforeUnmount, ref, watch } from 'vue';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useSocketStore } from '@app/composables/useSocketStore.ts';
 
@@ -11,7 +11,37 @@
   const { isConnected } = useSocketStore();
 
   const blink = ref(false);
+  const swapPhase = ref(false);
   let blinkTimer: ReturnType<typeof setTimeout> | null = null;
+  let swapTimer: ReturnType<typeof setInterval> | null = null;
+
+  const statusIcon = computed(() => {
+    if (blink.value) {
+      return 'conn_pcs_on_off';
+    }
+    if (isConnected.value) {
+      return 'conn_pcs_on_on';
+    }
+    return swapPhase.value ? 'conn_pcs_on_off' : 'conn_pcs_off_on';
+  });
+
+  function startSwap(): void {
+    if (swapTimer) {
+      return;
+    }
+    swapPhase.value = false;
+    swapTimer = setInterval(() => {
+      swapPhase.value = !swapPhase.value;
+    }, 500);
+  }
+
+  function stopSwap(): void {
+    if (swapTimer) {
+      clearInterval(swapTimer);
+      swapTimer = null;
+    }
+    swapPhase.value = false;
+  }
 
   function triggerBlink(): void {
     blink.value = true;
@@ -25,38 +55,33 @@
     }, 750);
   }
 
+  watch(
+    isConnected,
+    connected => {
+      if (connected) {
+        stopSwap();
+      } else {
+        startSwap();
+      }
+    },
+    { immediate: true },
+  );
+
   watch([listeners, reactions, song], triggerBlink);
+
+  onBeforeUnmount(() => {
+    stopSwap();
+    if (blinkTimer) {
+      clearTimeout(blinkTimer);
+      blinkTimer = null;
+    }
+  });
 </script>
 
 <style lang="scss">
   .win-connection-status {
     margin-top: -1px;
     margin-left: 6px;
-    height: 16px;
-    width: 16px;
     float: left;
-    background-repeat: no-repeat;
-    background-size: cover;
-    animation: swap-status 1s steps(1) infinite;
-    image-rendering: pixelated;
-
-    &.connected {
-      animation: none;
-      background-position: 0 0;
-      background-image: url('@app/assets/img/conn_pcs_on_on.png');
-    }
-
-    &.on-off {
-      background-image: url('@app/assets/img/conn_pcs_on_off.png') !important;
-    }
-  }
-
-  @keyframes swap-status {
-    0% {
-      background-image: url('@app/assets/img/conn_pcs_off_on.png');
-    }
-    50% {
-      background-image: url('@app/assets/img/conn_pcs_on_off.png');
-    }
   }
 </style>

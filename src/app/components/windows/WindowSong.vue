@@ -30,6 +30,7 @@
               v-if="!artwork"
               class="song-info__hourglass"
               :src="loadingSpriteUrl"
+              :src2x="loadingSprite2xUrl"
               :frames="15"
               :frame-duration="100"
               aria-hidden="true"
@@ -85,6 +86,7 @@
   import { userFavoritesApi } from '@app/api/userFavorites.api.ts';
   import type { ApiError } from '@app/utils/apiErrorHandler.ts';
   import loadingSpriteUrl from '@ui/styles/icons/loading.png';
+  import loadingSprite2xUrl from '@ui/styles/icons/loading@2x.png';
 
   const { t } = useI18n();
   const { showAlert } = useWindowDialogs();

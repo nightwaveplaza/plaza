@@ -1,6 +1,6 @@
 <template>
   <div class="player-volume">
-    <div class="player-volume-icon" />
+    <win-icon icon="volume" :size="16" class="player-volume-icon" />
     <div class="player-volume-control">
       <div id="player-volume-range" ref="volumeSlider" />
     </div>
@@ -85,24 +85,12 @@
     }
 
     .player-volume-icon {
-      width: 11px;
-      height: 16px;
       float: right;
       margin: 5px 0 0 0;
-      line-height: 26px;
-      text-align: center;
-      background: url('@app/assets/img/volume.png') no-repeat center center;
-    }
-
-    .player-volume-icon img {
-      line-height: 0;
-      margin: 0;
-      padding: 0;
-      vertical-align: 0;
     }
 
     .player-volume-control {
-      margin: 0 16px 0 0;
+      margin: 0 21px 0 0;
       height: 26px;
     }
 
@@ -112,7 +100,7 @@
       position: absolute;
       top: 10px;
       left: 0;
-      right: 18px;
+      right: 23px;
     }
 
     .noUi-horizontal .noUi-handle {

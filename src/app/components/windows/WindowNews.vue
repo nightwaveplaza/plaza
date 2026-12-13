@@ -6,14 +6,7 @@
 
         <win-memo v-else scroll padding="md" class="news-card">
           <div class="news-article">
-            <img
-              :src="tipIcon"
-              width="32"
-              height="32"
-              class="news-icon r-pixelated"
-              alt=""
-              draggable="false"
-            />
+            <win-icon icon="tip" :size="32" class="news-icon" />
             <div class="news-content">
               <template v-for="(article, index) in visibleArticles" :key="article.id">
                 <div class="news-body" v-html="article.text" />
@@ -68,7 +61,6 @@
   import { useApi } from '@app/composables/useApi.ts';
   import { newsApi } from '@app/api/news.api.ts';
   import type { ApiError } from '@app/utils/apiErrorHandler.ts';
-  import tipIcon from '@app/assets/img/tip.png';
 
   const { t } = useI18n();
   const { closeWindow } = useWindows();
@@ -135,7 +127,6 @@
     .news-card,
     .news-loading {
       height: 240px;
-      image-rendering: pixelated;
     }
 
     .news-card {
@@ -179,9 +170,6 @@
     }
 
     .news-body {
-      img {
-        image-rendering: auto;
-      }
       h2 {
         font-size: 12px;
         font-weight: 700;

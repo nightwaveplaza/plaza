@@ -1,6 +1,6 @@
 {
   "start_menu": {
-    "about": "",
+    "about": "Пра Plaza",
     "ratings": "",
     "play_history": "",
     "support_us": "",
@@ -116,7 +116,11 @@
       "btn_forgot_password": ""
     },
     "news": {
-      "title": ""
+      "title": "",
+      "btn_next": "",
+      "btn_prev": "",
+      "show_on_new": "",
+      "counter": ""
     },
     "user_password": {
       "title": ""

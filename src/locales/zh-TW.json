@@ -1,228 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "關於",
+    "ratings": "排行榜",
+    "play_history": "播放紀錄",
+    "support_us": "支持我們",
+    "my_favorites": "我的最愛",
+    "my_profile": "個人檔案",
+    "settings": "設定"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "隨機",
+      "application": "程式設定",
+      "bottom": "底部",
+      "author": "作者",
+      "appearance": "外觀設定",
+      "btn_solid": "單色",
+      "source": "來源",
+      "taskbar": "工作列",
+      "theme": "主題",
+      "title": "程式設定",
+      "top": "頂部",
+      "language": "更改語言",
+      "audio_quality": "音質",
+      "low_quality": "低品質",
+      "bg_notice": "背景圖片取自網路。知道作者是誰嗎？{link}",
+      "background": "背景設定",
+      "let_us_know": "請告訴我們！",
+      "quality_changed": "音訊品質已變更。請重新播放。"
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "消息",
+      "privacy_policy": "隱私政策",
+      "tab_apps": "應用程式",
+      "tab_credits": "致謝",
+      "tab_streams": "串流",
+      "playlists": "播放清單",
+      "title": "關於",
+      "version": "版本",
+      "contact_info": "聯絡資訊",
+      "submissions": "投稿",
+      "mobile_apps": "我們已推出Android及iOS 官方應用程式。現在就下載，在行動裝置上享受聽覺體驗。",
+      "streams": "串流",
+      "welcome": "歡迎來到 24 小時不打烊的線上蒸汽波與future funk電台。",
+      "submission_form": "想在電台播放你的音樂嗎？請填寫：",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "{nightwave_plaza}的網站與應用程式皆由{author}開發及維護。",
+        "music_backgrounds": "音樂及背景之版權皆歸原創作者所有。",
+        "content_by": "音樂作品由創作者及唱片公司所提供。如有侵權疑慮，請發送郵件至 {email}。"
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "歷史紀錄： {from} — {to}",
+      "title": "播放紀錄"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "停止",
+      "listeners": "收聽人數：{listeners}",
+      "user": "目前登入者：{user}",
+      "volume": "音量：{volume}%",
+      "welcome": "歡迎回來！",
+      "btn_play": "播放"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "本月",
+      "btn_overtime": "總排名",
+      "btn_weekly": "本週",
+      "title": "排行榜"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "選擇語言",
+      "title": "語言選擇",
+      "want_to_help": "有意願協助Nightwave Plaza的翻譯工作嗎？",
+      "crowdin_project": "參與我們的Crowdin計畫！",
+      "translation_author_name": "Wang Yi & Cody Sayre",
+      "translation_author_link": "https://codysayre.com",
+      "translation_by": "由{author}提供翻譯。"
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "專輯",
+      "artist": "創作者",
+      "btn_play_preview": "預覽播放",
+      "btn_stop": "停止 ({time})",
+      "song_title": "歌名",
+      "title": "歌曲資訊",
+      "first_played": "首次播放"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "支持我們",
+      "thanks": "感謝你的捐款。你的每一分支持都將全數用於電台營運。",
+      "description": "{nightwave_plaza}是一家由聽眾贊助的免費非商業電臺。為了維持伺服器的運作與維護，請從下方選擇一個平臺來支持我們。",
+      "select_platform": "選擇平台"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "登出",
+      "title": "個人資料",
+      "registered": "已註冊",
+      "statistics": "統計資料",
+      "likes": "按讚數",
+      "favorites": "最愛",
+      "account": "帳號"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "移除",
+      "title": "我的最愛",
+      "list_empty": "你的清單目前沒有內容。請點擊 {icon} 按鈕來新增歌曲。"
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "註冊",
+      "btn_reset": "重設",
+      "btn_sign_in": "登入",
+      "remember_me": "記住我",
+      "title": "登入",
+      "type_username": "請輸入你的用戶名和密碼以登入Nightwave Plaza。",
+      "btn_forgot_password": "忘記密碼？"
     },
     "news": {
-      "title": ""
+      "title": "消息",
+      "btn_next": "",
+      "btn_prev": "",
+      "show_on_new": "",
+      "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "更改密碼"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "註冊",
+      "please_fill": "請填寫所有必填欄位。",
+      "success": "註冊成功",
+      "title": "註冊",
+      "welcome": "歡迎來到Nightwave Plaza, {user}!",
+      "user_information": "用戶資訊"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "重設密碼",
+      "instruction": "請輸入註冊信箱，我們將寄送密碼重設連結。"
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "睡眠計時器",
+      "start": "開始計時",
+      "timer_set": "已開啟計時。",
+      "info": "設定計時器，讓播放自動停止。",
+      "alert": "將在{minutes}分鐘後停止播放。",
+      "stop": "結束計時"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "編輯個人資料"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "刪除帳號",
+      "understand": "我瞭解了，請把我的帳號刪除。",
+      "warn1": "執行此動作後，您的Nightwave Plaza帳戶將會被永久移除。",
+      "warn2": "— 帳戶將立即刪除。",
+      "warn3": "— 您所有的資料將永久刪除。",
+      "warn4": "— 帳號無法復原。",
+      "warn5": "— 您可以使用相同的使用者名稱和電子郵件地址（如果尚可使用）重新註冊。"
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "匯出",
+      "title": "匯出我的最愛",
+      "description": "將最愛清單匯出成 CSV 檔。請點擊下方按鈕開始。",
+      "success": "匯出完成！現在可以下載你的檔案了。",
+      "error": "匯出失敗。請稍後再試。",
+      "btn_download": "下載"
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "取消",
+    "ok": "好",
+    "change": "更改",
+    "close": "關閉",
+    "save": "儲存"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "錯誤",
+    "user_fetch": "無法取得使用者資料。",
+    "server": "內部伺服器錯誤。",
+    "enter_user_pass": "請輸入用戶名和密碼。",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "電子郵件地址不正確。",
+      "email_required": "電子郵件為必填欄位。",
+      "username_min": "用戶名長度不足。",
+      "username_max": "用戶名過長。",
+      "password_match": "密碼不符。",
+      "email_unique": "此電子郵件已被註冊。",
+      "username_required": "請輸入用戶名。",
+      "password_required": "密碼為必填項目。",
+      "current_password_invalid": "密碼錯誤。",
+      "captcha_invalid": "驗證碼錯誤。",
+      "password_min": "密碼長度不足。",
+      "current_password_required": "請輸入目前密碼。",
+      "username_unique": "該用戶名已有人使用。",
+      "username_alphadash": "用戶名僅限使用英文字母、數字及底線。",
+      "delete_confirm_required": "你需要確認是否刪除帳號。"
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "無法連線至網路。",
+    "invalid_user_password": "用戶名或密碼錯誤。",
+    "user_not_found": "找不到該用戶。",
+    "song_not_found": "查無此歌曲。",
+    "please_sign": "請登入你的 Nightwave Plaza 帳號才能使用這項功能。",
+    "reset_link_invalid": "密碼重設連結已失效或逾期。"
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "若要繼續，請輸入你現在的密碼",
+    "new_password": "設定新密碼",
+    "password": "密碼",
+    "repeat_password": "再次輸入密碼",
+    "username": "用戶名",
+    "email": "電子信箱",
+    "user_details": "用戶資訊",
+    "security_check": "正在安全檢查..."
   },
-  "loading": "",
+  "loading": "載入中…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "驗證成功！",
+    "nice": "很棒",
+    "password_changed": "密碼更新成功！",
+    "reset_success": "密碼重設說明已發送到你的電子郵件。",
+    "success": "成功！",
+    "saved": "存檔",
+    "reaction_tip": "歌曲已點讚！快速點擊兩次喜歡按鈕即可收藏。動手試試吧！",
+    "profile_updated": "個人資料已更新。",
+    "profile_deleted": "你的帳號已刪除。"
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "頁數：{n}",
+    "songs": "曲目：{n}"
   },
-  "name": ""
+  "name": "繁體中文"
 }

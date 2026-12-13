@@ -1,228 +1,232 @@
 {
   "start_menu": {
-    "about": "",
-    "ratings": "",
-    "play_history": "",
-    "support_us": "",
-    "my_favorites": "",
-    "my_profile": "",
-    "settings": ""
+    "about": "Sobre",
+    "ratings": "Mais Populares",
+    "play_history": "Histórico",
+    "support_us": "Apoie-nos",
+    "my_favorites": "Favoritas",
+    "my_profile": "Perfil",
+    "settings": "Configurações"
   },
   "win": {
     "settings": {
-      "btn_random": "",
-      "application": "",
-      "bottom": "",
-      "author": "",
-      "appearance": "",
-      "btn_solid": "",
-      "source": "",
-      "taskbar": "",
-      "theme": "",
-      "title": "",
-      "top": "",
-      "language": "",
-      "audio_quality": "",
-      "low_quality": "",
-      "bg_notice": "",
-      "background": "",
-      "let_us_know": "",
-      "quality_changed": ""
+      "btn_random": "Aleatório",
+      "application": "Configurações do Sistema",
+      "bottom": "Em Baixo",
+      "author": "Créditos",
+      "appearance": "Configurações de Estilo",
+      "btn_solid": "Cor Sólida",
+      "source": "Fonte",
+      "taskbar": "Barra de Tarefas",
+      "theme": "Tema",
+      "title": "Configurações do Sistema",
+      "top": "Em Cima",
+      "language": "Alterar Idioma",
+      "audio_quality": "Qualidade do Áudio",
+      "low_quality": "Reduzida",
+      "bg_notice": "Todos os planos de fundo foram achados na Rede. Conhece o criador de algum? {link}",
+      "background": "Plano de Fundo",
+      "let_us_know": "Avise-nos",
+      "quality_changed": "Qualidade do áudio ajustada. Por gentileza, reinicie a transmissão."
     },
     "about": {
-      "btn_news": "",
-      "privacy_policy": "",
-      "tab_apps": "",
-      "tab_credits": "",
-      "tab_streams": "",
-      "playlists": "",
-      "title": "",
-      "version": "",
-      "contact_info": "",
-      "submissions": "",
-      "mobile_apps": "",
-      "streams": "",
-      "welcome": "",
-      "submission_form": "",
+      "btn_news": "Novidades",
+      "privacy_policy": "Política de Privacidade",
+      "tab_apps": "Aplicativos",
+      "tab_credits": "Créditos",
+      "tab_streams": "Transmissões",
+      "playlists": "Listas",
+      "title": "Sobre",
+      "version": "Versão",
+      "contact_info": "Meios de Contato",
+      "submissions": "Envios",
+      "mobile_apps": "Estão disponíveis os aplicativos oficiais para Android e iOS. Baixe agora para ouvir no seu dispositivo móvel.",
+      "streams": "Transmissões",
+      "welcome": "Bem-vindo(a) à rádio que toca \"vaporwave\" e \"future funk\" 24 horas por dia.",
+      "submission_form": "Quer enviar músicas para a transmissão? É só preencher:",
       "credits": {
-        "created_by": "",
-        "music_backgrounds": "",
-        "content_by": ""
+        "created_by": "O site e os aplicativos do {nightwave_plaza} são de autoria e manutenção do {author}.",
+        "music_backgrounds": "Todas as músicas e fundos pertencem aos seus respectivos autores.",
+        "content_by": "O conteúdo musical é fornecido por artistas e gravadoras. Se você tiver alguma dúvida sobre direitos autorais, envie um e-mail para {email}."
       }
     },
     "history": {
-      "showing_history": "",
-      "title": ""
+      "showing_history": "Histórico em questão: {from} — {to}",
+      "title": "Histórico"
     },
     "player": {
-      "btn_stop": "",
-      "listeners": "",
-      "user": "",
-      "volume": "",
-      "welcome": "",
-      "btn_play": ""
+      "btn_stop": "Parar",
+      "listeners": "{listeners} ouvinte(s).",
+      "user": "Usuário: {user}",
+      "volume": "Volume: {volume}%.",
+      "welcome": "Sentimos sua falta!",
+      "btn_play": "Tocar"
     },
     "ratings": {
-      "btn_monthly": "",
-      "btn_overtime": "",
-      "btn_weekly": "",
-      "title": ""
+      "btn_monthly": "Do Mês",
+      "btn_overtime": "De Todas",
+      "btn_weekly": "Da Semana",
+      "title": "Mais Populares"
     },
     "settings_language": {
-      "select": "",
-      "title": "",
-      "want_to_help": "",
-      "crowdin_project": "",
-      "translation_author_name": "",
-      "translation_author_link": "",
-      "translation_by": ""
+      "select": "Escolha um Idioma",
+      "title": "Alterar Idioma",
+      "want_to_help": "Quer ajudar a traduzir o Nightwave Plaza?",
+      "crowdin_project": "Participe do nosso projeto Crowdin!",
+      "translation_author_name": "Nathan",
+      "translation_author_link": "https://github.com/ntn-ss/",
+      "translation_by": "Tradução PT-BR: {author}."
     },
     "song": {
-      "album": "",
-      "artist": "",
-      "btn_play_preview": "",
-      "btn_stop": "",
-      "song_title": "",
-      "title": "",
-      "first_played": ""
+      "album": "Álbum",
+      "artist": "Artista",
+      "btn_play_preview": "Tocar palinha",
+      "btn_stop": "Parar ({time})",
+      "song_title": "Título",
+      "title": "Dados da Música",
+      "first_played": "Inaugurada em"
     },
     "support": {
-      "title": "",
-      "thanks": "",
-      "description": "",
-      "select_platform": ""
+      "title": "Apoie-nos",
+      "thanks": "Agradecemos pelas doações, o montante arrecadado vai para o sustento da rádio.",
+      "description": "{nightwave_plaza} é uma estação de rádio gratuita e sem fins lucrativos, financiada pelos ouvintes. Para apoiar a hospedagem e manutenção contínuas do nosso servidor, selecione uma plataforma abaixo.",
+      "select_platform": "Selecione a plataforma"
     },
     "user": {
-      "btn_logout": "",
-      "title": "",
-      "registered": "",
-      "statistics": "",
-      "likes": "",
-      "favorites": "",
-      "account": ""
+      "btn_logout": "Sair",
+      "title": "Perfil",
+      "registered": "Registrado",
+      "statistics": "Estatísticas",
+      "likes": "Curtidas",
+      "favorites": "Favoritos",
+      "account": "Conta"
     },
     "user_favorites": {
-      "remove": "",
-      "title": "",
-      "list_empty": ""
+      "remove": "Remover",
+      "title": "Favoritas",
+      "list_empty": "Sua aba \"Favoritas\" está vazia. Clique no botão \"{icon}\" para adicionar músicas aqui."
     },
     "user_login": {
-      "btn_register": "",
-      "btn_reset": "",
-      "btn_sign_in": "",
-      "remember_me": "",
-      "title": "",
-      "type_username": "",
-      "btn_forgot_password": ""
+      "btn_register": "Cadastrar",
+      "btn_reset": "Redefinir",
+      "btn_sign_in": "Entrar",
+      "remember_me": "Lembrar de Mim",
+      "title": "Entrar",
+      "type_username": "Insira seu usuário e sua senha para acessar o Nightwave Plaza.",
+      "btn_forgot_password": "Esqueceu a senha?"
     },
     "news": {
-      "title": ""
+      "title": "Novidades",
+      "btn_next": "",
+      "btn_prev": "",
+      "show_on_new": "",
+      "counter": ""
     },
     "user_password": {
-      "title": ""
+      "title": "Trocar Senha"
     },
     "user_register": {
-      "btn_register": "",
-      "please_fill": "",
-      "success": "",
-      "title": "",
-      "welcome": "",
-      "user_information": ""
+      "btn_register": "Cadastrar",
+      "please_fill": "Por favor, preencha todos os campos obrigatórios.",
+      "success": "Cadastro Concluído",
+      "title": "Cadastro",
+      "welcome": "Bem-vindo(a) ao Nightwave Plaza, {user}!",
+      "user_information": "Dados Pessoais"
     },
     "user_reset": {
-      "title": "",
-      "instruction": ""
+      "title": "Redefinir Senha",
+      "instruction": "Insira seu endereço de e-mail para receber um link de redefinição de senha."
     },
     "player_timer": {
-      "title": "",
-      "start": "",
-      "timer_set": "",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "title": "Contagem",
+      "start": "Iniciar",
+      "timer_set": "Contagem Regressiva",
+      "info": "Defina um limite para a Contagem. A música vai parar automaticamente.",
+      "alert": "A música vai parar daqui a {minutes} minuto(s).",
+      "stop": "Parar"
     },
     "user_profile_edit": {
-      "title": ""
+      "title": "Editar perfil"
     },
     "user_profile_delete": {
-      "title": "",
-      "understand": "",
-      "warn1": "",
-      "warn2": "",
-      "warn3": "",
-      "warn4": "",
-      "warn5": ""
+      "title": "Excluir conta",
+      "understand": "Entendi, exclua minha conta.",
+      "warn1": "Esta ação excluirá completamente sua conta do Nightwave Plaza.",
+      "warn2": "— A conta será excluída imediatamente.",
+      "warn3": "— Todos os seus dados serão perdidos para sempre.",
+      "warn4": "— Recuperação de conta não é possível.",
+      "warn5": "— Você pode se registrar novamente com o mesmo nome de usuário e e-mail (se disponível)."
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "Exportar",
+      "title": "Exportar favoritos",
+      "description": "Exporte sua lista de favoritos como um arquivo CSV. Clique abaixo para começar.",
+      "success": "Exportação bem-sucedida! Seu arquivo está pronto para download.",
+      "error": "Falha na exportação. Tente novamente mais tarde.",
+      "btn_download": "Baixar"
     }
   },
   "buttons": {
-    "cancel": "",
-    "ok": "",
-    "change": "",
-    "close": "",
-    "save": ""
+    "cancel": "Cancelar",
+    "ok": "Confirmar",
+    "change": "Trocar",
+    "close": "Fechar",
+    "save": "Salvar"
   },
   "errors": {
-    "error": "",
-    "user_fetch": "",
-    "server": "",
-    "enter_user_pass": "",
+    "error": "Erro",
+    "user_fetch": "Falha ao recuperar os dados do usuário.",
+    "server": "Erro Interno do Servidor.",
+    "enter_user_pass": "Insira usuário e senha, por gentileza.",
     "fields": {
-      "email_email": "",
-      "email_required": "",
-      "username_min": "",
-      "username_max": "",
-      "password_match": "",
-      "email_unique": "",
-      "username_required": "",
-      "password_required": "",
-      "current_password_invalid": "",
-      "captcha_invalid": "",
-      "password_min": "",
-      "current_password_required": "",
-      "username_unique": "",
-      "username_alphadash": "",
-      "delete_confirm_required": ""
+      "email_email": "E-mail inválido.",
+      "email_required": "Insira seu e-mail, por gentileza.",
+      "username_min": "Esse usuário é muito curto.",
+      "username_max": "Esse usuário é muito longo.",
+      "password_match": "As senhas não coincidem.",
+      "email_unique": "Outro usuário já se cadastrou com esse endereço.",
+      "username_required": "Por favor, insira seu usuário.",
+      "password_required": "Por gentileza, insira a sua senha.",
+      "current_password_invalid": "A senha atual não confere.",
+      "captcha_invalid": "A resolução do Captcha foi malsucedida.",
+      "password_min": "Essa senha é muito curta.",
+      "current_password_required": "Insira sua senha atual.",
+      "username_unique": "Esse usuário já foi escolhido.",
+      "username_alphadash": "Usuário inválido. Apenas letras, números e sublinhados são permitidos.",
+      "delete_confirm_required": "Você deve confirmar a exclusão da conta."
     },
-    "network_fail": "",
-    "invalid_user_password": "",
-    "user_not_found": "",
-    "song_not_found": "",
-    "please_sign": "",
-    "reset_link_invalid": ""
+    "network_fail": "Falha na Conexão.",
+    "invalid_user_password": "O usuário e a senha não coincidem.",
+    "user_not_found": "Usuário não encontrado.",
+    "song_not_found": "Música não encontrada.",
+    "please_sign": "Por gentileza, acesse sua conta do Nightwave Plaza para usar essa função.",
+    "reset_link_invalid": "O link de redefinição de senha expirou ou é inválido."
   },
   "fields": {
-    "current_password": "",
-    "new_password": "",
-    "password": "",
-    "repeat_password": "",
-    "username": "",
-    "email": "",
-    "user_details": "",
-    "security_check": ""
+    "current_password": "Digite sua senha atual para continuar.",
+    "new_password": "Senha nova",
+    "password": "Senha",
+    "repeat_password": "Repita a senha",
+    "username": "Usuário",
+    "email": "E-mail",
+    "user_details": "Detalhes do usuário",
+    "security_check": "Verificação de segurança..."
   },
-  "loading": "",
+  "loading": "Aguarde…",
   "messages": {
-    "auth_success": "",
-    "nice": "",
-    "password_changed": "",
-    "reset_success": "",
-    "success": "",
-    "saved": "",
-    "reaction_tip": "",
-    "profile_updated": "",
-    "profile_deleted": ""
+    "auth_success": "Autenticação concluída!",
+    "nice": "M A S S A",
+    "password_changed": "Senha alterada!",
+    "reset_success": "Enviamos as instruções para o seu e-mail.",
+    "success": "Sucesso!",
+    "saved": "Salvo",
+    "reaction_tip": "Você curtiu essa música. Legal! Experimenta clicar no botão \"Curtir\" duas vezes, que ela vai pras suas Favoritas.",
+    "profile_updated": "O perfil foi atualizado.",
+    "profile_deleted": "Sua conta foi excluída."
   },
   "pagination": {
-    "pages": "",
-    "songs": ""
+    "pages": "{n} página(s).",
+    "songs": "{n} música(s)."
   },
-  "name": ""
+  "name": "Português Brasileiro"
 }

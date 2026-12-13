@@ -166,8 +166,8 @@
       "btn_download": "Descarregar."
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Connectant a Nightwave Plaza",
+      "status": "Estat: Marcant..."
     }
   },
   "buttons": {

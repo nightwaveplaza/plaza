@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Novidades",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "Próx. >",
+      "btn_prev": "< Ant.",
+      "show_on_new": "Mostrar quando houver novidades",
+      "counter": "{current} de {total}"
     },
     "user_password": {
       "title": "Trocar Senha"

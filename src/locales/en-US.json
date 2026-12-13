@@ -164,6 +164,10 @@
       "success": "Export successful! Your file is ready to download.",
       "error": "Export failed. Please try again later.",
       "btn_download": "Download"
+    },
+    "loading": {
+      "title": "Connecting to Nightwave Plaza",
+      "status": "Status: Dialing..."
     }
   },
   "buttons": {

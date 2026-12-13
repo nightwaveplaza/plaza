@@ -21,8 +21,9 @@ export const registry: Record<Win, WindowConfig> = {
     icon: 'calendar',
   },
   [Win.LOADING]: {
-    title: 'Nightwave Plaza',
-    width: 220,
+    titleKey: 'win.loading.title',
+    width: 330,
+    icon: 'modem',
     headerButtons: [],
   },
   [Win.NEWS]: {

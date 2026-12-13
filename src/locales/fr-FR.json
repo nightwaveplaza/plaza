@@ -74,7 +74,7 @@
       "want_to_help": "Tu veux aider à traduire Nightwave Plaza ?",
       "crowdin_project": "Rejoins notre projet Crowdin !",
       "translation_author_name": "MKN96",
-      "translation_author_link": "",
+      "translation_author_link": "https://plaza.one",
       "translation_by": "Traduction fournie par {author}."
     },
     "song": {
@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Actualités",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "Suiv. >",
+      "btn_prev": "< Préc.",
+      "show_on_new": "Afficher lors de nouvelles publications",
+      "counter": "{current} sur {total}"
     },
     "user_password": {
       "title": "Changer le mot de passe"

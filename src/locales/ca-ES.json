@@ -164,6 +164,10 @@
       "success": "Exportat amb èxit! El teu fitxer està llest per descarregar.",
       "error": "Exportació fallida. Si us plau, torna a provar-ho més tard.",
       "btn_download": "Descarregar."
+    },
+    "loading": {
+      "title": "",
+      "status": ""
     }
   },
   "buttons": {

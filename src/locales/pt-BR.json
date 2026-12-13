@@ -164,6 +164,10 @@
       "success": "Exportação bem-sucedida! Seu arquivo está pronto para download.",
       "error": "Falha na exportação. Tente novamente mais tarde.",
       "btn_download": "Baixar"
+    },
+    "loading": {
+      "title": "",
+      "status": ""
     }
   },
   "buttons": {

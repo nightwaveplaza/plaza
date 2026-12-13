@@ -166,8 +166,8 @@
       "btn_download": "İndir"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Nightwave Plaza'ya bağlanılıyor",
+      "status": "Durum: Numara çevriliyor..."
     }
   },
   "buttons": {

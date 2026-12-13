@@ -12,10 +12,6 @@
           {{ t('win.about.version') }}: {{ hostVersion ? `${hostVersion} / ` : '' }}{{ version }}
         </p>
       </win-stack>
-
-      <win-button disabled class="loading-cancel">
-        {{ t('buttons.cancel') }}
-      </win-button>
     </div>
   </win-window-body>
 </template>
@@ -131,11 +127,6 @@
         color: var(--color-disabled);
         text-shadow: 1px 1px 0 var(--window-shadow-light);
       }
-    }
-
-    .loading-cancel {
-      flex-shrink: 0;
-      margin-left: 14px;
     }
   }
 </style>

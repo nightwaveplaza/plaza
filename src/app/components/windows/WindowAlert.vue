@@ -2,7 +2,7 @@
   <win-window-body>
     <div class="alert-content">
       <img :src="iconSrc" width="32" height="32" class="alert-icon" alt="" draggable="false" />
-      <p class="alert-text" v-html="params.text" />
+      <p class="alert-text is-selectable" v-html="params.text" />
     </div>
 
     <win-actions align="center">

@@ -29,7 +29,7 @@
               <td class="nowrap" style="width: 28px">
                 {{ pad((page - 1) * songs.meta.per_page + i + 1) }}
               </td>
-              <td class="song-cell show-info" @click="showSongInfo(s.song.id)">
+              <td class="song-cell show-info is-selectable" @click="showSongInfo(s.song.id)">
                 <p>
                   <strong>{{ s.song.artist }}</strong>
                 </p>

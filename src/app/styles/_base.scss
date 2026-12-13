@@ -101,8 +101,11 @@ small {
 }
 
 img,
-svg {
+svg,
+canvas {
   vertical-align: middle;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 table {
@@ -132,6 +135,8 @@ label {
 
 button {
   border-radius: 0;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 button:focus:not(:focus-visible) {
@@ -160,6 +165,8 @@ select:disabled {
 
 [role='button'] {
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 button:not(:disabled),

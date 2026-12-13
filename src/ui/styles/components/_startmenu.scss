@@ -6,6 +6,8 @@
   bottom: calc(100% - 4px);
   top: auto;
   z-index: 9999;
+  -webkit-user-select: none;
+  user-select: none;
 
   display: grid;
 

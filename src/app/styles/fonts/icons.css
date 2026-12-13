@@ -22,6 +22,8 @@ i.i {
     /* Better Font Rendering =========== */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .icon-clock:before {

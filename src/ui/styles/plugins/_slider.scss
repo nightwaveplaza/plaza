@@ -6,6 +6,8 @@
   box-shadow: none;
   padding: 0 13px 0 0;
   height: 100%;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .noUi-connects {

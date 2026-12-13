@@ -5,7 +5,7 @@
     </div>
     <template v-else-if="scroll">
       <simplebar ref="scrollbar" :scrollbar-min-size="16" data-simplebar-auto-hide="false">
-        <table class="hover is-selectable">
+        <table class="hover">
           <slot />
         </table>
       </simplebar>
@@ -30,7 +30,7 @@
         @pointercancel="stopScroll"
       />
     </template>
-    <table v-else class="hover is-selectable">
+    <table v-else class="hover">
       <slot />
     </table>
   </div>

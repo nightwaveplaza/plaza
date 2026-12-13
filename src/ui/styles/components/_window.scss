@@ -196,6 +196,8 @@
     margin: 1px 1px;
     color: var(--color);
     font-size: 0;
+    -webkit-user-select: none;
+    user-select: none;
 
     .action {
       cursor: pointer;

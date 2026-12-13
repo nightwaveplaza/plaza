@@ -6,7 +6,11 @@
 
   margin: 0;
   line-height: 150%;
-  cursor: text;
+  cursor: default;
+
+  &.is-selectable {
+    cursor: text;
+  }
 
   &--pad-none {
     --win-memo-pad: 0px;
@@ -44,7 +48,7 @@
 
     .simplebar-content {
       padding: var(--win-memo-pad) !important;
-      cursor: text;
+      cursor: inherit;
 
       > p + p {
         margin-top: var(--win-space-xs);

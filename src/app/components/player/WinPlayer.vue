@@ -9,12 +9,14 @@
     </div>
 
     <div class="player-meta-col">
-      <div class="player-meta is-selectable">
-        <div class="player-artist track-artist">
-          {{ song.artist }}
-        </div>
-        <div class="player-title track-title">
-          {{ song.title }}
+      <div class="player-meta">
+        <div class="player-track is-selectable">
+          <div class="player-artist track-artist">
+            {{ song.artist }}
+          </div>
+          <div class="player-title track-title">
+            {{ song.title }}
+          </div>
         </div>
 
         <div class="win-grid player-status-row">

@@ -12,7 +12,10 @@
                 <div class="news-body" v-html="article.text" />
                 <div class="news-meta">
                   <span>{{ fmtDate(article.created_at) }}</span>
-                  <span v-if="index === visibleArticles.length - 1 && totalPages > 0">
+                  <span
+                    v-if="index === visibleArticles.length - 1 && totalPages > 0"
+                    class="news-counter"
+                  >
                     {{ t('win.news.counter', { current: page, total: totalPages }) }}
                   </span>
                 </div>
@@ -217,6 +220,11 @@
         margin-bottom: 0;
         padding-top: var(--win-space-md);
       }
+    }
+
+    .news-counter {
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .news-side {

@@ -16,10 +16,10 @@
       <win-row gap="sm" align="center">
         <img src="@app/assets/img/user_card.png" alt="user" />
         <win-stack gap="xs" grow>
-          <div class="username">
+          <div class="username is-selectable">
             {{ user?.username }}
           </div>
-          <div class="user-email">
+          <div class="user-email is-selectable">
             {{ user?.email }}
           </div>
         </win-stack>

@@ -20,6 +20,8 @@
   text-decoration: none !important;
   margin: 0;
   color: inherit;
+  -webkit-user-select: none;
+  user-select: none;
 
   &__icon {
     height: 16px;

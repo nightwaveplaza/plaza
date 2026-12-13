@@ -12,7 +12,7 @@
           <td class="artwork-cell" style="width: 62px">
             <img :src="f.song.artwork_src" alt="artwork" />
           </td>
-          <td class="song-cell show-info" @click="showSongInfo(f.song.id)">
+          <td class="song-cell show-info is-selectable" @click="showSongInfo(f.song.id)">
             <p>
               <strong>{{ f.song.artist }}</strong>
             </p>

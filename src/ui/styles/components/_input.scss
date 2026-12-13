@@ -1,9 +1,11 @@
 @import "../mixins";
 @import "../variables";
 
-input, .win-input {
+input, textarea, .win-input {
   @include d3-content;
   color: inherit !important;
+  -webkit-user-select: text;
+  user-select: text;
 
   height: 21px;
   line-height: 15px;

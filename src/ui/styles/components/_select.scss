@@ -9,6 +9,8 @@
   padding: 2px;
   position: relative;
   line-height: 110%;
+  -webkit-user-select: none;
+  user-select: none;
 
   &:after {
     @include d3-window;

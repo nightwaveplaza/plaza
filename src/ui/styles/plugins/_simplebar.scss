@@ -37,6 +37,8 @@
     /* please don't change 'position' */
     position: absolute;
     cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   &.simplebar-horizontal {
@@ -70,6 +72,8 @@
     /* please don't change 'position' */
     position: absolute;
     cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
   }
 }
 
@@ -85,6 +89,8 @@
   margin: 0;
   z-index: 2;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
   background-repeat: no-repeat;
   background-size: 7px 4px;
   background-position: 4px 6px;

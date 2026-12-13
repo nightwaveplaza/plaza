@@ -38,6 +38,8 @@ a {
 .win-icon {
   display: block;
   flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .win-pixelated {

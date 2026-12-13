@@ -1,5 +1,9 @@
 <template>
-  <div ref="memo" class="win-memo is-selectable" :class="[`win-memo--pad-${padding}`, { scroll }]">
+  <div
+    ref="memo"
+    class="win-memo"
+    :class="[`win-memo--pad-${padding}`, { scroll, 'is-selectable': selectable }]"
+  >
     <template v-if="scroll">
       <simplebar ref="scrollbar" :scrollbar-min-size="16" data-simplebar-auto-hide="false">
         <slot />
@@ -39,10 +43,12 @@
     defineProps<{
       padding?: UiSpacing;
       scroll?: boolean;
+      selectable?: boolean;
     }>(),
     {
       padding: 'sm',
       scroll: false,
+      selectable: true,
     },
   );
 

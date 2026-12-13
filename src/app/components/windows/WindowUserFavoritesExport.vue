@@ -22,7 +22,7 @@
         <p>
           {{ t('win.user_favorites_export.success') }}
         </p>
-        <a :href="data.link" target="_blank">
+        <a :href="data.link" target="_blank" class="is-selectable">
           {{ t('win.user_favorites_export.btn_download') }}
         </a>
       </win-stack>

@@ -54,7 +54,11 @@
           <win-group-box :title="t('win.about.submissions')">
             <p>
               {{ t('win.about.submission_form') }}
-              <a href="https://plaza.one/submissions" target="_blank" class="win-text-nowrap">
+              <a
+                href="https://plaza.one/submissions"
+                target="_blank"
+                class="win-text-nowrap is-selectable"
+              >
                 https://plaza.one/submissions
               </a>
             </p>
@@ -62,7 +66,7 @@
 
           <div class="win-text-end">
             <small
-              ><a href="https://plaza.one/privacy" target="_blank">{{
+              ><a href="https://plaza.one/privacy" target="_blank" class="is-selectable">{{
                 t('win.about.privacy_policy')
               }}</a></small
             >
@@ -79,7 +83,7 @@
               <img src="@app/assets/img/mobilen.gif" alt="" />
             </win-row>
           </win-panel>
-          <win-memo>
+          <win-memo :selectable="false">
             <win-row equal gap="sm" class="app-links">
               <div class="win-text-center">
                 <a href="https://plaza.one/ios" target="_blank" class="app-link">
@@ -105,7 +109,7 @@
             <strong>{{ t('win.about.playlists') }}:</strong>
           </p>
           <win-panel>
-            <table>
+            <table class="is-selectable">
               <tbody>
                 <tr>
                   <td style="width: 96px">Winamp</td>
@@ -123,7 +127,7 @@
             <strong>{{ t('win.about.streams') }}:</strong>
           </p>
           <win-panel>
-            <table>
+            <table class="is-selectable">
               <tbody>
                 <tr>
                   <td style="width: 96px">mp3 / 128kbps</td>

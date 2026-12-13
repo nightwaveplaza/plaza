@@ -10,7 +10,7 @@
     </win-row>
 
     <win-group-box :title="t('win.support.select_platform')">
-      <win-memo>
+      <win-memo :selectable="false">
         <win-row equal gap="sm" class="platform-links">
           <div class="win-text-center">
             <a href="https://www.patreon.com/nightwaveplaza" target="_blank" class="app-link">

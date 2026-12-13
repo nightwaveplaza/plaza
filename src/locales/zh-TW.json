@@ -166,8 +166,8 @@
       "btn_download": "下載"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "正在連線到 Nightwave Plaza",
+      "status": "狀態：正在撥號..."
     }
   },
   "buttons": {

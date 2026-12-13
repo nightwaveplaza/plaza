@@ -8,29 +8,6 @@
   height: 100%;
 
   @include d3-content;
-
-  &::before {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 32px;
-    background-image: url('@ui/styles/icons/loading.png');
-    background-repeat: no-repeat;
-    background-position: 0 0;
-    background-size: 32px 480px;
-    image-rendering: pixelated;
-    animation: content-loading-sprite 1.5s steps(15) infinite;
-  }
-}
-
-@keyframes content-loading-sprite {
-  0% {
-    background-position: 0 0;
-  }
-
-  100% {
-    background-position: 0 -480px;
-  }
 }
 
 .win-loading-bar {

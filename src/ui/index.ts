@@ -3,6 +3,7 @@ import WinList from '@ui/components/data/WinList.vue';
 import WinLoadingBar from '@ui/components/data/WinLoadingBar.vue';
 import WinLoadingOverlay from '@ui/components/data/WinLoadingOverlay.vue';
 import WinPagination from '@ui/components/data/WinPagination.vue';
+import WinSprite from '@ui/components/data/WinSprite.vue';
 import WinButton from '@ui/components/forms/WinButton.vue';
 import WinCheckbox from '@ui/components/forms/WinCheckbox.vue';
 import WinField from '@ui/components/forms/WinField.vue';
@@ -53,6 +54,7 @@ export {
   WinPanel,
   WinRow,
   WinSelect,
+  WinSprite,
   WinStack,
   WinStatusBar,
   WinStatusBarCell,
@@ -86,6 +88,7 @@ export const plazaUi: Plugin<[PlazaUiOptions?]> = {
     app.component('WinPanel', WinPanel);
     app.component('WinRow', WinRow);
     app.component('WinSelect', WinSelect);
+    app.component('WinSprite', WinSprite);
     app.component('WinStack', WinStack);
     app.component('WinStatusBar', WinStatusBar);
     app.component('WinStatusBarCell', WinStatusBarCell);

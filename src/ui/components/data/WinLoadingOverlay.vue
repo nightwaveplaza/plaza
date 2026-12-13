@@ -1,9 +1,20 @@
 <template>
-  <div class="content-loading win-loading-overlay" :style="overlayStyle" />
+  <div class="content-loading win-loading-overlay" :style="overlayStyle">
+    <win-sprite
+      :src="loadingSpriteUrl"
+      :frame-width="32"
+      :frame-height="32"
+      :frames="15"
+      :frame-duration="100"
+      aria-hidden="true"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue';
+  import WinSprite from '@ui/components/data/WinSprite.vue';
+  import loadingSpriteUrl from '@ui/styles/icons/loading.png';
 
   const props = defineProps<{
     minHeight?: string | number;

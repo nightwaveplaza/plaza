@@ -64,6 +64,7 @@ src/ui/
 | `WinPagination` | Page navigation, emits `change(page)` | `pages`, `disabled` |
 | `WinLoadingBar` | Progress indicator (running blocks) | `height` |
 | `WinLoadingOverlay` | Loading overlay on top of content | `minHeight` |
+| `WinSprite` | Canvas-based pixel-art sprite-sheet animation | `src`, `frameWidth`, `frameHeight`, `frames`, `frameDuration`, `direction` |
 
 ### Navigation (`components/navigation`)
 

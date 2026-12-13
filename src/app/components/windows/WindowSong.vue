@@ -26,11 +26,13 @@
             class="artwork simple-border"
             :style="artwork ? { backgroundImage: `url('${artwork}')` } : undefined"
           >
-            <img
+            <win-sprite
               v-if="!artwork"
               class="song-info__hourglass"
-              src="@app/assets/img/hourglass.gif"
-              alt=""
+              :src="loadingSpriteUrl"
+              :frames="15"
+              :frame-duration="100"
+              aria-hidden="true"
             />
           </div>
         </div>
@@ -82,6 +84,7 @@
   import { songApi } from '@app/api/songs.api.ts';
   import { userFavoritesApi } from '@app/api/userFavorites.api.ts';
   import type { ApiError } from '@app/utils/apiErrorHandler.ts';
+  import loadingSpriteUrl from '@ui/styles/icons/loading.png';
 
   const { t } = useI18n();
   const { showAlert } = useWindowDialogs();

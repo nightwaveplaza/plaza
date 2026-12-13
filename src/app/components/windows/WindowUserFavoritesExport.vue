@@ -8,7 +8,13 @@
         <win-button v-if="!isLoading" @click="startExport">
           {{ t('win.user_favorites_export.btn_export') }}
         </win-button>
-        <img v-else src="@app/assets/img/hourglass.gif" style="width: 32px" alt="" />
+        <win-sprite
+          v-else
+          :src="loadingSpriteUrl"
+          :frames="15"
+          :frame-duration="100"
+          aria-hidden="true"
+        />
       </win-stack>
 
       <win-stack v-if="!isLoading && data" gap="sm" align="center">
@@ -35,6 +41,7 @@
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useApi } from '@app/composables/useApi.ts';
   import { userFavoritesApi } from '@app/api/userFavorites.api.ts';
+  import loadingSpriteUrl from '@ui/styles/icons/loading.png';
 
   const { t } = useI18n();
   const { closeWindow } = useWindows();

@@ -166,8 +166,8 @@
       "btn_download": "Baixar"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Conectando-se a Nightwave Plaza",
+      "status": "Status: Discando..."
     }
   },
   "buttons": {

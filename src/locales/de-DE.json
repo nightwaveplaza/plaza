@@ -166,8 +166,8 @@
       "btn_download": "Herunterladen"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Verbindung mit Nightwave Plaza",
+      "status": "Status: Wählen..."
     }
   },
   "buttons": {

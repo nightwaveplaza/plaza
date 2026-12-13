@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Neuigkeiten",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "Nächste >",
+      "btn_prev": "< Vorh.",
+      "show_on_new": "Bei neuen Beiträgen anzeigen",
+      "counter": "{current} von {total}"
     },
     "user_password": {
       "title": "Passwort Ändern"

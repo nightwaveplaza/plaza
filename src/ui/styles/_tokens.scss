@@ -1,4 +1,6 @@
 :root {
+  --ui-px: 1px;
+
   // Windows 95/98 dialog layout spacing (96 DPI, Tahoma 11px)
   --win-space-xs: 4px; // ~3 DLU: label to control, dense tool buttons
   --win-space-sm: 6px; // ~4 DLU: related controls, form rows, footer buttons

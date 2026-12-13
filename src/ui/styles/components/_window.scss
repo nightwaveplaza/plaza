@@ -158,8 +158,8 @@
         &:active:enabled,
         &.active {
           box-shadow:
-            inset 0 0 0 1px var(--button-border-active),
-            inset 0 0 0 2px var(--button-shadow-dark);
+            inset 0 0 0 var(--ui-px, 1px) var(--button-border-active),
+            inset 0 0 0 calc(2 * var(--ui-px, 1px)) var(--button-shadow-dark);
           padding: 3px 1px 1px 3px;
         }
 
@@ -209,8 +209,7 @@
       }
 
       &:hover {
-        border: 0;
-        box-shadow: var(--window-shadow);
+        @include d3-line(var(--window-shadow-light), var(--window-shadow-dark));
       }
 
       a {
@@ -220,8 +219,7 @@
         text-decoration: none;
 
         &:hover {
-          border: 0;
-          box-shadow: var(--window-shadow);
+          @include d3-line(var(--window-shadow-light), var(--window-shadow-dark));
         }
 
         u {

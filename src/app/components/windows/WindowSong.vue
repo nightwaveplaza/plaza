@@ -218,6 +218,14 @@
       aspect-ratio: 1 / 1;
       background-size: cover;
       background-position: center center;
+
+      @supports not (aspect-ratio: 1 / 1) {
+        &::before {
+          content: '';
+          display: block;
+          padding-top: 100%;
+        }
+      }
     }
 
     .favorite-btn {

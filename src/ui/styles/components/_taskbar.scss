@@ -19,8 +19,8 @@
       padding: 2px 2px 4px 2px;
       border-bottom: 0 !important;
       box-shadow:
-        inset 0 -1px 0 0 var(--window-border-left),
-        inset 0 -2px 0 0 var(--taskbar-shadow-color) !important;
+        inset 0 calc(-1 * var(--ui-px, 1px)) 0 0 var(--window-border-left),
+        inset 0 calc(-2 * var(--ui-px, 1px)) 0 0 var(--taskbar-shadow-color) !important;
     }
 
     .win-start-menu {
@@ -46,8 +46,8 @@
   background-color: var(--button-bg);
   border-top: 0;
   box-shadow:
-    inset 0 1px 0 0 var(--window-border-left),
-    inset 0 2px 0 0 var(--taskbar-shadow-color);
+    inset 0 var(--ui-px, 1px) 0 0 var(--window-border-left),
+    inset 0 calc(2 * var(--ui-px, 1px)) 0 0 var(--taskbar-shadow-color);
 
   position: relative;
   z-index: 9998;
@@ -60,7 +60,7 @@
     height: 100%;
     width: 3px;
     margin: 0 var(--win-space-xs);
-    box-shadow: var(--window-shadow);
+    @include d3-line(var(--window-shadow-light), var(--window-shadow-dark));
   }
 
   &__item {

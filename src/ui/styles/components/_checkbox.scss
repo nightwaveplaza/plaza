@@ -32,7 +32,10 @@
   input:checked + .checkmark::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     background-image: url('@ui/styles/icons/checkmark.svg');
     background-size: 7px 7px;
     background-position: 3px 3px;

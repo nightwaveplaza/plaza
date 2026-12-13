@@ -9,17 +9,17 @@
 @mixin d3-line($tl, $rb) {
   border: 0;
   box-shadow:
-    inset -1px -1px 0 0 $rb,
-    inset 0 0 0 1px $tl;
+    inset calc(-1 * var(--ui-px, 1px)) calc(-1 * var(--ui-px, 1px)) 0 0 $rb,
+    inset var(--ui-px, 1px) var(--ui-px, 1px) 0 0 $tl;
 }
 
 @mixin d3-box($outer-tl, $outer-rb, $inner-tl, $inner-rb) {
   border: 0;
   box-shadow:
-    inset -1px -1px 0 0 $outer-rb,
-    inset 0 0 0 1px $outer-tl,
-    inset -2px -2px 0 0 $inner-rb,
-    inset 0 0 0 2px $inner-tl;
+    inset calc(-1 * var(--ui-px, 1px)) calc(-1 * var(--ui-px, 1px)) 0 0 $outer-rb,
+    inset var(--ui-px, 1px) var(--ui-px, 1px) 0 0 $outer-tl,
+    inset calc(-2 * var(--ui-px, 1px)) calc(-2 * var(--ui-px, 1px)) 0 0 $inner-rb,
+    inset calc(2 * var(--ui-px, 1px)) calc(2 * var(--ui-px, 1px)) 0 0 $inner-tl;
 }
 
 @mixin d3-object() {

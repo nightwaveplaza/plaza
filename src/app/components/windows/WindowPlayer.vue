@@ -49,8 +49,8 @@
       padding: 9px;
       margin: 1px 1px 0 1px;
       box-shadow:
-        inset -1px -1px 0 0 var(--forms-border-right),
-        inset 0 0 0 1px var(--forms-border-left);
+        inset calc(-1 * var(--ui-px, 1px)) calc(-1 * var(--ui-px, 1px)) 0 0 var(--forms-border-right),
+        inset var(--ui-px, 1px) var(--ui-px, 1px) 0 0 var(--forms-border-left);
     }
 
     .player-artist {

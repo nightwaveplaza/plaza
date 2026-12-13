@@ -59,11 +59,11 @@
 
   &--primary {
     box-shadow:
-      inset 0 0 0 1px var(--button-border-active),
-      inset -2px -2px 0 0 var(--button-border-right),
-      inset 0 0 0 2px var(--button-border-left),
-      inset -3px -3px 0 0 var(--button-shadow-dark),
-      inset 0 0 0 3px var(--button-shadow-light);
+      inset 0 0 0 var(--ui-px, 1px) var(--button-border-active),
+      inset calc(-2 * var(--ui-px, 1px)) calc(-2 * var(--ui-px, 1px)) 0 0 var(--button-border-right),
+      inset calc(2 * var(--ui-px, 1px)) calc(2 * var(--ui-px, 1px)) 0 0 var(--button-border-left),
+      inset calc(-3 * var(--ui-px, 1px)) calc(-3 * var(--ui-px, 1px)) 0 0 var(--button-shadow-dark),
+      inset calc(3 * var(--ui-px, 1px)) calc(3 * var(--ui-px, 1px)) 0 0 var(--button-shadow-light);
   }
 
   &.active {
@@ -77,8 +77,8 @@
 
   &:active:enabled {
     box-shadow:
-      inset 0 0 0 1px var(--button-border-active),
-      inset 0 0 0 2px var(--button-shadow-dark);
+      inset 0 0 0 var(--ui-px, 1px) var(--button-border-active),
+      inset 0 0 0 calc(2 * var(--ui-px, 1px)) var(--button-shadow-dark);
   }
 
   &--block {

@@ -23,6 +23,7 @@ import WinPanel from '@ui/components/surfaces/WinPanel.vue';
 import WinTab from '@ui/components/surfaces/WinTab.vue';
 import WinTabs from '@ui/components/surfaces/WinTabs.vue';
 import { UI_ICON_RESOLVER_KEY, type PlazaUiOptions } from '@ui/types.ts';
+import { initUiPixelScale } from '@ui/utils/pixelScale.ts';
 
 export type {
   PlazaUiOptions,
@@ -63,6 +64,8 @@ export {
 
 export const plazaUi: Plugin<[PlazaUiOptions?]> = {
   install(app: App, options?: PlazaUiOptions): void {
+    initUiPixelScale();
+
     if (options?.resolveIcon) {
       app.provide(UI_ICON_RESOLVER_KEY, options.resolveIcon);
     }

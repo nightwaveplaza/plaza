@@ -16,53 +16,43 @@
     border-radius: 0;
     position: relative;
     z-index: 9900;
-    clip-path: polygon(
-      2px 0,
-      calc(100% - 2px) 0,
-      calc(100% - 2px) 1px,
-      calc(100% - 1px) 1px,
-      calc(100% - 1px) 2px,
-      100% 2px,
-      100% 100%,
-      0 100%,
-      0 2px,
-      1px 2px,
-      1px 1px,
-      2px 1px
-    );
-    box-shadow:
-      inset -1px 0 0 0 var(--button-border-right),
-      inset 1px 1px 0 0 var(--button-border-left),
-      inset -2px 0 0 0 var(--button-shadow-dark),
-      inset 2px 2px 0 0 var(--button-shadow-light);
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      top: 1px;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
-    }
-
-    &::before {
-      left: 1px;
-      background: var(--button-border-left);
-    }
-
-    &::after {
-      right: 1px;
-      background: var(--button-border-right);
-    }
+    background-color: transparent;
+    box-shadow: none;
+    background-image:
+      linear-gradient(var(--button-border-left), var(--button-border-left)),
+      linear-gradient(var(--button-border-left), var(--button-border-left)),
+      linear-gradient(var(--button-border-left), var(--button-border-left)),
+      linear-gradient(var(--button-shadow-light), var(--button-shadow-light)),
+      linear-gradient(var(--button-shadow-light), var(--button-shadow-light)),
+      linear-gradient(var(--button-border-right), var(--button-border-right)),
+      linear-gradient(var(--button-border-right), var(--button-border-right)),
+      linear-gradient(var(--button-shadow-dark), var(--button-shadow-dark)),
+      linear-gradient(var(--button-bg), var(--button-bg));
+    background-position:
+      calc(2 * var(--ui-px, 1px)) 0,
+      var(--ui-px, 1px) var(--ui-px, 1px),
+      0 calc(2 * var(--ui-px, 1px)),
+      calc(2 * var(--ui-px, 1px)) var(--ui-px, 1px),
+      var(--ui-px, 1px) calc(2 * var(--ui-px, 1px)),
+      right var(--ui-px, 1px) top var(--ui-px, 1px),
+      right 0 top calc(2 * var(--ui-px, 1px)),
+      right var(--ui-px, 1px) top calc(2 * var(--ui-px, 1px)),
+      calc(2 * var(--ui-px, 1px)) calc(2 * var(--ui-px, 1px));
+    background-size:
+      calc(100% - 4 * var(--ui-px, 1px)) var(--ui-px, 1px),
+      var(--ui-px, 1px) var(--ui-px, 1px),
+      var(--ui-px, 1px) calc(100% - 2 * var(--ui-px, 1px)),
+      calc(100% - 4 * var(--ui-px, 1px)) var(--ui-px, 1px),
+      var(--ui-px, 1px) calc(100% - 2 * var(--ui-px, 1px)),
+      var(--ui-px, 1px) var(--ui-px, 1px),
+      var(--ui-px, 1px) calc(100% - 2 * var(--ui-px, 1px)),
+      var(--ui-px, 1px) calc(100% - 2 * var(--ui-px, 1px)),
+      calc(100% - 4 * var(--ui-px, 1px)) calc(100% - 2 * var(--ui-px, 1px));
+    background-repeat: no-repeat;
 
     &:active:enabled {
       padding: 2px 6px;
-      box-shadow:
-        inset -1px 0 0 0 var(--button-border-right),
-        inset 1px 1px 0 0 var(--button-border-left),
-        inset -2px 0 0 0 var(--button-shadow-dark),
-        inset 2px 2px 0 0 var(--button-shadow-light);
+      box-shadow: none;
     }
 
     &:focus-visible {
@@ -73,7 +63,7 @@
     &.is-active {
       height: 22px;
       margin-top: 0;
-      margin-bottom: -2px;
+      margin-bottom: calc(-2 * var(--ui-px, 1px));
       padding: 2px 8px 4px 8px;
       z-index: 9902;
 
@@ -85,22 +75,22 @@
     // overflow left and right tabs
     &:not(:first-child):not(:last-child) {
       &.is-active {
-        margin-left: -2px;
-        margin-right: -2px;
+        margin-left: calc(-2 * var(--ui-px, 1px));
+        margin-right: calc(-2 * var(--ui-px, 1px));
       }
     }
 
     // overflow right tab
     &:first-child {
       &.is-active {
-        margin-right: -2px;
+        margin-right: calc(-2 * var(--ui-px, 1px));
       }
     }
 
     // overflow left tab
     &:last-child {
       &.is-active {
-        margin-left: -2px;
+        margin-left: calc(-2 * var(--ui-px, 1px));
       }
     }
   }

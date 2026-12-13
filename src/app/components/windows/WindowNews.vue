@@ -238,7 +238,7 @@
 
     .news-divider {
       margin-top: auto;
-      height: 2px;
+      height: 0;
       border-top: 1px solid var(--forms-border-left);
       border-bottom: 1px solid var(--forms-border-right);
     }

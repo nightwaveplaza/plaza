@@ -47,7 +47,7 @@ export function useAudioPlayer(): {
   stopAudio: () => void;
   setVisualCanvas: (canvas: HTMLCanvasElement | null) => void;
 } {
-  const { volume } = useVolumeControl();
+  const { effectiveVolume } = useVolumeControl();
   const { prepareVisual, startVisual, stopVisual } = useVisual();
   const { useHls, lowQuality } = useAppSettings();
   const { song, position, updatedAt } = useNowPlayingStatus();
@@ -210,7 +210,7 @@ export function useAudioPlayer(): {
 
     const el = document.createElement('audio');
     el.crossOrigin = 'anonymous';
-    el.volume = volume.value / 100;
+    el.volume = effectiveVolume.value / 100;
     audio = el;
 
     let visualStarted = false;
@@ -497,7 +497,7 @@ export function useAudioPlayer(): {
     const scope = effectScope(true);
 
     scope.run(() => {
-      watch(volume, newVolume => {
+      watch(effectiveVolume, newVolume => {
         if (audio) {
           audio.volume = newVolume / 100;
         }

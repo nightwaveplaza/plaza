@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, inject, onBeforeUnmount, onMounted, type Ref, ref } from 'vue';
+  import { computed, inject, onBeforeUnmount, onMounted, type Ref, ref, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { SongWindowParams } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';
@@ -117,7 +117,7 @@
   });
 
   const { execute: getSong, data: song } = useApi(songApi.getSong);
-  const { volume } = useVolumeControl();
+  const { effectiveVolume } = useVolumeControl();
 
   async function fetchSong(): Promise<void> {
     try {
@@ -148,8 +148,14 @@
   }
 
   function getVolume(): number {
-    return volume.value / 100;
+    return effectiveVolume.value / 100;
   }
+
+  watch(effectiveVolume, () => {
+    if (audio.value) {
+      audio.value.volume = getVolume();
+    }
+  });
 
   function play(): void {
     if (!song.value || !audio.value) {

@@ -26,7 +26,13 @@
           </div>
 
           <div v-if="features.volume" class="win-col-5 player-volume-col">
-            <win-player-volume :volume="volume" @update-volume="setVolume" />
+            <win-player-volume
+              :volume="volume"
+              :muted="isMuted"
+              @update-volume="onUpdateVolume"
+              @commit-volume="commitVolume"
+              @toggle-mute="onToggleMute"
+            />
           </div>
         </div>
 
@@ -79,7 +85,7 @@
   import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
   import { usePlatform } from '@app/platform/index.ts';
 
-  const { volume } = useVolumeControl();
+  const { volume, isMuted, setVolume, commitVolume, toggleMute } = useVolumeControl();
   const { audio, features } = usePlatform();
   const { song } = useNowPlayingStatus();
 
@@ -109,9 +115,17 @@
   const isPlaying = computed(() => state.value === PlayerState.PLAYING);
   const timerColor = computed(() => (sleepTime.value > 0 ? '#3455DB' : ''));
 
-  function setVolume(vol: number): void {
-    volume.value = vol;
+  function onUpdateVolume(vol: number): void {
+    setVolume(vol);
     time.value?.showText(t('win.player.volume', { volume: vol }));
+  }
+
+  function onToggleMute(): void {
+    toggleMute();
+    const statusText = isMuted.value
+      ? t('win.player.volume_muted')
+      : t('win.player.volume', { volume: volume.value });
+    time.value?.showText(statusText);
   }
 
   function play(): void {

@@ -1,6 +1,16 @@
 <template>
   <div class="player-volume">
-    <win-icon icon="volume" :size="16" class="player-volume-icon" />
+    <win-icon
+      :icon="muted ? 'volume_mute' : 'volume'"
+      :size="16"
+      role="button"
+      tabindex="0"
+      :aria-pressed="muted"
+      class="player-volume-icon"
+      @click="emit('toggle-mute')"
+      @keydown.enter.prevent="emit('toggle-mute')"
+      @keydown.space.prevent="emit('toggle-mute')"
+    />
     <div class="player-volume-control">
       <div id="player-volume-range" ref="volumeSlider" />
     </div>
@@ -9,35 +19,26 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, onUnmounted, ref } from 'vue';
+  import { onMounted, onUnmounted, ref, watch } from 'vue';
   import noUiSlider from 'nouislider';
   import type { API as noUiSliderAPI } from 'nouislider';
 
-  /**
-   * This component renders a volume slider using noUiSlider.
-   * It accepts a volume prop (number between 0–100) from the parent,
-   * and emits an event ('update-volume') when the slider value changes.
-   *
-   * The centralized volume state (from useVolumeControl) lives in the parent,
-   * so this component simply acts as a presentational control.
-   */
+  const props = defineProps<{
+    volume: number;
+    muted: boolean;
+  }>();
 
-  // Define props – current volume value is passed in by the parent.
-  const props = defineProps<{ volume: number }>();
-
-  // Define emits – notify the parent when slider value changes.
-  const emit = defineEmits<{ (e: 'update-volume', newVolume: number): void }>();
+  const emit = defineEmits<{
+    (e: 'update-volume', newVolume: number): void;
+    (e: 'commit-volume', newVolume: number): void;
+    (e: 'toggle-mute'): void;
+  }>();
 
   const volumeSlider = ref<HTMLDivElement | null>(null);
 
-  // Store slider instance so we can update it when the parent's volume changes.
   let sliderInstance: noUiSliderAPI | null = null;
+  let isSliding = false;
 
-  /**
-   * createSlider
-   * Initializes slider with parent's volume value.
-   * On slider movement, it emits an 'update-volume' event with the new value.
-   */
   function createSlider(): void {
     if (volumeSlider.value) {
       sliderInstance = noUiSlider.create(volumeSlider.value, {
@@ -48,15 +49,26 @@
         },
       });
 
-      // When the slider is moved, emit the new volume value.
+      sliderInstance.on('start', () => {
+        isSliding = true;
+      });
+
+      sliderInstance.on('end', () => {
+        isSliding = false;
+      });
+
       sliderInstance.on('slide', (values: (string | number)[]) => {
         const newVolume = Math.round(Number(values[0]));
         emit('update-volume', newVolume);
       });
+
+      sliderInstance.on('change', (values: (string | number)[]) => {
+        const newVolume = Math.round(Number(values[0]));
+        emit('commit-volume', newVolume);
+      });
     }
   }
 
-  // When component mounts, create slider
   onMounted(() => {
     createSlider();
   });
@@ -66,16 +78,20 @@
     sliderInstance = null;
   });
 
-  // If the parent's volume prop changes, update the slider value.
-  // TODO this makes slider move laggy
-  // watch(
-  //   () => props.volume,
-  //   (newVolume) => {
-  //     if (sliderInstance) {
-  //       sliderInstance.set(newVolume)
-  //     }
-  //   }
-  // )
+  // Skip syncing while actively dragging so noUiSlider movement stays smooth
+  watch(
+    () => props.volume,
+    newVolume => {
+      if (!sliderInstance || isSliding) {
+        return;
+      }
+      const current = sliderInstance.get();
+      const currentNum = Math.round(Number(Array.isArray(current) ? current[0] : current));
+      if (currentNum !== newVolume) {
+        sliderInstance.set(newVolume, false);
+      }
+    },
+  );
 </script>
 
 <style lang="scss">
@@ -87,6 +103,11 @@
     .player-volume-icon {
       float: right;
       margin: 5px 0 0 0;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 1px dotted var(--color);
+      }
     }
 
     .player-volume-control {

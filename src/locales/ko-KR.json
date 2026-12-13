@@ -164,6 +164,10 @@
       "success": "내보내기 완료! 파일을 다운로드할 수 있습니다.",
       "error": "내보내기에 실패했습니다. 나중에 다시 시도하십시오.",
       "btn_download": "다운로드"
+    },
+    "loading": {
+      "title": "Nightwave Plaza에 연결 중",
+      "status": "상태: 전화 거는 중..."
     }
   },
   "buttons": {

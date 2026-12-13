@@ -164,6 +164,10 @@
       "success": "Export erfolgreich! Ihre Datei steht zum Download bereit.",
       "error": "Export fehlgeschlagen. Bitte versuchen Sie es später erneut.",
       "btn_download": "Herunterladen"
+    },
+    "loading": {
+      "title": "Verbindung mit Nightwave Plaza",
+      "status": "Status: Wählen..."
     }
   },
   "buttons": {

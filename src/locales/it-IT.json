@@ -164,6 +164,10 @@
       "success": "Esportazione riuscita! Il tuo file è pronto per essere scaricato.",
       "error": "Esportazione non riuscita. Riprova più tardi.",
       "btn_download": "Scarica"
+    },
+    "loading": {
+      "title": "Connessione a Nightwave Plaza",
+      "status": "Stato: Composizione..."
     }
   },
   "buttons": {

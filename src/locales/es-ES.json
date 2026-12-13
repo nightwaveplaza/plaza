@@ -164,6 +164,10 @@
       "success": "¡Exportado con éxito! Tu archivo está listo para ser descargado.",
       "error": "Exportado sin éxito. Por favor, inténtelo de nuevo más tarde.",
       "btn_download": "Descargar"
+    },
+    "loading": {
+      "title": "Conectando a Nightwave Plaza",
+      "status": "Estado: Marcando..."
     }
   },
   "buttons": {

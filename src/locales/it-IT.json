@@ -166,8 +166,8 @@
       "btn_download": "Scarica"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Connessione a Nightwave Plaza",
+      "status": "Stato: Composizione..."
     }
   },
   "buttons": {

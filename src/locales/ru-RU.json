@@ -166,8 +166,8 @@
       "btn_download": "Скачать"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Установка связи с Nightwave Plaza",
+      "status": "Состояние: Набор номера..."
     }
   },
   "buttons": {

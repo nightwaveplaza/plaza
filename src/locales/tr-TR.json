@@ -164,6 +164,10 @@
       "success": "Dışa aktarma başarılı! Dosyanız indirilmeye hazır.",
       "error": "Dışa aktarma başarısız oldu. Lütfen daha sonra tekrar deneyin.",
       "btn_download": "İndir"
+    },
+    "loading": {
+      "title": "",
+      "status": ""
     }
   },
   "buttons": {

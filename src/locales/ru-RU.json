@@ -118,7 +118,7 @@
     "news": {
       "title": "Новости",
       "btn_next": "След. >",
-      "btn_prev": "Пред. >",
+      "btn_prev": "< Пред.",
       "show_on_new": "Показывать при появлении новостей",
       "counter": "{current} из {total}"
     },

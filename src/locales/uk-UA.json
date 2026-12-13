@@ -166,8 +166,8 @@
       "btn_download": "Завантаження"
     },
     "loading": {
-      "title": "",
-      "status": ""
+      "title": "Підключення до Nightwave Plaza",
+      "status": "Стан: Набір номера..."
     }
   },
   "buttons": {

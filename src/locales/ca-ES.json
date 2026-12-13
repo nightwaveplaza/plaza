@@ -117,10 +117,10 @@
     },
     "news": {
       "title": "Novetats",
-      "btn_next": "",
-      "btn_prev": "",
-      "show_on_new": "",
-      "counter": ""
+      "btn_next": "Seg. >",
+      "btn_prev": "< Ant.",
+      "show_on_new": "Mostrar quan hi hagi novetats",
+      "counter": "{current} de {total}"
     },
     "user_password": {
       "title": "Canviar contrasenya"

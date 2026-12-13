@@ -1,5 +1,6 @@
 import type { App, Plugin } from 'vue';
 import WinList from '@ui/components/data/WinList.vue';
+import WinIcon from '@ui/components/data/WinIcon.vue';
 import WinLoadingBar from '@ui/components/data/WinLoadingBar.vue';
 import WinLoadingOverlay from '@ui/components/data/WinLoadingOverlay.vue';
 import WinPagination from '@ui/components/data/WinPagination.vue';
@@ -43,6 +44,7 @@ export {
   WinCheckbox,
   WinField,
   WinGroupBox,
+  WinIcon,
   WinInput,
   WinList,
   WinLoadingBar,
@@ -77,6 +79,7 @@ export const plazaUi: Plugin<[PlazaUiOptions?]> = {
     app.component('WinCheckbox', WinCheckbox);
     app.component('WinField', WinField);
     app.component('WinGroupBox', WinGroupBox);
+    app.component('WinIcon', WinIcon);
     app.component('WinInput', WinInput);
     app.component('WinList', WinList);
     app.component('WinLoadingBar', WinLoadingBar);

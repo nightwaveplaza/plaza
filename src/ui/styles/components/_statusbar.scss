@@ -25,10 +25,17 @@
   .statusbar,
   .win-window__statusbar {
     background-image: url("@ui/styles/icons/statusbar.png");
+    background-image: -webkit-image-set(
+      url("@ui/styles/icons/statusbar.png") 1x,
+      url("@ui/styles/icons/statusbar@2x.png") 2x
+    );
+    background-image: image-set(
+      url("@ui/styles/icons/statusbar.png") 1x,
+      url("@ui/styles/icons/statusbar@2x.png") 2x
+    );
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 12px 16px;
-    image-rendering: pixelated;
 
     .win-statusbar__cell:last-child {
       padding-right: 16px;

@@ -61,10 +61,11 @@ src/ui/
 | Component | Purpose | Main props |
 | --- | --- | --- |
 | `WinList` | Win95-style list / table (supports `#empty` slot outside table) | `scroll` (scrolling via simplebar) |
+| `WinIcon` | Icon image with `1x`/`@2x` `srcset` and optional `pixelated` rendering | `icon`, `src`, `srcset`, `size`, `pixelated`, `alt` |
 | `WinPagination` | Page navigation, emits `change(page)` | `pages`, `disabled` |
 | `WinLoadingBar` | Progress indicator (running blocks) | `height` |
 | `WinLoadingOverlay` | Loading overlay on top of content | `minHeight` |
-| `WinSprite` | Canvas-based pixel-art sprite-sheet animation | `src`, `frameWidth`, `frameHeight`, `frames`, `frameDuration`, `direction` |
+| `WinSprite` | Canvas-based pixel-art sprite-sheet animation | `src`, `src2x`, `frameWidth`, `frameHeight`, `frames`, `frameDuration`, `direction` |
 
 ### Navigation (`components/navigation`)
 

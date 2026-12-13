@@ -30,8 +30,7 @@
     width: 16px;
     right: 0;
     background: var(--taskbar-btn-dots-bg);
-
-    image-rendering: pixelated;
+    background-size: calc(2 * var(--ui-px, 1px)) calc(2 * var(--ui-px, 1px));
     transition: none;
     -webkit-transition: none;
 
@@ -60,8 +59,6 @@
     width: 16px;
     min-height: 16px;
     height: 16px;
-
-    image-rendering: pixelated;
     //background: #c3c7cb no-repeat center center;
     border-radius: 0;
     transition: none;

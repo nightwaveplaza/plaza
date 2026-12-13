@@ -2,6 +2,7 @@
   <div class="content-loading win-loading-overlay" :style="overlayStyle">
     <win-sprite
       :src="loadingSpriteUrl"
+      :src2x="loadingSprite2xUrl"
       :frame-width="32"
       :frame-height="32"
       :frames="15"
@@ -15,6 +16,7 @@
   import { computed } from 'vue';
   import WinSprite from '@ui/components/data/WinSprite.vue';
   import loadingSpriteUrl from '@ui/styles/icons/loading.png';
+  import loadingSprite2xUrl from '@ui/styles/icons/loading@2x.png';
 
   const props = defineProps<{
     minHeight?: string | number;

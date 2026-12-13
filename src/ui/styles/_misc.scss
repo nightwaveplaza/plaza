@@ -34,3 +34,12 @@ a {
 .simple-border {
   @include d3-line(var(--forms-border-left), var(--forms-border-right));
 }
+
+.win-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.win-pixelated {
+  @include pixelated;
+}

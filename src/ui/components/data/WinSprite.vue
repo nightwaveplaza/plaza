@@ -1,8 +1,8 @@
 <template>
   <canvas
     ref="canvasRef"
-    :width="frameWidth"
-    :height="frameHeight"
+    :width="canvasWidth"
+    :height="canvasHeight"
     class="win-sprite"
     :style="canvasStyle"
   />
@@ -14,6 +14,7 @@
   const props = withDefaults(
     defineProps<{
       src: string;
+      src2x?: string;
       frameWidth?: number;
       frameHeight?: number;
       frames?: number;
@@ -28,6 +29,12 @@
     },
   );
 
+  const dpr = ref(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1);
+  const scale = computed(() => (props.src2x && dpr.value > 1 ? 2 : 1));
+  const activeSrc = computed(() => (scale.value === 2 && props.src2x ? props.src2x : props.src));
+  const canvasWidth = computed(() => props.frameWidth * scale.value);
+  const canvasHeight = computed(() => props.frameHeight * scale.value);
+
   const canvasRef = ref<HTMLCanvasElement | null>(null);
   const canvasStyle = computed(() => ({
     width: `${props.frameWidth}px`,
@@ -36,6 +43,13 @@
 
   let frameTimer: number | null = null;
   let spriteImage: HTMLImageElement | null = null;
+
+  function updateDpr(): void {
+    const next = window.devicePixelRatio || 1;
+    if (next !== dpr.value) {
+      dpr.value = next;
+    }
+  }
 
   function stopAnimation(): void {
     if (frameTimer !== null) {
@@ -56,7 +70,9 @@
     const ctx = canvas?.getContext('2d');
     if (!ctx) return;
 
-    ctx.imageSmoothingEnabled = false;
+    const frameW = canvasWidth.value;
+    const frameH = canvasHeight.value;
+    const src = activeSrc.value;
 
     const img = new Image();
     spriteImage = img;
@@ -67,29 +83,17 @@
       const rawFrames =
         props.frames ??
         Math.floor(
-          props.direction === 'horizontal'
-            ? img.naturalWidth / props.frameWidth
-            : img.naturalHeight / props.frameHeight,
+          props.direction === 'horizontal' ? img.naturalWidth / frameW : img.naturalHeight / frameH,
         );
       const totalFrames = Math.max(1, rawFrames);
 
       let frame = 0;
 
       const drawFrame = (): void => {
-        const sx = props.direction === 'horizontal' ? frame * props.frameWidth : 0;
-        const sy = props.direction === 'vertical' ? frame * props.frameHeight : 0;
-        ctx.clearRect(0, 0, props.frameWidth, props.frameHeight);
-        ctx.drawImage(
-          img,
-          sx,
-          sy,
-          props.frameWidth,
-          props.frameHeight,
-          0,
-          0,
-          props.frameWidth,
-          props.frameHeight,
-        );
+        const sx = props.direction === 'horizontal' ? frame * frameW : 0;
+        const sy = props.direction === 'vertical' ? frame * frameH : 0;
+        ctx.clearRect(0, 0, frameW, frameH);
+        ctx.drawImage(img, sx, sy, frameW, frameH, 0, 0, frameW, frameH);
       };
 
       drawFrame();
@@ -103,7 +107,7 @@
     };
 
     img.onload = onReady;
-    img.src = props.src;
+    img.src = src;
 
     if (img.complete && img.naturalWidth > 0) {
       img.onload = null;
@@ -111,13 +115,16 @@
     }
   }
 
-  onMounted(startAnimation);
+  onMounted(() => {
+    window.addEventListener('resize', updateDpr, { passive: true });
+    startAnimation();
+  });
 
   watch(
     () => [
-      props.src,
-      props.frameWidth,
-      props.frameHeight,
+      activeSrc.value,
+      canvasWidth.value,
+      canvasHeight.value,
       props.frames,
       props.frameDuration,
       props.direction,
@@ -130,5 +137,8 @@
     { flush: 'post' },
   );
 
-  onBeforeUnmount(stopAnimation);
+  onBeforeUnmount(() => {
+    window.removeEventListener('resize', updateDpr);
+    stopAnimation();
+  });
 </script>

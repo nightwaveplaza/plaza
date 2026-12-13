@@ -6,6 +6,12 @@
   color: var(--color);
 }
 
+@mixin pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
 @mixin d3-line($tl, $rb) {
   border: 0;
   box-shadow:

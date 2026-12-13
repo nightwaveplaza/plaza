@@ -106,6 +106,7 @@
     &.active {
       font-weight: bold;
       background: var(--taskbar-btn-dots-bg);
+      background-size: calc(2 * var(--ui-px, 1px)) calc(2 * var(--ui-px, 1px));
       @include d3-box(
         var(--button-border-right),
         var(--button-border-left),

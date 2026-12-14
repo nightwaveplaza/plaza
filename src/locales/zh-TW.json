@@ -59,6 +59,7 @@
       "listeners": "收聽人數：{listeners}",
       "user": "目前登入者：{user}",
       "volume": "音量：{volume}%",
+      "volume_muted": "",
       "welcome": "歡迎回來！",
       "btn_play": "播放"
     },

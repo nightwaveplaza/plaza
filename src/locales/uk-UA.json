@@ -59,6 +59,7 @@
       "listeners": "Слухачі: {listeners}",
       "user": "Увійшов як: {user}",
       "volume": "Гучність: {volume}%",
+      "volume_muted": "",
       "welcome": "З поверненням!",
       "btn_play": "Грати"
     },

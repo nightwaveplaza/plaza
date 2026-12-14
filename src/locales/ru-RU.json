@@ -59,6 +59,7 @@
       "listeners": "Слушатели: {listeners}",
       "user": "Вошли как: {user}",
       "volume": "Громкость: {volume}%",
+      "volume_muted": "",
       "welcome": "С возвращением!",
       "btn_play": "Воспроизвести"
     },

@@ -59,6 +59,7 @@
       "listeners": "",
       "user": "",
       "volume": "",
+      "volume_muted": "",
       "welcome": "",
       "btn_play": ""
     },

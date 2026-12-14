@@ -59,6 +59,7 @@
       "listeners": "Ouvintes: {listeners}",
       "user": "Sessão iniciada como: {user}",
       "volume": "Volume: {volume}%",
+      "volume_muted": "",
       "welcome": "Bem-vind@ de Volta!",
       "btn_play": "Ouvir"
     },

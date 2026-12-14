@@ -59,6 +59,7 @@
       "listeners": "Ascoltatori: {listeners}",
       "user": "Connesso come: {user}",
       "volume": "Volume: {volume}%",
+      "volume_muted": "",
       "welcome": "Bentornato!",
       "btn_play": "Riproduci"
     },

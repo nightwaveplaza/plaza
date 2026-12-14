@@ -59,6 +59,7 @@
       "listeners": "Zuhörer: {listeners}",
       "user": "Eingeloggt als: {user}",
       "volume": "Lautstärke: {volume}%",
+      "volume_muted": "",
       "welcome": "Willkommen zurück!",
       "btn_play": "Abspielen"
     },

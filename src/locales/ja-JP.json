@@ -59,6 +59,7 @@
       "listeners": "同時視聴者: {listeners}",
       "user": "ユーザー名: {user}",
       "volume": "音量: {volume} %",
+      "volume_muted": "",
       "welcome": "ようこそ",
       "btn_play": "再生"
     },

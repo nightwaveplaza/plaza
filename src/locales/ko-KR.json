@@ -59,6 +59,7 @@
       "listeners": "청취자: {listeners}",
       "user": "사용자: {user}",
       "volume": "음량: {volume}%",
+      "volume_muted": "",
       "welcome": "다시 오신 것을 환영합니다!",
       "btn_play": "재생"
     },

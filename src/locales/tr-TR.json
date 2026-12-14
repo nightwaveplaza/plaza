@@ -59,6 +59,7 @@
       "listeners": "Dinleyiciler: {listeners}",
       "user": "Olarak giriş yaptı: {user}",
       "volume": "Ses: {volume}%",
+      "volume_muted": "",
       "welcome": "Tekrar hoş geldin!",
       "btn_play": "Oynat"
     },

@@ -59,6 +59,7 @@
       "listeners": "Oients: {listeners}",
       "user": "Registrat com: {user}",
       "volume": "Volum: {volume}%",
+      "volume_muted": "",
       "welcome": "Benvingut de nou!",
       "btn_play": "Reproduir"
     },

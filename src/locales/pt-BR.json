@@ -59,6 +59,7 @@
       "listeners": "{listeners} ouvinte(s).",
       "user": "Usuário: {user}",
       "volume": "Volume: {volume}%.",
+      "volume_muted": "",
       "welcome": "Sentimos sua falta!",
       "btn_play": "Tocar"
     },

@@ -91,10 +91,7 @@
               </td>
               <td class="app-cell show-info">
                 <a :href="app.url" target="_blank" rel="noopener noreferrer" class="app-link">
-                  <p>
-                    <strong>{{ app.name }}</strong>
-                  </p>
-                  <p class="app-url">{{ app.linkLabel }}</p>
+                  <strong>{{ app.name }}</strong>
                 </a>
               </td>
               <td class="app-store win-text-end nowrap">
@@ -209,8 +206,8 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n';
-  import appIosIcon from '@app/assets/img/app_ios.png';
-  import appAndroidIcon from '@app/assets/img/app_android.png';
+  import appIosIcon from '@app/assets/img/app_ios.svg';
+  import appGooglePlayIcon from '@app/assets/img/app_googleplay.svg';
   import appGithubIcon from '@app/assets/img/app_github.svg';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { usePlatform } from '@app/platform/index.ts';
@@ -222,7 +219,6 @@
     store: string;
     icon: string;
     url: string;
-    linkLabel: string;
   }
 
   const { t } = useI18n();
@@ -238,23 +234,20 @@
       store: 'App Store',
       icon: appIosIcon,
       url: 'https://plaza.one/ios',
-      linkLabel: 'plaza.one/ios',
     },
     {
       id: 'android',
       name: 'Nightwave Plaza (Android)',
       store: 'Google Play',
-      icon: appAndroidIcon,
+      icon: appGooglePlayIcon,
       url: 'https://plaza.one/googleplay',
-      linkLabel: 'plaza.one/googleplay',
     },
     {
       id: 'android-lite',
       name: 'Nightwave Plaza Lite (Android)',
       store: 'Google Play',
-      icon: appAndroidIcon,
+      icon: appGooglePlayIcon,
       url: 'https://play.google.com/store/apps/details?id=one.plaza.nightwaveplaza.lite',
-      linkLabel: 'play.google.com',
     },
     {
       id: 'apk',
@@ -262,7 +255,6 @@
       store: 'APK',
       icon: appGithubIcon,
       url: 'https://github.com/nightwaveplaza/app-android/releases',
-      linkLabel: 'github.com/nightwaveplaza',
     },
   ];
 
@@ -299,7 +291,7 @@
     .apps-list {
       table {
         td {
-          padding: var(--win-space-xs) var(--win-space-sm);
+          padding: 5px var(--win-space-sm);
         }
       }
 
@@ -325,10 +317,6 @@
 
       .show-info:hover .app-link {
         text-decoration: underline;
-      }
-
-      .app-url {
-        color: var(--color-disabled);
       }
 
       .app-store {

@@ -52,7 +52,7 @@ export const registry: Record<Win, WindowConfig> = {
   },
   [Win.SETTINGS]: {
     titleKey: 'win.settings.title',
-    width: 280,
+    width: 340,
     icon: 'gears',
   },
   [Win.SETTINGS_LANGUAGE]: {

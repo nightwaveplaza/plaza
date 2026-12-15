@@ -1,92 +1,149 @@
 <template>
   <win-window-body>
-    <!-- Background -->
-    <win-group-box :title="t('win.settings.background')">
-      <win-stack gap="sm">
-        <win-row v-if="isColorMode" wrap gap="xs" class="palette">
-          <button
-            v-for="color in palette"
-            :key="color"
-            class="color"
-            :style="{ backgroundColor: color }"
-            @click="setColorBackground(color)"
+    <win-tabs equal-height>
+      <!-- Background Tab -->
+      <win-tab name="background" :label="t('win.settings.tab_background')">
+        <win-stack gap="md">
+          <SettingsCrtMonitor
+            :image-url="background.image?.src"
+            :color="background.color"
+            :is-color-mode="isColorMode"
           />
-          <win-input
-            :model-value="background.color"
-            class="palette-input"
-            @update:model-value="colorSelected"
-          />
-        </win-row>
 
-        <win-memo v-else>
-          <p>
-            <b>#{{ background.image?.id }}</b>
-          </p>
-          <p>
-            <b>{{ t('win.settings.source') }}: </b>
-            <a v-if="background.image?.source_link !== ''" :href="background.image?.source_link">
-              {{ background.image?.source }}
-            </a>
-          </p>
-          <p>
-            <b>{{ t('win.settings.author') }}: </b>
-            <a v-if="background.image?.author_link !== ''" :href="background.image?.author_link">
-              {{ background.image?.author }}
-            </a>
-          </p>
-        </win-memo>
+          <win-group-box :title="t('win.settings.background')">
+            <win-stack gap="sm">
+              <win-row gap="xs">
+                <win-button
+                  compact
+                  class="bg-nav-btn"
+                  icon="left_arrow"
+                  aria-label="Previous background"
+                  @click="nextBackground(-1)"
+                />
+                <win-button
+                  compact
+                  class="bg-nav-btn"
+                  icon="right_arrow"
+                  aria-label="Next background"
+                  @click="nextBackground(1)"
+                />
+                <win-button class="win-flex-grow" :active="isRandomMode" @click="setRandomBackground">
+                  {{ t('win.settings.btn_random') }}
+                </win-button>
+                <win-button
+                  class="win-flex-grow"
+                  :active="isColorMode"
+                  @click="enableSolidBackground"
+                >
+                  {{ t('win.settings.btn_solid') }}
+                </win-button>
+              </win-row>
 
-        <win-row gap="xs">
-          <win-button compact class="bg-nav-btn" @click="nextBackground(-1)"> &lt; </win-button>
-          <win-button compact class="bg-nav-btn" @click="nextBackground(1)"> &gt; </win-button>
-          <win-button class="win-flex-grow" :active="isRandomMode" @click="setRandomBackground">
-            {{ t('win.settings.btn_random') }}
-          </win-button>
-          <win-button class="win-flex-grow" :active="isColorMode" @click="enableSolidBackground">
-            {{ t('win.settings.btn_solid') }}
-          </win-button>
-        </win-row>
+              <win-stack v-if="isColorMode" gap="sm" class="palette">
+                <div class="palette-grid">
+                  <button
+                    v-for="color in palette"
+                    :key="color"
+                    type="button"
+                    class="color"
+                    :class="{ 'is-selected': isSelectedColor(color) }"
+                    :style="{ backgroundColor: color }"
+                    :aria-label="color"
+                    @click="setColorBackground(color)"
+                  />
+                </div>
+                <win-input
+                  :model-value="background.color"
+                  class="palette-input"
+                  @update:model-value="colorSelected"
+                />
+              </win-stack>
 
-        <i18n-t keypath="win.settings.bg_notice" tag="p">
-          <template #link>
-            <a href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
-          </template>
-        </i18n-t>
-      </win-stack>
-    </win-group-box>
+              <template v-else>
+                <win-memo>
+                  <p>
+                    <b>#{{ background.image?.id }}</b>
+                  </p>
+                  <p>
+                    <b>{{ t('win.settings.source') }}: </b>
+                    <a
+                      v-if="background.image?.source_link"
+                      :href="background.image.source_link"
+                      target="_blank"
+                    >
+                      {{ background.image.source }}
+                    </a>
+                    <span v-else>{{ background.image?.source }}</span>
+                  </p>
+                  <p>
+                    <b>{{ t('win.settings.author') }}: </b>
+                    <a
+                      v-if="background.image?.author_link"
+                      :href="background.image.author_link"
+                      target="_blank"
+                    >
+                      {{ background.image.author }}
+                    </a>
+                    <span v-else>{{ background.image?.author }}</span>
+                  </p>
+                </win-memo>
 
-    <!-- Appearance Settings -->
-    <win-group-box :title="t('win.settings.appearance')">
-      <win-row gap="sm" align="end">
-        <win-field :label="t('win.settings.theme')" for-id="theme-select" class="theme-field">
-          <win-select id="theme-select" v-model="theme" :options="themeOptions" />
-        </win-field>
-        <win-field :label="t('win.settings.taskbar')" for-id="taskbar-select" class="win-flex-grow">
-          <win-select id="taskbar-select" v-model="taskbarPosition" :options="taskbarPositions" />
-        </win-field>
-      </win-row>
-    </win-group-box>
-
-    <!-- App Settings -->
-    <win-group-box :title="t('win.settings.application')">
-      <win-row gap="md" align="center" class="audio-quality-row">
-        <span>{{ t('win.settings.audio_quality') }}:</span>
-        <win-stack gap="xs" grow>
-          <win-checkbox v-model="lowQuality" @update:model-value="qualityChanged">
-            {{ t('win.settings.low_quality') }}
-          </win-checkbox>
-          <win-checkbox v-if="features.hls" v-model="useHls" @update:model-value="qualityChanged">
-            HLS
-          </win-checkbox>
+                <i18n-t keypath="win.settings.bg_notice" tag="p">
+                  <template #link>
+                    <a href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
+                  </template>
+                </i18n-t>
+              </template>
+            </win-stack>
+          </win-group-box>
         </win-stack>
-      </win-row>
-    </win-group-box>
+      </win-tab>
+
+      <!-- Appearance Tab -->
+      <win-tab name="appearance" :label="t('win.settings.tab_appearance')">
+        <win-stack gap="md">
+          <SettingsThemePreview
+            :desktop-color="isColorMode ? background.color : undefined"
+            :desktop-image="!isColorMode ? background.image?.src : undefined"
+          />
+
+          <win-group-box :title="t('win.settings.appearance')">
+            <win-row gap="sm" align="end">
+              <win-field :label="t('win.settings.theme')" for-id="theme-select" class="theme-field">
+                <win-select id="theme-select" v-model="theme" :options="themeOptions" />
+              </win-field>
+              <win-field
+                :label="t('win.settings.taskbar')"
+                for-id="taskbar-select"
+                class="win-flex-grow"
+              >
+                <win-select id="taskbar-select" v-model="taskbarPosition" :options="taskbarPositions" />
+              </win-field>
+            </win-row>
+          </win-group-box>
+        </win-stack>
+      </win-tab>
+
+      <!-- Audio Tab -->
+      <win-tab name="audio" :label="t('win.settings.tab_audio')">
+        <win-group-box :title="t('win.settings.audio_quality')">
+          <win-stack gap="sm">
+            <win-checkbox v-model="lowQuality" @update:model-value="qualityChanged">
+              {{ t('win.settings.low_quality') }}
+            </win-checkbox>
+            <win-checkbox v-if="features.hls" v-model="useHls" @update:model-value="qualityChanged">
+              HLS
+            </win-checkbox>
+          </win-stack>
+        </win-group-box>
+      </win-tab>
+    </win-tabs>
 
     <win-actions align="between">
       <win-button icon="world" @click="openLanguageSettings">
         {{ t('win.settings.language') }}
       </win-button>
-      <win-button @click="closeWindow(Win.SETTINGS)">
+      <win-button primary @click="closeWindow(Win.SETTINGS)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>
@@ -97,6 +154,8 @@
   import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { UiSelectOption } from '@ui/types.ts';
+  import SettingsCrtMonitor from '@app/components/settings/SettingsCrtMonitor.vue';
+  import SettingsThemePreview from '@app/components/settings/SettingsThemePreview.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
@@ -118,6 +177,7 @@
     isColorMode,
   } = useBackgrounds();
 
+  // 16 VGA colors + 4 Windows 95/98 standard system colors
   const palette = [
     '#ffffff',
     '#000000',
@@ -135,6 +195,10 @@
     '#000080',
     '#ff00ff',
     '#800080',
+    '#fffbf0',
+    '#a6caf0',
+    '#c0dcc0',
+    '#a0a0a4',
   ];
 
   const themeOptions: UiSelectOption<string>[] = [
@@ -154,6 +218,10 @@
     { value: 'bottom', label: t('win.settings.bottom') },
     { value: 'top', label: t('win.settings.top') },
   ]);
+
+  function isSelectedColor(color: string): boolean {
+    return background.value.color.toLowerCase() === color.toLowerCase();
+  }
 
   function colorSelected(value: string | number): void {
     setColorBackground(String(value));
@@ -175,6 +243,8 @@
 </script>
 
 <style lang="scss">
+  @import '@ui/styles/mixins';
+
   #window-settings {
     .bg-nav-btn {
       min-width: 30px;
@@ -185,23 +255,35 @@
       min-width: 0;
     }
 
-    .audio-quality-row {
-      column-gap: 14px;
-    }
-
     .palette {
+      .palette-grid {
+        display: grid;
+        grid-template-columns: repeat(10, 20px);
+        gap: var(--win-space-xs);
+
+        @media (max-width: 360px) {
+          grid-template-columns: repeat(8, 20px);
+        }
+      }
+
       .color {
+        @include d3-content;
+
         width: 20px;
         height: 20px;
         padding: 0;
+        cursor: pointer;
 
-        border: 1px solid;
+        &.is-selected {
+          outline: 1px dotted var(--color);
+          outline-offset: 1px;
+        }
       }
 
       .palette-input {
-        width: 64px;
+        width: 68px;
         height: 20px;
-        line-height: 100%;
+        line-height: 14px;
       }
     }
   }

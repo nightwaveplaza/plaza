@@ -10,6 +10,9 @@
   },
   "win": {
     "settings": {
+      "tab_background": "Background",
+      "tab_appearance": "Appearance",
+      "tab_audio": "Audio",
       "btn_random": "Random",
       "application": "Application Settings",
       "bottom": "Bottom",

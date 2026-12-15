@@ -57,7 +57,7 @@
           <i class="icon-favorite i" :style="{ color: favoriteColor }" />
         </win-button>
       </win-row>
-      <win-button @click="closeWindow(winId!)">
+      <win-button primary @click="closeWindow(winId!)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>

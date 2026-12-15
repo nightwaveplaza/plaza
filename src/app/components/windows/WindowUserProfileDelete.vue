@@ -21,11 +21,11 @@
     </win-panel>
 
     <win-actions align="end">
-      <win-button primary :disabled="isLoading" @click="deleteAccount">
+      <win-button :disabled="isLoading" @click="deleteAccount">
         {{ t('win.user_profile_delete.title') }}
       </win-button>
       <win-button @click="closeWindow(Win.USER_PROFILE_DELETE)">
-        {{ t('buttons.close') }}
+        {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
   </win-window-body>

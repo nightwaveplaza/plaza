@@ -19,7 +19,7 @@
         {{ t('buttons.change') }}
       </win-button>
       <win-button @click="closeWindow(Win.USER_PASSWORD)">
-        {{ t('buttons.close') }}
+        {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
   </win-window-body>

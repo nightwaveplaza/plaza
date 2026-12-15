@@ -28,7 +28,6 @@
               <win-input
                 id="register-username"
                 v-model="fields.username"
-                tabindex="1"
                 type="text"
               />
             </win-field>
@@ -44,7 +43,6 @@
               <win-input
                 id="register-password"
                 v-model="fields.password"
-                tabindex="2"
                 type="password"
               />
             </win-field>
@@ -60,7 +58,6 @@
               <win-input
                 id="register-password-repeat"
                 v-model="passwordR"
-                tabindex="3"
                 type="password"
               />
             </win-field>
@@ -76,7 +73,6 @@
               <win-input
                 id="register-email"
                 v-model="fields.email"
-                tabindex="4"
                 type="email"
               />
             </win-field>
@@ -84,21 +80,23 @@
 
           <win-captcha v-model="fields.captcha_response" />
         </win-stack>
-
-        <win-actions align="end">
-          <win-button
-            primary
-            :disabled="isLoading || fields.captcha_response === ''"
-            @click="register"
-          >
-            {{ t('win.user_register.btn_register') }}
-          </win-button>
-          <win-button @click="closeWindow(Win.USER_REGISTER)">
-            {{ t('buttons.cancel') }}
-          </win-button>
-        </win-actions>
       </win-stack>
     </win-row>
+
+    <div class="register-divider" />
+
+    <win-actions align="end">
+      <win-button
+        primary
+        :disabled="isLoading || fields.captcha_response === ''"
+        @click="register"
+      >
+        {{ t('win.user_register.btn_register') }}
+      </win-button>
+      <win-button @click="closeWindow(Win.USER_REGISTER)">
+        {{ t('buttons.cancel') }}
+      </win-button>
+    </win-actions>
   </win-window-body>
 </template>
 
@@ -187,6 +185,12 @@
     p.lead {
       font-size: 14px !important;
       font-weight: 700;
+    }
+
+    .register-divider {
+      height: 0;
+      border-top: 1px solid var(--forms-border-left);
+      border-bottom: 1px solid var(--forms-border-right);
     }
   }
 </style>

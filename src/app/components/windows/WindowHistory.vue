@@ -41,7 +41,7 @@
         @change="changePage"
       />
       <span v-else />
-      <win-button @click="closeWindow(Win.HISTORY)">
+      <win-button primary @click="closeWindow(Win.HISTORY)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>

@@ -11,7 +11,6 @@
             id="email"
             v-model="fields.email"
             class="reset-email-input"
-            tabindex="4"
             type="email"
           />
         </win-field>
@@ -29,7 +28,7 @@
         {{ t('win.user_login.btn_reset') }}
       </win-button>
       <win-button @click="closeWindow(Win.USER_RESET)">
-        {{ t('buttons.close') }}
+        {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
   </win-window-body>

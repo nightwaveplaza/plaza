@@ -33,7 +33,7 @@
         {{ btnText }}
       </win-button>
       <win-button @click="closeWindow(Win.PLAYER_TIMER)">
-        {{ t('buttons.close') }}
+        {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
   </win-window-body>

@@ -5,11 +5,13 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.about.title',
     width: 350,
     icon: 'help_question_mark',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.ALERT]: {
     width: 290,
     isAlert: true,
     icon: 'msg_warning',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.HISTORY]: {
     titleKey: 'win.history.title',
@@ -30,6 +32,7 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.news.title',
     width: 460,
     icon: 'document',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.PLAYER]: {
     title: 'Nightwave Plaza',
@@ -40,6 +43,7 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.player_timer.title',
     width: 250,
     icon: 'clock',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.RATINGS]: {
     titleKey: 'win.ratings.title',
@@ -54,26 +58,31 @@ export const registry: Record<Win, WindowConfig> = {
     titleKey: 'win.settings.title',
     width: 340,
     icon: 'gears',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.SETTINGS_LANGUAGE]: {
     titleKey: 'win.settings_language.title',
     width: 280,
     icon: 'world',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.SONG]: {
     titleKey: 'win.song.title',
     width: 360,
     icon: 'cd_audio',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.SUPPORT]: {
     titleKey: 'win.support.title',
     width: 380,
     icon: 'smiley',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER]: {
     titleKey: 'win.user.title',
-    width: 290,
+    width: 340,
     icon: 'user_computer',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_FAVORITES]: {
     titleKey: 'win.user_favorites.title',
@@ -85,42 +94,51 @@ export const registry: Record<Win, WindowConfig> = {
     icon: 'world_star',
   },
   [Win.USER_FAVORITES_EXPORT]: {
-    titleKey: 'win.user_favorites.title',
+    titleKey: 'win.user_favorites_export.title',
     width: 300,
     icon: 'world_star',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_LOGIN]: {
     titleKey: 'win.user_login.title',
     width: 480,
     icon: 'keys',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_PASSWORD]: {
     titleKey: 'win.user_password.title',
     width: 250,
     icon: 'keys',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_PROFILE_DELETE]: {
     titleKey: 'win.user_profile_delete.title',
     width: 320,
     icon: 'recycle_bin_full',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_PROFILE_EDIT]: {
     titleKey: 'win.user_profile_edit.title',
-    width: 270,
-    icon: 'settings-gear',
+    width: 330,
+    icon: 'settings_gear',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_REGISTER]: {
     titleKey: 'win.user_register.title',
     width: 430,
+    icon: 'keys',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_RESET]: {
     titleKey: 'win.user_reset.title',
     width: 340,
     icon: 'keys',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_RESET_PASSWORD]: {
     titleKey: 'win.user_password.title',
     width: 280,
     icon: 'keys',
+    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
 };

@@ -1,8 +1,8 @@
 <template>
   <win-window-body>
-    <win-tabs>
+    <win-tabs equal-height>
       <!-- About tab -->
-      <win-tab name="about" label="About">
+      <win-tab name="about" :label="t('win.about.title')">
         <win-stack gap="md">
           <win-row gap="sm" align="center">
             <img src="@app/assets/img/pc.png" style="width: 64px" alt="" />
@@ -23,7 +23,7 @@
               <tbody>
                 <tr>
                   <td style="width: 54px">Email:</td>
-                  <td><a href="mailto:mail.plaza.one" target="_blank">mail@plaza.one</a></td>
+                  <td><a href="mailto:mail@plaza.one" target="_blank">mail@plaza.one</a></td>
                 </tr>
                 <tr>
                   <td>Discord:</td>
@@ -65,11 +65,9 @@
           </win-group-box>
 
           <div class="win-text-end">
-            <small
-              ><a href="https://plaza.one/privacy" target="_blank" class="is-selectable">{{
-                t('win.about.privacy_policy')
-              }}</a></small
-            >
+            <a href="https://plaza.one/privacy" target="_blank" class="is-selectable">{{
+              t('win.about.privacy_policy')
+            }}</a>
           </div>
         </win-stack>
       </win-tab>
@@ -104,11 +102,8 @@
 
       <!-- Streams tab -->
       <win-tab name="streams" :label="t('win.about.tab_streams')">
-        <win-stack gap="sm">
-          <p>
-            <strong>{{ t('win.about.playlists') }}:</strong>
-          </p>
-          <win-panel>
+        <win-stack gap="md">
+          <win-group-box :title="t('win.about.playlists')">
             <table class="is-selectable">
               <tbody>
                 <tr>
@@ -121,12 +116,9 @@
                 </tr>
               </tbody>
             </table>
-          </win-panel>
+          </win-group-box>
 
-          <p>
-            <strong>{{ t('win.about.streams') }}:</strong>
-          </p>
-          <win-panel>
+          <win-group-box :title="t('win.about.streams')">
             <table class="is-selectable">
               <tbody>
                 <tr>
@@ -149,7 +141,7 @@
                 </tr>
               </tbody>
             </table>
-          </win-panel>
+          </win-group-box>
         </win-stack>
       </win-tab>
 
@@ -183,7 +175,7 @@
       <win-button @click="openNews">
         {{ t('win.about.btn_news') }}
       </win-button>
-      <win-button @click="closeWindow(Win.ABOUT)">
+      <win-button primary @click="closeWindow(Win.ABOUT)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>
@@ -210,7 +202,7 @@
 <style lang="scss">
   #window-about {
     p {
-      line-height: 150%;
+      line-height: 16px;
 
       &.lead {
         font-size: 14px;
@@ -222,7 +214,7 @@
     table {
       td {
         padding: 2px 0;
-        line-height: 150%;
+        line-height: 16px;
       }
     }
 

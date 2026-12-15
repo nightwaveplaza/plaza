@@ -37,8 +37,8 @@
       </win-stack>
     </win-panel>
 
-    <win-actions align="center">
-      <win-button @click="closeWindow(Win.SETTINGS_LANGUAGE)">
+    <win-actions align="end">
+      <win-button primary @click="closeWindow(Win.SETTINGS_LANGUAGE)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>

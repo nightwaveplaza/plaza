@@ -59,7 +59,7 @@
       "listeners": "正在收听：{listeners} 人",
       "user": "已登录为：{user}",
       "volume": "音量：{volume}%",
-      "volume_muted": "",
+      "volume_muted": "音量：静音",
       "welcome": "欢迎回来！",
       "btn_play": "播放"
     },
@@ -168,7 +168,7 @@
     },
     "loading": {
       "title": "正在连接到 Nightwave Plaza",
-      "status": "状态：正在拨号..."
+      "status": "状态：拨号中…"
     }
   },
   "buttons": {

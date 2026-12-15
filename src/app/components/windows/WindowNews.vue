@@ -176,12 +176,12 @@
       h2 {
         font-size: 12px;
         font-weight: 700;
-        line-height: 1.3;
+        line-height: 16px;
         margin-bottom: var(--win-space-sm);
       }
 
       p {
-        line-height: 1.45;
+        line-height: 16px;
         margin-bottom: var(--win-space-xs);
         padding-right: 0 !important;
         overflow-wrap: break-word;
@@ -198,7 +198,7 @@
       }
 
       li {
-        line-height: 1.45;
+        line-height: 16px;
       }
 
       a {

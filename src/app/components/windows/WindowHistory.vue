@@ -97,7 +97,7 @@
 <style lang="scss">
   #window-history {
     .history-header {
-      line-height: 150%;
+      line-height: 16px;
     }
 
     .history-range {

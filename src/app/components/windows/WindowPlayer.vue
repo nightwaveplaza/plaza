@@ -58,12 +58,12 @@
       margin-bottom: 8px;
       font-weight: 700;
       font-size: 14px;
-      line-height: 100%;
+      line-height: 17px;
     }
 
     .player-title {
       font-size: 14px;
-      line-height: 100%;
+      line-height: 17px;
     }
 
     .cover {

@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, inject, onMounted, onUnmounted } from 'vue';
+  import { computed, inject, onMounted, onUnmounted, watch } from 'vue';
   import { WIN_TABS_KEY } from '@ui/types.ts';
 
   const props = defineProps<{
@@ -33,6 +33,13 @@
   const tabs = inject(WIN_TABS_KEY);
   const isActive = computed(() => tabs?.activeTab.value === props.name);
   const equalHeight = computed(() => tabs?.equalHeight.value ?? false);
+
+  watch(
+    () => props.label,
+    label => {
+      tabs?.updateTabLabel(props.name, label);
+    },
+  );
 
   onMounted(() => {
     tabs?.registerTab({ name: props.name, label: props.label });

@@ -54,10 +54,18 @@
     }
   }
 
+  function updateTabLabel(name: string, label: string): void {
+    const tab = tabs.value.find(t => t.name === name);
+    if (tab) {
+      tab.label = label;
+    }
+  }
+
   provide(WIN_TABS_KEY, {
     activeTab,
     equalHeight,
     registerTab,
+    updateTabLabel,
     unregisterTab,
   });
 </script>

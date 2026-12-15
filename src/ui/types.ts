@@ -27,6 +27,7 @@ export interface WinTabItem {
 
 export interface WinTabsContext {
   activeTab: Ref<string | null>;
+  equalHeight: Ref<boolean>;
   registerTab: (tab: WinTabItem) => void;
   unregisterTab: (name: string) => void;
 }

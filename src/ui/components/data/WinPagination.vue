@@ -1,10 +1,10 @@
 <template>
   <div class="win-grid pagination">
-    <div v-if="activePage > 1" class="win-col-4 pagination__prev">
+    <div class="win-col-4 pagination__prev">
       <WinButton
         block
         compact
-        :disabled="props.disabled"
+        :disabled="props.disabled || activePage <= 1"
         icon="left_arrow"
         @click="nextPage(-1)"
       />
@@ -19,11 +19,11 @@
         @change="applyInput"
       />
     </div>
-    <div v-if="pages > 1 && activePage < pages" class="win-col-4 pagination__next">
+    <div class="win-col-4 pagination__next">
       <WinButton
         block
         compact
-        :disabled="props.disabled"
+        :disabled="props.disabled || activePage >= pages"
         icon="right_arrow"
         @click="nextPage(1)"
       />

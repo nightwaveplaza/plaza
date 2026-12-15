@@ -12,19 +12,29 @@
         {{ tab.label }}
       </WinButton>
     </div>
-    <div>
+    <div class="win-tabs__panels" :class="{ 'win-tabs__panels--equal': equalHeight }">
       <slot />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { provide, ref } from 'vue';
+  import { computed, provide, ref } from 'vue';
   import WinButton from '@ui/components/forms/WinButton.vue';
   import { WIN_TABS_KEY, type WinTabItem } from '@ui/types.ts';
 
+  const props = withDefaults(
+    defineProps<{
+      equalHeight?: boolean;
+    }>(),
+    {
+      equalHeight: false,
+    },
+  );
+
   const tabs = ref<WinTabItem[]>([]);
   const activeTab = ref<string | null>(null);
+  const equalHeight = computed(() => props.equalHeight);
 
   function registerTab(tab: WinTabItem): void {
     if (tabs.value.some(t => t.name === tab.name)) return;
@@ -46,6 +56,7 @@
 
   provide(WIN_TABS_KEY, {
     activeTab,
+    equalHeight,
     registerTab,
     unregisterTab,
   });

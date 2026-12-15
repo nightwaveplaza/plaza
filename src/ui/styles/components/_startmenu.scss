@@ -71,7 +71,8 @@
     border: none;
     text-align: left;
     font-family: inherit;
-    font-size: 13px;
+    font-size: $font-size;
+    line-height: 14px;
     color: var(--color);
     cursor: pointer;
 

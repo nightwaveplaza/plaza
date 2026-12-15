@@ -25,7 +25,7 @@
     border-collapse: collapse;
 
     tr {
-      border-bottom: 1px #c8c8c8 dashed;
+      border-bottom: 1px var(--list-divider) dashed;
 
       &.strike {
         text-decoration: line-through;
@@ -60,11 +60,10 @@
         img {
           width: 100%;
           height: auto;
-          background: #efe6eb;
-          padding: 0;
+          background: var(--artwork-placeholder-bg);
           line-height: 0;
           padding: 1px;
-          @include d3-line(#808080, #dfdfdf);
+          @include d3-line(var(--forms-border-left), var(--forms-border-right));
         }
       }
     }

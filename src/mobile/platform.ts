@@ -14,6 +14,7 @@ import { PlayerState, type UserLoginForm, type UserLoginResource, Win } from '@a
 import { Native } from '@mobile/bridge/native.ts';
 
 const hostVersion = ref('');
+const isFullscreen = ref(false);
 let bearerToken: string | null = null;
 
 const { state } = usePlayerPlayback();
@@ -85,7 +86,9 @@ export default definePlatform({
   },
   fullscreen: {
     supported: true,
+    isFullscreen,
     toggle(): void {
+      isFullscreen.value = !isFullscreen.value;
       Native.toggleFullscreen();
     },
   },

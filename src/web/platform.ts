@@ -13,6 +13,7 @@ interface RetryableRequestConfig extends InternalAxiosRequestConfig {
 }
 
 const { playAudio, stopAudio } = useAudioPlayer();
+const isFullscreen = ref(Boolean(document.fullscreenElement));
 let refreshPromise: Promise<unknown> | null = null;
 
 async function interceptCsrfError(err: AxiosError): Promise<unknown> {
@@ -56,13 +57,21 @@ export default definePlatform({
   },
   fullscreen: {
     supported: document.fullscreenEnabled,
+    isFullscreen,
     toggle(): void {
-      document.getElementById('app')?.requestFullscreen();
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else {
+        document.getElementById('app')?.requestFullscreen().catch(() => {});
+      }
     },
   },
   install(app: App): void {
     app.component('WinPlayerVisual', WinPlayerVisual);
     app.component('WinPlayerVolume', WinPlayerVolume);
     addResponseErrorInterceptor(interceptCsrfError);
+    document.addEventListener('fullscreenchange', () => {
+      isFullscreen.value = Boolean(document.fullscreenElement);
+    });
   },
 });

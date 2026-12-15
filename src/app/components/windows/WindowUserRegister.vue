@@ -1,6 +1,7 @@
 <template>
   <win-window-body>
-    <win-row gap="md" align="stretch">
+    <form class="win-stack win-gap--md" @submit.prevent="register">
+      <win-row gap="md" align="stretch">
       <img
         alt="register"
         class="img-register win-hide-sm"
@@ -88,8 +89,8 @@
     <win-actions align="end">
       <win-button
         primary
+        type="submit"
         :disabled="isLoading || fields.captcha_response === ''"
-        @click="register"
       >
         {{ t('win.user_register.btn_register') }}
       </win-button>
@@ -97,6 +98,7 @@
         {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
+    </form>
   </win-window-body>
 </template>
 
@@ -127,6 +129,8 @@
    * User register
    */
   async function register() {
+    if (isLoading.value || fields.captcha_response === '') return;
+
     try {
       validate();
     } catch (e) {

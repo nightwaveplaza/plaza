@@ -4,6 +4,7 @@
     :data-theme="themeName"
     :style="{ backgroundColor: isColorMode ? backgroundColor : 'transparent' }"
     class="app-desktop"
+    @pointerdown.self="clearActiveWindow"
   >
     <win-window
       v-for="window in openedWindows"
@@ -19,6 +20,7 @@
   import { onMounted, watch } from 'vue';
   import { Native } from '@mobile/bridge/native';
   import { useWindows } from '@app/composables/useWindows.ts';
+  import { useWindowKeyboard } from '@app/composables/useWindowKeyboard.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
   import { usePlatform } from '@app/platform/index.ts';
@@ -28,7 +30,8 @@
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
 
-  const { openWindow, openedWindows, closeWindow } = useWindows();
+  const { openWindow, openedWindows, closeWindow, clearActiveWindow } = useWindows();
+  useWindowKeyboard();
   const { themeName } = useAppSettings();
   const { backgroundColor, isColorMode, initBackground } = useBackgrounds();
   const { openNewsIfUpdated } = useNewsPopup();

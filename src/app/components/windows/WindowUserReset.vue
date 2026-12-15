@@ -1,6 +1,7 @@
 <template>
   <win-window-body>
-    <win-row gap="md" align="center">
+    <form class="win-stack win-gap--md" @submit.prevent="reset">
+      <win-row gap="md" align="center">
       <div class="reset-icon">
         <img class="img-keys" src="@app/assets/img/keys-5.png" alt="keys" />
       </div>
@@ -22,8 +23,8 @@
     <win-actions align="end">
       <win-button
         primary
+        type="submit"
         :disabled="isLoading || fields.captcha_response === ''"
-        @click="reset"
       >
         {{ t('win.user_login.btn_reset') }}
       </win-button>
@@ -31,6 +32,7 @@
         {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
+    </form>
   </win-window-body>
 </template>
 
@@ -54,6 +56,8 @@
   });
 
   function reset(): void {
+    if (isLoading.value || fields.captcha_response === '') return;
+
     if (fields.email.length === 0) {
       return showAlert(t('errors.fields.email_required'), t('errors.error'));
     }

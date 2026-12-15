@@ -20,7 +20,13 @@
           <WinButton v-if="showMinimize" compact class="button-minimize" @click="emit('minimize')">
             <span />
           </WinButton>
-          <WinButton v-if="showMaximize" compact class="button-maximize" @click="emit('maximize')">
+          <WinButton
+            v-if="showMaximize"
+            compact
+            class="button-maximize"
+            :class="{ 'is-maximized': maximized }"
+            @click="emit('maximize')"
+          >
             <span />
           </WinButton>
           <WinButton v-if="showClose" compact class="button-close" @click="emit('close')">
@@ -61,6 +67,7 @@
       showMinimize?: boolean;
       showMaximize?: boolean;
       showClose?: boolean;
+      maximized?: boolean;
     }>(),
     {
       title: '',
@@ -71,6 +78,7 @@
       showMinimize: true,
       showMaximize: false,
       showClose: true,
+      maximized: false,
     },
   );
 

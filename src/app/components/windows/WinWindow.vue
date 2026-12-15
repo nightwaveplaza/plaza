@@ -13,6 +13,7 @@
     :show-minimize="showMinimizeButton"
     :show-maximize="showMaximizeButton"
     :show-close="showCloseButton"
+    :maximized="fullscreen.isFullscreen.value"
     @pointerdown="pullUp"
     @header-pointerdown="handleDragStart"
     @resize-pointerdown="handleResizeStart"

@@ -151,6 +151,10 @@ export function useWindows() {
     }
   };
 
+  const clearActiveWindow = (): void => {
+    activeWindow.value = '';
+  };
+
   const setBounds = (winId: Win | string, bounds: WindowBounds): void => {
     const state = windows.value[winId];
     if (!state) {
@@ -182,6 +186,7 @@ export function useWindows() {
     minimizeWindow,
     toggleMinimize,
     pullUp,
+    clearActiveWindow,
     setBounds,
     moveTo,
   };

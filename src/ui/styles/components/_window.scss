@@ -182,6 +182,10 @@
         background-image: var(--window-header-button-max);
       }
 
+      .button-maximize.is-maximized span {
+        background-image: var(--window-header-button-restore);
+      }
+
       .button-minimize span {
         background-image: var(--window-header-button-min);
       }

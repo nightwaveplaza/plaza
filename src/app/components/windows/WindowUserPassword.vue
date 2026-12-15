@@ -1,6 +1,7 @@
 <template>
   <win-window-body>
-    <win-panel>
+    <form class="win-stack win-gap--md" @submit.prevent="change">
+      <win-panel>
       <win-stack gap="sm">
         <win-field :label="`${t('fields.current_password')}:`" for-id="current_password">
           <win-input id="current_password" v-model="fields.current_password" type="password" />
@@ -15,13 +16,14 @@
     </win-panel>
 
     <win-actions align="end">
-      <win-button primary :disabled="isLoading" @click="change">
+      <win-button primary type="submit" :disabled="isLoading">
         {{ t('buttons.change') }}
       </win-button>
       <win-button @click="closeWindow(Win.USER_PASSWORD)">
         {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
+    </form>
   </win-window-body>
 </template>
 
@@ -49,6 +51,8 @@
   const passwordRepeat = ref('');
 
   async function change(): Promise<void> {
+    if (isLoading.value) return;
+
     try {
       validate();
     } catch (e) {

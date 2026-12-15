@@ -1,5 +1,6 @@
 <template>
   <button
+    ref="buttonEl"
     :type="type"
     class="win-button"
     :class="{
@@ -26,11 +27,12 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, inject, useSlots } from 'vue';
+  import { computed, inject, ref, useSlots } from 'vue';
   import { UI_ICON_RESOLVER_KEY, type UiIcon } from '@ui/types.ts';
 
   const slots = useSlots();
   const resolveIcon = inject(UI_ICON_RESOLVER_KEY, undefined);
+  const buttonEl = ref<HTMLButtonElement | null>(null);
 
   const props = withDefaults(
     defineProps<{
@@ -66,4 +68,8 @@
   const emit = defineEmits<{
     click: [event: MouseEvent];
   }>();
+
+  defineExpose({
+    focus: () => buttonEl.value?.focus(),
+  });
 </script>

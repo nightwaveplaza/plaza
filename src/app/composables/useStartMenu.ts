@@ -1,10 +1,17 @@
 import { ref } from 'vue';
+import { useWindows } from '@app/composables/useWindows.ts';
 
 const isOpen = ref(false);
 
 export function useStartMenu() {
+  const { clearActiveWindow } = useWindows();
+
   const toggleMenu = () => {
-    isOpen.value = !isOpen.value;
+    if (isOpen.value) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
   };
 
   const closeMenu = () => {
@@ -12,7 +19,10 @@ export function useStartMenu() {
   };
 
   const openMenu = () => {
-    if (!isOpen.value) isOpen.value = true;
+    if (!isOpen.value) {
+      isOpen.value = true;
+      clearActiveWindow();
+    }
   };
 
   return {

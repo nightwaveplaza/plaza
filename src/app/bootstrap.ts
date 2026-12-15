@@ -26,7 +26,7 @@ export function createPlazaApp(rootComponent: Component, platform: Plugin): App 
     language,
     value => {
       if (value) {
-        i18n.global.locale = value as typeof i18n.global.locale;
+        i18n.global.locale.value = value as typeof i18n.global.locale.value;
       }
     },
     { immediate: true },

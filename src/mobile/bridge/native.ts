@@ -1,3 +1,4 @@
+import type { BackgroundImage } from '@app/types';
 import { AndroidBridge } from '@mobile/bridge/android-bridge.ts';
 import { iOSBridge } from '@mobile/bridge/ios-bridge.ts';
 
@@ -27,7 +28,7 @@ export const Native = {
     CurrentBridge().getUserAgent(),
   getAppVersion: (): Promise<string> =>
     CurrentBridge().getAppVersion(),
-  setBackground: (background: string): void | Promise<void> =>
+  setBackground: (background: BackgroundImage | 'solid'): void | Promise<void> =>
     CurrentBridge().setBackground(background),
   setLanguage: (lang: string): void | Promise<void> =>
     CurrentBridge().setLanguage(lang),

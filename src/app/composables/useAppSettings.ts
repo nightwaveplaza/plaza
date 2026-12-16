@@ -1,6 +1,9 @@
 import _locales from '@locales/_locales.ts';
 import { computed } from 'vue';
 import { useLocalStorage } from '@vueuse/core';
+import { DEFAULT_THEME, getThemeAttr, type ThemeId } from '@app/utils/themes.ts';
+
+export type TaskbarPosition = 'top' | 'bottom';
 
 enum PrefKeys {
   THEME = 'theme',
@@ -40,15 +43,15 @@ function getDefaultLocale(): string {
   return 'en-US';
 }
 
-const theme = useLocalStorage(PrefKeys.THEME, 'win98');
-const language = useLocalStorage(PrefKeys.LANGUAGE, getDefaultLocale());
-const lowQuality = useLocalStorage(PrefKeys.LOW_QUALITY, false);
-const taskbarPosition = useLocalStorage(PrefKeys.TASKBAR_POSITION, 'bottom');
-const useHls = useLocalStorage(PrefKeys.USE_HLS, true);
+const theme = useLocalStorage<ThemeId>(PrefKeys.THEME, DEFAULT_THEME);
+const language = useLocalStorage<string>(PrefKeys.LANGUAGE, getDefaultLocale());
+const lowQuality = useLocalStorage<boolean>(PrefKeys.LOW_QUALITY, false);
+const taskbarPosition = useLocalStorage<TaskbarPosition>(PrefKeys.TASKBAR_POSITION, 'bottom');
+const useHls = useLocalStorage<boolean>(PrefKeys.USE_HLS, true);
+
+const themeName = computed(() => getThemeAttr(theme.value));
 
 export function useAppSettings() {
-  const themeName = computed(() => `theme-${theme.value}`);
-
   return {
     theme,
     language,

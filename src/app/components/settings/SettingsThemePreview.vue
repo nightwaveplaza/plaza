@@ -50,15 +50,16 @@
   import { computed } from 'vue';
   import { WallpaperDisplay } from '@app/types';
   import { buildBackgroundStyle } from '@app/utils/helpers.ts';
+  import { getThemeAttr, type ThemeId } from '@app/utils/themes.ts';
 
   const props = defineProps<{
-    theme?: string;
+    theme?: ThemeId;
     desktopColor?: string;
     desktopImage?: string;
     desktopDisplay?: WallpaperDisplay;
   }>();
 
-  const themeName = computed(() => (props.theme ? `theme-${props.theme}` : undefined));
+  const themeName = computed(() => (props.theme ? getThemeAttr(props.theme) : undefined));
 
   const desktopStyle = computed(() =>
     buildBackgroundStyle(props.desktopColor, props.desktopImage, props.desktopDisplay),

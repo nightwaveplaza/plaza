@@ -88,10 +88,11 @@
   import SettingsThemePreview from '@app/components/settings/SettingsThemePreview.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
-  import { useAppSettings } from '@app/composables/useAppSettings.ts';
+  import { useAppSettings, type TaskbarPosition } from '@app/composables/useAppSettings.ts';
   import { useBackgroundDraft } from '@app/composables/useBackgrounds.ts';
   import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
+  import { THEMES, type ThemeId } from '@app/utils/themes.ts';
 
   const { t } = useI18n();
   const { closeWindow } = useWindows();
@@ -117,20 +118,12 @@
       draftLanguage.value !== language.value,
   );
 
-  const themeOptions: UiSelectOption<string>[] = [
-    { value: 'desert', label: 'Desert' },
-    { value: 'lilac', label: 'Lilac' },
-    { value: 'contrast', label: 'High Contrast #1' },
-    { value: 'contrast_2', label: 'High Contrast #2' },
-    { value: 'contrast_w', label: 'High Contrast White' },
-    { value: 'rainy', label: 'Rainy Day' },
-    { value: 'rose', label: 'Rose' },
-    { value: 'slate', label: 'Slate' },
-    { value: 'spruce', label: 'Spruce' },
-    { value: 'win98', label: 'Windows Standard' },
-  ];
+  const themeOptions: UiSelectOption<ThemeId>[] = THEMES.map(({ id, label }) => ({
+    value: id,
+    label,
+  }));
 
-  const taskbarPositions = computed<UiSelectOption<string>[]>(() => [
+  const taskbarPositions = computed<UiSelectOption<TaskbarPosition>[]>(() => [
     { value: 'bottom', label: t('win.settings.bottom') },
     { value: 'top', label: t('win.settings.top') },
   ]);

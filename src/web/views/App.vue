@@ -1,7 +1,6 @@
 <template>
   <div
     class="app-desktop"
-    :class="themeName"
     :data-theme="themeName"
     :style="desktopBackgroundStyle"
     @pointerdown.self="clearActiveWindow"

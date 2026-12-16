@@ -1,6 +1,5 @@
 <template>
   <div
-    :class="themeName"
     :data-theme="themeName"
     :style="desktopStyle"
     class="app-desktop"
@@ -25,8 +24,6 @@
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
   import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
-  import { syncBackgroundNative } from '@mobile/platform.ts';
-  import { useThemeColor } from '@app/composables/useThemeColor.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
 
@@ -46,11 +43,7 @@
 
   const { song } = useNowPlayingStatus();
 
-  // Automatically apply theme color to browser
-  useThemeColor();
-  initBackground().then(() => {
-    syncBackgroundNative();
-  });
+  initBackground();
 
   onMounted(() => {
     openWindow(Win.LOADING);

@@ -1,3 +1,5 @@
+import type { BackgroundImage } from '@app/types';
+
 export const AndroidBridge = {
   playAudio: (): void => AndroidInterface.playAudio(),
   stopAudio: (): void => AndroidInterface.stopAudio(),
@@ -11,7 +13,8 @@ export const AndroidBridge = {
   openDrawer: (): void => AndroidInterface.openDrawer(),
   getUserAgent: (): Promise<string> => Promise.resolve(AndroidInterface.getUserAgent()),
   getAppVersion: (): Promise<string> => Promise.resolve(AndroidInterface.getAppVersion()),
-  setBackground: (background: string): void => AndroidInterface.setBackground(background),
+  setBackground: (background: BackgroundImage | 'solid'): void =>
+    AndroidInterface.setBackground(background === 'solid' ? 'solid' : background.src),
   setLanguage: (lang: string): void => AndroidInterface.setLanguage(lang),
   setThemeColor: (color: string): void => AndroidInterface.setThemeColor(color),
 };

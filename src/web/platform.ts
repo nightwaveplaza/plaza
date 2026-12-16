@@ -1,4 +1,5 @@
 import { ref, type App } from 'vue';
+import Hls from 'hls.js';
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { definePlatform } from '@app/platform/index.ts';
 import { useAudioPlayer } from '@web/audio/useAudioPlayer.ts';
@@ -40,7 +41,7 @@ export default definePlatform({
   features: {
     visualizer: true,
     volume: true,
-    hls: true,
+    hls: Hls.isSupported(),
     rememberMe: true,
     orientationOnlyResize: false,
     windowResize: true,

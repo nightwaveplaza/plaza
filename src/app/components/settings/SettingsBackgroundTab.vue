@@ -81,7 +81,7 @@
             :model-value="selectedOptionValue"
             :options="selectOptions"
             :disabled="background.activeList.value.length === 0"
-            :aria-label="t('win.settings.bg_list_label')"
+            aria-label="Select a background"
             @update:model-value="onOptionSelect"
           />
 

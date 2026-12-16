@@ -45,25 +45,19 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, type CSSProperties } from 'vue';
+  import { computed } from 'vue';
+  import { WallpaperDisplay } from '@app/types';
+  import { buildBackgroundStyle } from '@app/utils/helpers.ts';
 
   const props = defineProps<{
     desktopColor?: string;
     desktopImage?: string;
+    desktopDisplay?: WallpaperDisplay;
   }>();
 
-  const desktopStyle = computed<CSSProperties>(() => {
-    const bgColor = props.desktopColor || '#008080';
-    if (props.desktopImage) {
-      return {
-        backgroundColor: bgColor,
-        backgroundImage: `url('${props.desktopImage}')`,
-      };
-    }
-    return {
-      backgroundColor: bgColor,
-    };
-  });
+  const desktopStyle = computed(() =>
+    buildBackgroundStyle(props.desktopColor, props.desktopImage, props.desktopDisplay),
+  );
 </script>
 
 <style lang="scss">

@@ -56,7 +56,7 @@ export const registry: Record<Win, WindowConfig> = {
   },
   [Win.SETTINGS]: {
     titleKey: 'win.settings.title',
-    width: 340,
+    width: 350,
     icon: 'gears',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },

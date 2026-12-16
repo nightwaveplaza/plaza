@@ -16,6 +16,12 @@ export interface UiSelectOption<T extends string | number = string> {
   label: string;
 }
 
+export interface UiListBoxOption<T extends string | number = string> {
+  value: T;
+  label: string;
+  disabled?: boolean;
+}
+
 export interface PlazaUiOptions {
   resolveIcon?: UiIconResolver;
 }

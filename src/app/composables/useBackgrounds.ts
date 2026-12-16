@@ -1,120 +1,317 @@
-import { computed } from 'vue';
-import { type BackgroundImage, BackgroundMode } from '@app/types';
+import { computed, ref } from 'vue';
+import { type BackgroundImage, BackgroundType, WallpaperDisplay } from '@app/types';
 import { useLocalStorage } from '@vueuse/core';
 import { useApi } from '@app/composables/useApi.ts';
 import { backgroundApi } from '@app/api/background.api.ts';
-
-/**
- * useBackgrounds composable
- * Manages the current background state and preferences
- */
+import { buildBackgroundStyle } from '@app/utils/helpers.ts';
 
 export interface Background {
-  image: BackgroundImage | null; // Current background image
-  color: string; // HEX color for color background mode
-  index: number; // Image index
+  image: BackgroundImage | null;
+  color: string;
+  index: number;
 }
+
+const DEFAULT_COLOR = '#008080';
+
+const wallpaperGlob = import.meta.glob('@app/assets/wallpapers/*.png', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+const builtInPictures: BackgroundImage[] = Object.entries(wallpaperGlob)
+  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
+  .map(([path, src], index) => {
+    const filename = path.split('/').pop() || '';
+    const title = filename.replace(/\.png$/i, '');
+    return {
+      id: index + 1,
+      filename,
+      title,
+      author: '',
+      author_link: '',
+      source: '',
+      source_link: '',
+      src,
+    };
+  });
 
 // Reactive state loaded from persisted preferences
 const background = useLocalStorage<Background>('background', {
   image: null,
-  color: '#008080',
+  color: DEFAULT_COLOR,
   index: 0,
 });
+const backgroundType = useLocalStorage<BackgroundType>(
+  'background_type',
+  BackgroundType.ANIMATION,
+);
+const animationRandom = useLocalStorage<boolean>('background_animation_random', true);
+const staticImage = useLocalStorage<BackgroundImage | null>('background_static_image', null);
+const staticImageRandom = useLocalStorage<boolean>('background_static_random', true);
+const wallpaperDisplay = useLocalStorage<WallpaperDisplay>(
+  'background_wallpaper_display',
+  WallpaperDisplay.TILE,
+);
 
-const backgroundMode = useLocalStorage<BackgroundMode>('background_mode', BackgroundMode.RANDOM);
+const animations = ref<BackgroundImage[]>([]);
+const staticImages = ref<BackgroundImage[]>(builtInPictures);
+const isLoadingBackgrounds = ref(false);
+let initPromise: Promise<void> | null = null;
 
-let backgroundList: BackgroundImage[] | null = null;
+function isValidHexColor(value: string): boolean {
+  return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value);
+}
 
-/**
- * Main export function
- * Provides methods for cycling backgrounds and maintaining state
- */
+function pickRandomItem(
+  list: BackgroundImage[],
+  currentId?: number,
+): { item: BackgroundImage; index: number } | null {
+  if (list.length === 0) return null;
+  if (list.length === 1) return { item: list[0]!, index: 0 };
+
+  const candidates = list
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => item.id !== currentId);
+  const pool = candidates.length > 0 ? candidates : list.map((item, index) => ({ item, index }));
+  const randomIndex = Math.floor(Math.random() * pool.length);
+  return pool[randomIndex] ?? null;
+}
+
+function reconcileStaticImages(): void {
+  const list = staticImages.value;
+  if (list.length === 0) return;
+
+  if (staticImageRandom.value) {
+    const picked = pickRandomItem(list);
+    if (picked) {
+      staticImage.value = picked.item;
+    }
+    return;
+  }
+
+  const currentId = staticImage.value?.id;
+  const matched = currentId !== undefined ? list.find(item => item.id === currentId) : undefined;
+  staticImage.value = matched ?? list[0]!;
+}
+
+// Refresh persisted picture URLs against current bundle assets on startup
+reconcileStaticImages();
+
 export function useBackgrounds() {
   const { execute: getBackgrounds } = useApi(backgroundApi.getBackgrounds);
-  const { execute: getRandomBackground } = useApi(backgroundApi.getRandomBackground);
 
-  const backgroundImage = computed(() =>
-    background.value.image && !isColorMode.value ? `url('${background.value.image.src}')` : '',
+  const isAnimationMode = computed(() => backgroundType.value === BackgroundType.ANIMATION);
+  const isImageMode = computed(() => backgroundType.value === BackgroundType.IMAGE);
+  const isColorMode = computed(() => backgroundType.value === BackgroundType.COLOR);
+  const isRandomMode = computed(() =>
+    isAnimationMode.value
+      ? animationRandom.value
+      : isImageMode.value
+        ? staticImageRandom.value
+        : false,
   );
-  const isRandomMode = computed(() => backgroundMode.value === BackgroundMode.RANDOM);
-  const isColorMode = computed(() => backgroundMode.value === BackgroundMode.COLOR);
+
+  const activeList = computed<BackgroundImage[]>(() =>
+    isImageMode.value ? staticImages.value : animations.value,
+  );
+
+  const activeImage = computed<BackgroundImage | null>(() =>
+    isAnimationMode.value ? background.value.image : isImageMode.value ? staticImage.value : null,
+  );
+
+  const hasBackgroundImage = computed(() => Boolean(activeImage.value));
+  const backgroundImage = computed(() =>
+    activeImage.value ? `url('${activeImage.value.src}')` : '',
+  );
   const backgroundColor = computed(() => background.value.color);
 
-  const initBackground = async () => {
-    if (backgroundList == null) {
-      try {
-        const res = await getBackgrounds();
-        backgroundList = res.data;
-      } catch {
-        console.error('Failed to get backgrounds from background api');
-        return;
+  const activeWallpaperDisplay = computed<WallpaperDisplay | undefined>(() =>
+    isImageMode.value && activeImage.value ? wallpaperDisplay.value : undefined,
+  );
+
+  const desktopBackgroundStyle = computed(() =>
+    buildBackgroundStyle(
+      background.value.color,
+      activeImage.value?.src,
+      activeWallpaperDisplay.value,
+    ),
+  );
+
+  const reconcileAnimations = (): void => {
+    const list = animations.value;
+    if (list.length === 0) return;
+
+    if (animationRandom.value) {
+      const picked = pickRandomItem(list);
+      if (picked) {
+        background.value.index = picked.index;
+        background.value.image = picked.item;
       }
-      if (isRandomMode.value) {
-        setRandomBackground();
-      }
+      return;
+    }
+
+    const currentId = background.value.image?.id;
+    const matchedIndex = currentId !== undefined ? list.findIndex(item => item.id === currentId) : -1;
+    if (matchedIndex >= 0) {
+      background.value.index = matchedIndex;
+      background.value.image = list[matchedIndex]!;
+    } else {
+      background.value.index = 0;
+      background.value.image = list[0]!;
     }
   };
 
-  /**
-   * Sets random background from available list
-   * Updates state and persists selection
-   */
-  const setRandomBackground = (): void => {
-    if (!backgroundList?.length) return;
+  const initBackground = async (): Promise<void> => {
+    if (animations.value.length > 0) return;
+    if (initPromise) return initPromise;
 
-    const randomIndex = Math.floor(Math.random() * backgroundList.length);
+    initPromise = (async () => {
+      isLoadingBackgrounds.value = true;
+      try {
+        const res = await getBackgrounds();
+        animations.value = res.data;
+        reconcileAnimations();
+      } catch {
+        console.error('Failed to get backgrounds from background api');
+        initPromise = null;
+      } finally {
+        isLoadingBackgrounds.value = false;
+      }
+    })();
 
-    backgroundMode.value = BackgroundMode.RANDOM;
-    background.value.index = randomIndex;
-    background.value.image = backgroundList[randomIndex]!;
+    return initPromise;
   };
 
-  /**
-   * Sets solid color background mode
-   * @param color - Hex color string (defaults to teal)
-   */
-  const setColorBackground = (color: string = '#008080'): void => {
+  const setRandomBackground = (type?: BackgroundType): void => {
+    const target =
+      type && type !== BackgroundType.COLOR
+        ? type
+        : isImageMode.value
+          ? BackgroundType.IMAGE
+          : BackgroundType.ANIMATION;
+
+    backgroundType.value = target;
+
+    if (target === BackgroundType.IMAGE) {
+      staticImageRandom.value = true;
+      const picked = pickRandomItem(staticImages.value, staticImage.value?.id);
+      if (picked) {
+        staticImage.value = picked.item;
+      }
+      return;
+    }
+
+    animationRandom.value = true;
+    const picked = pickRandomItem(animations.value, background.value.image?.id);
+    if (picked) {
+      background.value.index = picked.index;
+      background.value.image = picked.item;
+    }
+  };
+
+  const setBackgroundType = (type: BackgroundType): void => {
+    backgroundType.value = type;
+
+    if (type === BackgroundType.ANIMATION && !background.value.image && animations.value.length > 0) {
+      if (animationRandom.value) {
+        const picked = pickRandomItem(animations.value);
+        if (picked) {
+          background.value.index = picked.index;
+          background.value.image = picked.item;
+        }
+      } else {
+        background.value.index = 0;
+        background.value.image = animations.value[0]!;
+      }
+    }
+
+    if (type === BackgroundType.IMAGE && !staticImage.value && staticImages.value.length > 0) {
+      if (staticImageRandom.value) {
+        const picked = pickRandomItem(staticImages.value);
+        if (picked) {
+          staticImage.value = picked.item;
+        }
+      } else {
+        staticImage.value = staticImages.value[0]!;
+      }
+    }
+
+    if (type === BackgroundType.COLOR && !isValidHexColor(background.value.color)) {
+      background.value.color = DEFAULT_COLOR;
+    }
+  };
+
+  const selectBackground = (id: number): void => {
+    if (backgroundType.value === BackgroundType.IMAGE) {
+      const item = staticImages.value.find(bg => bg.id === id);
+      if (!item) return;
+      staticImageRandom.value = false;
+      staticImage.value = item;
+      return;
+    }
+
+    const index = animations.value.findIndex(bg => bg.id === id);
+    if (index < 0) return;
+
+    animationRandom.value = false;
+    background.value.index = index;
+    background.value.image = animations.value[index]!;
+    backgroundType.value = BackgroundType.ANIMATION;
+  };
+
+  const setColorBackground = (color: string = DEFAULT_COLOR): void => {
     background.value.color = color;
-    backgroundMode.value = BackgroundMode.COLOR;
+    backgroundType.value = BackgroundType.COLOR;
   };
 
-  /**
-   * Cycles through backgrounds in specified direction
-   * @param direction - 1 for next, -1 for previous
-   */
-  const nextBackground = (direction: number): void => {
-    if (!backgroundList?.length) return setColorBackground();
-
-    let newIndex = background.value.index + direction;
-
-    if (newIndex < 0) newIndex = backgroundList.length - 1;
-    else if (newIndex >= backgroundList.length) newIndex = 0;
-
-    background.value.index = newIndex;
-    backgroundMode.value = BackgroundMode.SINGLE;
-    background.value.image = backgroundList[newIndex]!;
+  const setWallpaperDisplay = (display: WallpaperDisplay): void => {
+    wallpaperDisplay.value = display;
   };
 
-  const loadRandomBackground = async (): Promise<void> => {
-    try {
-      const res = await getRandomBackground();
-      background.value.image = res.data;
-    } catch (error) {
-      console.error('Failed to load random background', error);
+  const stepBackground = (direction: -1 | 1): void => {
+    const list = activeList.value;
+    if (list.length === 0) return;
+
+    const currentId = activeImage.value?.id;
+    const currentIndex =
+      currentId !== undefined ? list.findIndex(bg => bg.id === currentId) : -1;
+    const nextIndex =
+      currentIndex < 0
+        ? direction > 0
+          ? 0
+          : list.length - 1
+        : (currentIndex + direction + list.length) % list.length;
+
+    const nextItem = list[nextIndex];
+    if (nextItem) {
+      selectBackground(nextItem.id);
     }
   };
 
   return {
     initBackground,
     background,
-    setRandomBackground,
-    setColorBackground,
-    nextBackground,
-    isRandomMode,
+    backgroundType,
+    animations,
+    staticImages,
+    activeList,
+    activeImage,
+    hasBackgroundImage,
+    isLoadingBackgrounds,
+    isAnimationMode,
+    isImageMode,
     isColorMode,
+    isRandomMode,
     backgroundImage,
     backgroundColor,
-    loadRandomBackground,
+    wallpaperDisplay,
+    activeWallpaperDisplay,
+    desktopBackgroundStyle,
+    setBackgroundType,
+    setWallpaperDisplay,
+    selectBackground,
+    stepBackground,
+    setRandomBackground,
+    setColorBackground,
   };
 }

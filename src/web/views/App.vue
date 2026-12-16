@@ -3,7 +3,7 @@
     class="app-desktop"
     :class="themeName"
     :data-theme="themeName"
-    :style="{ backgroundImage, backgroundColor }"
+    :style="desktopBackgroundStyle"
     @pointerdown.self="clearActiveWindow"
   >
     <router-view />
@@ -31,7 +31,7 @@
   useWindowKeyboard();
   const { themeName } = useAppSettings();
 
-  const { backgroundImage, backgroundColor, initBackground } = useBackgrounds();
+  const { desktopBackgroundStyle, initBackground } = useBackgrounds();
 
   // Automatically apply theme color to browser
   useThemeColor();

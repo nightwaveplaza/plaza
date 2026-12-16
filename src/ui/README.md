@@ -32,6 +32,7 @@ src/ui/
 | `UiIcon` | Icon `{ src, srcset? }` |
 | `UiIconResolver` | Function `name => UiIcon \| undefined` |
 | `UiSelectOption<T>` | Option for `WinSelect`: `{ value, label }` |
+| `UiListBoxOption<T>` | Option for `WinListBox`: `{ value, label, disabled? }` |
 | `WinTabItem`, `WinTabsContext` | Internal contract between `WinTabs` and `WinTab` (`WIN_TABS_KEY`) |
 
 ## Components
@@ -42,8 +43,10 @@ src/ui/
 | --- | --- | --- |
 | `WinButton` | Command button | `primary` (default button), `block`, `compact` (omit 75px min-width), `active`, `disabled`, `icon`, `type` |
 | `WinCheckbox` | Checkbox | `v-model` (boolean) |
+| `WinRadio` | Radio button | `v-model`, `value`, `name`, `disabled` |
 | `WinInput` | Single-line text input | `v-model`, `type`, `block`, `numeric`, `align`, `disabled`, `readonly`; exposes `focus()` |
 | `WinSelect` | Drop-down list | `v-model`, `options: UiSelectOption[]`, `id`, `disabled` |
+| `WinListBox` | Scrollable Win95 list box | `v-model`, `items: UiListBoxOption[]`, `id`, `ariaLabel`, `disabled`, `emptyText`; emits `select`; exposes `scrollToSelected()`, `focus()` |
 | `WinField` | Label + control (label above or to the left) | `label`, `forId`, `layout` (`vertical` / `horizontal`), `labelWidth`, `stackMobile`, `mnemonic` |
 
 ### Surfaces (`components/surfaces`)

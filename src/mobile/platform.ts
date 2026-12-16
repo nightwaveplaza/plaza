@@ -10,7 +10,13 @@ import { useAuth } from '@app/composables/useAuth.ts';
 import { initAppSocket } from '@app/services/initAppSocket.ts';
 import { addRequestInterceptor } from '@app/api/index.ts';
 import { authApi } from '@app/api/auth.api.ts';
-import { PlayerState, type UserLoginForm, type UserLoginResource, Win } from '@app/types';
+import {
+  BackgroundType,
+  PlayerState,
+  type UserLoginForm,
+  type UserLoginResource,
+  Win,
+} from '@app/types';
 import { Native } from '@mobile/bridge/native.ts';
 
 const hostVersion = ref('');
@@ -20,17 +26,24 @@ let bearerToken: string | null = null;
 const { state } = usePlayerPlayback();
 const { sleepTime } = useSleepTimer();
 const { theme, language, lowQuality } = useAppSettings();
-const { background, isColorMode } = useBackgrounds();
+const { background, activeImage, backgroundType, isAnimationMode } = useBackgrounds();
 
 export function syncBackgroundNative(): void {
-  if (!isColorMode.value && !background.value.image) {
+  const image = activeImage.value;
+  if (backgroundType.value === BackgroundType.ANIMATION && !image) {
+    return;
+  }
+
+  // Static pictures render in the webview layer so tiling and transparent patterns work
+  if (!isAnimationMode.value || !image) {
+    Native.setBackground('solid');
     return;
   }
 
   if (typeof AndroidInterface !== 'undefined') {
-    Native.setBackground(isColorMode.value ? 'solid' : background.value.image!.src);
+    Native.setBackground(image.src);
   } else {
-    Native.setBackground(isColorMode.value ? 'solid' : background.value.image!.video_src);
+    Native.setBackground(image.video_src || image.src);
   }
 }
 
@@ -143,7 +156,7 @@ export default definePlatform({
       }
     });
 
-    watch([() => background.value.color, () => background.value.image, isColorMode], () => {
+    watch([() => background.value.color, activeImage, backgroundType], () => {
       syncBackgroundNative();
     });
 

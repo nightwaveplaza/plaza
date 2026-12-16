@@ -51,26 +51,19 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, type CSSProperties } from 'vue';
+  import { computed } from 'vue';
+  import { WallpaperDisplay } from '@app/types';
+  import { buildBackgroundStyle } from '@app/utils/helpers.ts';
 
   const props = defineProps<{
     imageUrl?: string;
     color?: string;
-    isColorMode: boolean;
+    display?: WallpaperDisplay;
   }>();
 
-  const screenStyle = computed<CSSProperties>(() => {
-    const bgColor = props.color || '#008080';
-    if (!props.isColorMode && props.imageUrl) {
-      return {
-        backgroundColor: bgColor,
-        backgroundImage: `url('${props.imageUrl}')`,
-      };
-    }
-    return {
-      backgroundColor: bgColor,
-    };
-  });
+  const screenStyle = computed(() =>
+    buildBackgroundStyle(props.color, props.imageUrl, props.display),
+  );
 </script>
 
 <style lang="scss">

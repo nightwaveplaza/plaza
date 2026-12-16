@@ -1,0 +1,73 @@
+@import "../mixins";
+
+.win-listbox {
+  @include font;
+  @include d3-content;
+
+  position: relative;
+  width: 100%;
+  padding: 2px;
+  box-sizing: border-box;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+
+  .simplebar-content {
+    padding: 0 !important;
+  }
+
+  [data-simplebar].simplebar-scrollable-y .simplebar-content {
+    padding-right: 16px !important;
+  }
+
+  &__items {
+    min-width: 0;
+  }
+
+  &__option {
+    display: block;
+    padding: 2px 6px;
+    line-height: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    color: var(--color);
+
+    &.is-selected {
+      background-color: var(--bg-selected);
+      color: var(--color-selected);
+    }
+
+    &.is-disabled {
+      cursor: default;
+      color: var(--color-disabled);
+      text-shadow: 1px 1px 0 var(--color-disabled-shadow);
+    }
+  }
+
+  &:focus-visible .win-listbox__option.is-selected {
+    outline: 1px dotted var(--color-selected);
+    outline-offset: -1px;
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: var(--win-space-sm) var(--win-space-md);
+    text-align: center;
+    color: var(--color-disabled);
+    text-shadow: 1px 1px 0 var(--color-disabled-shadow);
+  }
+
+  &--disabled {
+    background-color: var(--button-bg);
+
+    .win-listbox__option {
+      cursor: default;
+    }
+  }
+}

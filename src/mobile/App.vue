@@ -2,7 +2,7 @@
   <div
     :class="themeName"
     :data-theme="themeName"
-    :style="{ backgroundColor: isColorMode ? backgroundColor : 'transparent' }"
+    :style="desktopStyle"
     class="app-desktop"
     @pointerdown.self="clearActiveWindow"
   >
@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, watch } from 'vue';
+  import { computed, onMounted, watch } from 'vue';
   import { Native } from '@mobile/bridge/native';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowKeyboard } from '@app/composables/useWindowKeyboard.ts';
@@ -33,7 +33,14 @@
   const { openWindow, openedWindows, closeWindow, clearActiveWindow } = useWindows();
   useWindowKeyboard();
   const { themeName } = useAppSettings();
-  const { backgroundColor, isColorMode, initBackground } = useBackgrounds();
+  const { desktopBackgroundStyle, hasBackgroundImage, isAnimationMode, initBackground } =
+    useBackgrounds();
+
+  const desktopStyle = computed(() =>
+    isAnimationMode.value && hasBackgroundImage.value
+      ? { backgroundColor: 'transparent' }
+      : desktopBackgroundStyle.value,
+  );
   const { openNewsIfUpdated } = useNewsPopup();
   const { auth } = usePlatform();
 

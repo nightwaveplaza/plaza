@@ -1,7 +1,12 @@
-export enum BackgroundMode {
-  RANDOM,
-  SINGLE,
-  COLOR,
+export enum BackgroundType {
+  ANIMATION = 'animation',
+  IMAGE = 'image',
+  COLOR = 'color',
+}
+
+export enum WallpaperDisplay {
+  TILE = 'tile',
+  STRETCH = 'stretch',
 }
 
 export enum PlayerState {

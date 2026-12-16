@@ -52,12 +52,11 @@
   import { computed, nextTick, onMounted, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { UiListBoxOption } from '@ui/types.ts';
-  import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import _flags from '@locales/_flags.ts';
   import _locales from '@locales/_locales.ts';
 
   const { t, te } = useI18n();
-  const { language } = useAppSettings();
+  const language = defineModel<string>({ required: true });
   const listBox = ref<{ scrollToSelected: () => void } | null>(null);
 
   const languageOptions = computed<UiListBoxOption<string>[]>(() =>

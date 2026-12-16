@@ -10,7 +10,7 @@ enum PrefKeys {
   USE_HLS = 'use_hls',
 }
 
-function getDefaultLocale() {
+function getDefaultLocale(): string {
   const userLocale = window.navigator.language.toLowerCase();
 
   const localeAliases: Record<string, string> = {
@@ -21,8 +21,9 @@ function getDefaultLocale() {
     'zh-sg': 'zh-CN',
   };
 
-  if (userLocale in localeAliases) {
-    return localeAliases[userLocale];
+  const alias = localeAliases[userLocale];
+  if (alias) {
+    return alias;
   }
 
   const availableLocales = Object.keys(_locales);

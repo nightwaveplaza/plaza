@@ -7,6 +7,7 @@ export interface BackgroundImage {
   source: string;
   source_link: string;
   src: string;
+  src_sm: string;
   video_src?: string;
 }
 

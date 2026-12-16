@@ -1,8 +1,8 @@
 <template>
   <win-stack gap="md" class="settings-bg-tab">
     <SettingsCrtMonitor
-      :image-url="activeImage?.src"
-      :color="background.color"
+      :image-url="activeImage?.src_sm || activeImage?.src"
+      :color="backgroundColor"
       :display="activeWallpaperDisplay"
     />
 
@@ -183,8 +183,12 @@
   import { useI18n } from 'vue-i18n';
   import type { UiSelectOption } from '@ui/types.ts';
   import SettingsCrtMonitor from '@app/components/settings/SettingsCrtMonitor.vue';
-  import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
+  import type { BackgroundController } from '@app/composables/useBackgrounds.ts';
   import { BackgroundType, type BackgroundImage, WallpaperDisplay } from '@app/types';
+
+  const props = defineProps<{
+    background: BackgroundController;
+  }>();
 
   const RANDOM_OPTION = 'random';
   const DEFAULT_COLOR = '#008080';
@@ -215,7 +219,7 @@
 
   const { t } = useI18n();
   const {
-    background,
+    backgroundColor,
     backgroundType,
     wallpaperDisplay,
     activeList,
@@ -232,7 +236,7 @@
     stepBackground,
     setRandomBackground,
     setColorBackground,
-  } = useBackgrounds();
+  } = props.background;
 
   const nativeColorInput = ref<HTMLInputElement | null>(null);
 
@@ -245,7 +249,7 @@
     return null;
   }
 
-  const normalizedColor = computed(() => normalizeHex(background.value.color) ?? DEFAULT_COLOR);
+  const normalizedColor = computed(() => normalizeHex(backgroundColor.value) ?? DEFAULT_COLOR);
 
   const normalizedHex6 = computed(() => {
     const hex = normalizedColor.value;
@@ -259,20 +263,17 @@
 
   watch(colorDraft, value => {
     const valid = normalizeHex(value);
-    if (valid && valid !== background.value.color.toLowerCase()) {
+    if (valid && valid !== backgroundColor.value.toLowerCase()) {
       setColorBackground(valid);
     }
   });
 
-  watch(
-    () => background.value.color,
-    value => {
-      const valid = normalizeHex(value);
-      if (valid && valid !== colorDraft.value.toLowerCase()) {
-        colorDraft.value = valid;
-      }
-    },
-  );
+  watch(backgroundColor, value => {
+    const valid = normalizeHex(value);
+    if (valid && valid !== colorDraft.value.toLowerCase()) {
+      colorDraft.value = valid;
+    }
+  });
 
   function syncColorDraft(): void {
     colorDraft.value = normalizedColor.value;

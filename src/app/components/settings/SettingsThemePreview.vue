@@ -1,44 +1,46 @@
 <template>
-  <div class="theme-preview" :style="desktopStyle" aria-hidden="true">
-    <div class="theme-preview__win theme-preview__win--inactive">
-      <div class="theme-preview__header theme-preview__header--inactive">
-        <span class="theme-preview__title">Inactive Window</span>
-        <span class="theme-preview__btns">
-          <span class="theme-preview__btn theme-preview__btn--close" />
-        </span>
-      </div>
-    </div>
-
-    <div class="theme-preview__win theme-preview__win--active">
-      <div class="theme-preview__header">
-        <span class="theme-preview__title">Active Window</span>
-        <span class="theme-preview__btns">
-          <span class="theme-preview__btn theme-preview__btn--min" />
-          <span class="theme-preview__btn theme-preview__btn--max" />
-          <span class="theme-preview__btn theme-preview__btn--close" />
-        </span>
+  <div class="theme-preview" aria-hidden="true">
+    <div class="theme-preview__canvas" :data-theme="themeName" :style="desktopStyle">
+      <div class="theme-preview__win theme-preview__win--inactive">
+        <div class="theme-preview__header theme-preview__header--inactive">
+          <span class="theme-preview__title">Inactive Window</span>
+          <span class="theme-preview__btns">
+            <span class="theme-preview__btn theme-preview__btn--close" />
+          </span>
+        </div>
       </div>
 
-      <div class="theme-preview__menu">
-        <span>Normal</span>
-        <span class="theme-preview__menu--disabled">Disabled</span>
-        <span class="theme-preview__menu--selected">Selected</span>
+      <div class="theme-preview__win theme-preview__win--active">
+        <div class="theme-preview__header">
+          <span class="theme-preview__title">Active Window</span>
+          <span class="theme-preview__btns">
+            <span class="theme-preview__btn theme-preview__btn--min" />
+            <span class="theme-preview__btn theme-preview__btn--max" />
+            <span class="theme-preview__btn theme-preview__btn--close" />
+          </span>
+        </div>
+
+        <div class="theme-preview__menu">
+          <span>Normal</span>
+          <span class="theme-preview__menu--disabled">Disabled</span>
+          <span class="theme-preview__menu--selected">Selected</span>
+        </div>
+
+        <div class="theme-preview__client">Window Text</div>
       </div>
 
-      <div class="theme-preview__client">Window Text</div>
-    </div>
+      <div class="theme-preview__win theme-preview__msgbox">
+        <div class="theme-preview__header">
+          <span class="theme-preview__title">Message Box</span>
+          <span class="theme-preview__btns">
+            <span class="theme-preview__btn theme-preview__btn--close" />
+          </span>
+        </div>
 
-    <div class="theme-preview__win theme-preview__msgbox">
-      <div class="theme-preview__header">
-        <span class="theme-preview__title">Message Box</span>
-        <span class="theme-preview__btns">
-          <span class="theme-preview__btn theme-preview__btn--close" />
-        </span>
-      </div>
-
-      <div class="theme-preview__msgbox-body">
-        <div class="theme-preview__msgbox-text">Message Text</div>
-        <div class="theme-preview__ok">OK</div>
+        <div class="theme-preview__msgbox-body">
+          <div class="theme-preview__msgbox-text">Message Text</div>
+          <div class="theme-preview__ok">OK</div>
+        </div>
       </div>
     </div>
   </div>
@@ -50,10 +52,13 @@
   import { buildBackgroundStyle } from '@app/utils/helpers.ts';
 
   const props = defineProps<{
+    theme?: string;
     desktopColor?: string;
     desktopImage?: string;
     desktopDisplay?: WallpaperDisplay;
   }>();
+
+  const themeName = computed(() => (props.theme ? `theme-${props.theme}` : undefined));
 
   const desktopStyle = computed(() =>
     buildBackgroundStyle(props.desktopColor, props.desktopImage, props.desktopDisplay),
@@ -66,15 +71,21 @@
   .theme-preview {
     @include d3-content;
 
-    position: relative;
     height: 136px;
     padding: 2px;
     overflow: hidden;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     pointer-events: none;
     user-select: none;
+
+    &__canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
 
     &__win {
       @include d3-window;

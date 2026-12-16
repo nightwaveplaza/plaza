@@ -1,4 +1,5 @@
-:root {
+:root,
+div[data-theme] {
   // text colors
   --color: #000000;
   --color-disabled: #808080;

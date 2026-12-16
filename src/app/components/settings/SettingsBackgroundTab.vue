@@ -1,7 +1,7 @@
 <template>
   <win-stack gap="md" class="settings-bg-tab">
     <SettingsCrtMonitor
-      :image-url="background.previewImageUrl.value"
+      :image-url="active ? background.previewImageUrl.value : undefined"
       :color="background.backgroundColor.value"
       :display="background.activeWallpaperDisplay.value"
     />
@@ -161,9 +161,15 @@
   import type { BackgroundDraft } from '@app/composables/useBackgrounds.ts';
   import { BackgroundType, type BackgroundImage, WallpaperDisplay } from '@app/types';
 
-  const props = defineProps<{
-    background: BackgroundDraft;
-  }>();
+  const props = withDefaults(
+    defineProps<{
+      background: BackgroundDraft;
+      active?: boolean;
+    }>(),
+    {
+      active: true,
+    },
+  );
 
   const RANDOM_OPTION = 'random';
 

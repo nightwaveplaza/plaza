@@ -1,66 +1,33 @@
 <template>
   <win-window-body>
     <form class="win-stack win-gap--md" @submit.prevent="onOk">
-      <win-tabs equal-height>
-        <!-- Background Tab -->
+      <win-tabs v-model="activeTab" equal-height>
         <win-tab name="background" :label="t('win.settings.tab_background')">
-          <SettingsBackgroundTab :background="bgDraft" />
+          <SettingsBackgroundTab :background="bgDraft" :active="activeTab === 'background'" />
         </win-tab>
 
-        <!-- Appearance Tab -->
         <win-tab name="appearance" :label="t('win.settings.tab_appearance')">
-          <win-stack gap="md">
-            <SettingsThemePreview
-              :theme="draftTheme"
-              :desktop-color="bgDraft.backgroundColor.value"
-              :desktop-image="bgDraft.previewImageUrl.value"
-              :desktop-display="bgDraft.activeWallpaperDisplay.value"
-            />
-
-            <win-group-box :title="t('win.settings.appearance')">
-              <win-row gap="sm" align="end">
-                <win-field
-                  :label="`${t('win.settings.theme')}:`"
-                  for-id="theme-select"
-                  class="theme-field"
-                >
-                  <win-select id="theme-select" v-model="draftTheme" :options="themeOptions" />
-                </win-field>
-                <win-field
-                  :label="`${t('win.settings.taskbar')}:`"
-                  for-id="taskbar-select"
-                  class="win-flex-grow"
-                >
-                  <win-select
-                    id="taskbar-select"
-                    v-model="draftTaskbarPosition"
-                    :options="taskbarPositions"
-                  />
-                </win-field>
-              </win-row>
-            </win-group-box>
-          </win-stack>
+          <SettingsAppearanceTab
+            v-model:theme="draft.theme"
+            v-model:taskbar-position="draft.taskbarPosition"
+            :desktop-color="bgDraft.backgroundColor.value"
+            :desktop-image="
+              activeTab === 'appearance' ? bgDraft.previewImageUrl.value : undefined
+            "
+            :desktop-display="bgDraft.activeWallpaperDisplay.value"
+          />
         </win-tab>
 
-        <!-- Audio Tab -->
         <win-tab name="audio" :label="t('win.settings.tab_audio')">
-          <win-group-box :title="t('win.settings.audio_quality')">
-            <win-stack gap="sm">
-              <win-checkbox v-model="draftLowQuality">
-                {{ t('win.settings.low_quality') }}
-              </win-checkbox>
-              <win-checkbox v-if="features.hls" v-model="draftUseHls">HLS</win-checkbox>
-            </win-stack>
-          </win-group-box>
+          <SettingsAudioTab v-model:low-quality="draft.lowQuality" v-model:use-hls="draft.useHls" />
         </win-tab>
 
-        <!-- Language Tab -->
         <win-tab
           name="language"
           :label="t('win.settings.tab_language')"
           @activate="languageTab?.onActivate()"
         >
-          <SettingsLanguageTab ref="languageTab" v-model="draftLanguage" />
+          <SettingsLanguageTab ref="languageTab" v-model="draft.language" />
         </win-tab>
       </win-tabs>
 
@@ -80,68 +47,78 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue';
+  import { computed, reactive, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import type { UiSelectOption } from '@ui/types.ts';
+  import SettingsAppearanceTab from '@app/components/settings/SettingsAppearanceTab.vue';
+  import SettingsAudioTab from '@app/components/settings/SettingsAudioTab.vue';
   import SettingsBackgroundTab from '@app/components/settings/SettingsBackgroundTab.vue';
   import SettingsLanguageTab from '@app/components/settings/SettingsLanguageTab.vue';
-  import SettingsThemePreview from '@app/components/settings/SettingsThemePreview.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
-  import { useAppSettings, type TaskbarPosition } from '@app/composables/useAppSettings.ts';
+  import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgroundDraft } from '@app/composables/useBackgrounds.ts';
-  import { usePlatform } from '@app/platform/index.ts';
-  import { Win } from '@app/types';
-  import { THEMES, type ThemeId } from '@app/utils/themes.ts';
+  import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
+  import { PlayerState, Win } from '@app/types';
 
   const { t } = useI18n();
   const { closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
-  const { features } = usePlatform();
   const { theme, taskbarPosition, useHls, lowQuality, language } = useAppSettings();
+  const { state: playerState } = usePlayerPlayback();
   const bgDraft = useBackgroundDraft();
+
+  const activeTab = ref<string | null>('background');
   const languageTab = ref<InstanceType<typeof SettingsLanguageTab> | null>(null);
 
-  const draftTheme = ref(theme.value);
-  const draftTaskbarPosition = ref(taskbarPosition.value);
-  const draftLowQuality = ref(lowQuality.value);
-  const draftUseHls = ref(useHls.value);
-  const draftLanguage = ref(language.value);
+  function getSettingsSnapshot() {
+    return {
+      theme: theme.value,
+      taskbarPosition: taskbarPosition.value,
+      lowQuality: lowQuality.value,
+      useHls: useHls.value,
+      language: language.value,
+    };
+  }
+
+  const committed = ref(getSettingsSnapshot());
+  const draft = reactive(getSettingsSnapshot());
 
   const isDirty = computed(
     () =>
       bgDraft.isDirty.value ||
-      draftTheme.value !== theme.value ||
-      draftTaskbarPosition.value !== taskbarPosition.value ||
-      draftLowQuality.value !== lowQuality.value ||
-      draftUseHls.value !== useHls.value ||
-      draftLanguage.value !== language.value,
+      draft.theme !== committed.value.theme ||
+      draft.taskbarPosition !== committed.value.taskbarPosition ||
+      draft.lowQuality !== committed.value.lowQuality ||
+      draft.useHls !== committed.value.useHls ||
+      draft.language !== committed.value.language,
   );
-
-  const themeOptions: UiSelectOption<ThemeId>[] = THEMES.map(({ id, label }) => ({
-    value: id,
-    label,
-  }));
-
-  const taskbarPositions = computed<UiSelectOption<TaskbarPosition>[]>(() => [
-    { value: 'bottom', label: t('win.settings.bottom') },
-    { value: 'top', label: t('win.settings.top') },
-  ]);
 
   function applyChanges(): void {
     const audioChanged =
-      draftLowQuality.value !== lowQuality.value || draftUseHls.value !== useHls.value;
+      draft.lowQuality !== committed.value.lowQuality || draft.useHls !== committed.value.useHls;
 
     if (bgDraft.isDirty.value) {
       bgDraft.commit();
     }
-    theme.value = draftTheme.value;
-    taskbarPosition.value = draftTaskbarPosition.value;
-    lowQuality.value = draftLowQuality.value;
-    useHls.value = draftUseHls.value;
-    language.value = draftLanguage.value;
+    if (draft.theme !== committed.value.theme) {
+      theme.value = draft.theme;
+    }
+    if (draft.taskbarPosition !== committed.value.taskbarPosition) {
+      taskbarPosition.value = draft.taskbarPosition;
+    }
+    if (draft.lowQuality !== committed.value.lowQuality) {
+      lowQuality.value = draft.lowQuality;
+    }
+    if (draft.useHls !== committed.value.useHls) {
+      useHls.value = draft.useHls;
+    }
+    if (draft.language !== committed.value.language) {
+      language.value = draft.language;
+    }
 
-    if (audioChanged) {
+    committed.value = { ...draft };
+
+    if (audioChanged && playerState.value !== PlayerState.IDLE) {
       showAlert(t('win.settings.quality_changed'), t('messages.saved'), 'info');
     }
   }
@@ -162,12 +139,3 @@
     closeWindow(Win.SETTINGS);
   }
 </script>
-
-<style lang="scss">
-  #window-settings {
-    .theme-field {
-      flex: 1.4 1 0;
-      min-width: 0;
-    }
-  }
-</style>

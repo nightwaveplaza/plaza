@@ -29,7 +29,7 @@ export function createPlazaApp(rootComponent: Component, platform: Plugin): App 
         i18n.global.locale.value = value as typeof i18n.global.locale.value;
       }
     },
-    { immediate: true },
+    { immediate: true, flush: 'sync' },
   );
 
   const app = createApp({

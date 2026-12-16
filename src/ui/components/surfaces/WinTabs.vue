@@ -33,7 +33,7 @@
   );
 
   const tabs = ref<WinTabItem[]>([]);
-  const activeTab = ref<string | null>(null);
+  const activeTab = defineModel<string | null>({ default: null });
   const equalHeight = computed(() => props.equalHeight);
 
   function registerTab(tab: WinTabItem): void {

@@ -81,6 +81,7 @@
 
       position: absolute;
       padding: 3px;
+      image-rendering: auto;
     }
 
     &__win--inactive {

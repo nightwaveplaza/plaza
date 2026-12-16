@@ -60,12 +60,6 @@ export const registry: Record<Win, WindowConfig> = {
     icon: 'gears',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
-  [Win.SETTINGS_LANGUAGE]: {
-    titleKey: 'win.settings_language.title',
-    width: 280,
-    icon: 'world',
-    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
-  },
   [Win.SONG]: {
     titleKey: 'win.song.title',
     width: 360,

@@ -30,6 +30,10 @@
     label: string;
   }>();
 
+  const emit = defineEmits<{
+    activate: [];
+  }>();
+
   const tabs = inject(WIN_TABS_KEY);
   const isActive = computed(() => tabs?.activeTab.value === props.name);
   const equalHeight = computed(() => tabs?.equalHeight.value ?? false);
@@ -40,6 +44,12 @@
       tabs?.updateTabLabel(props.name, label);
     },
   );
+
+  watch(isActive, active => {
+    if (active) {
+      emit('activate');
+    }
+  });
 
   onMounted(() => {
     tabs?.registerTab({ name: props.name, label: props.label });

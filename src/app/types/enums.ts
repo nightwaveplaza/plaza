@@ -31,7 +31,6 @@ export enum Win {
   PLAYER_TIMER = 'player-timer',
   RATINGS = 'ratings',
   SETTINGS = 'settings',
-  SETTINGS_LANGUAGE = 'settings-language',
   SONG = 'song',
   SUPPORT = 'support',
   USER = 'user',

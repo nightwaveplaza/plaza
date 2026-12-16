@@ -107,13 +107,28 @@
 
       > .win-tabs__panel {
         flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+
+        > .win-tabs__body {
+          flex: 1 1 auto;
+          display: flex;
+          flex-direction: column;
+        }
       }
     }
   }
 
   &__pane--hidden {
     visibility: hidden;
+    opacity: 0;
     pointer-events: none;
+
+    // Prevent descendants with explicit visibility or pointer-events (e.g. SimpleBar tracks) from leaking through
+    * {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
   }
 
   &__panel {

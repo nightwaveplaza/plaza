@@ -45,12 +45,18 @@
           </win-stack>
         </win-group-box>
       </win-tab>
+
+      <!-- Language Tab -->
+      <win-tab
+        name="language"
+        :label="t('win.settings.tab_language')"
+        @activate="languageTab?.onActivate()"
+      >
+        <SettingsLanguageTab ref="languageTab" />
+      </win-tab>
     </win-tabs>
 
-    <win-actions align="between">
-      <win-button icon="world" @click="openLanguageSettings">
-        {{ t('win.settings.language') }}
-      </win-button>
+    <win-actions align="end">
       <win-button primary @click="closeWindow(Win.SETTINGS)">
         {{ t('buttons.close') }}
       </win-button>
@@ -59,10 +65,11 @@
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue';
+  import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { UiSelectOption } from '@ui/types.ts';
   import SettingsBackgroundTab from '@app/components/settings/SettingsBackgroundTab.vue';
+  import SettingsLanguageTab from '@app/components/settings/SettingsLanguageTab.vue';
   import SettingsThemePreview from '@app/components/settings/SettingsThemePreview.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
@@ -72,11 +79,12 @@
   import { Win } from '@app/types';
 
   const { t } = useI18n();
-  const { openWindow, closeWindow } = useWindows();
+  const { closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
   const { features } = usePlatform();
   const { theme, taskbarPosition, useHls, lowQuality } = useAppSettings();
   const { background, activeImage, activeWallpaperDisplay } = useBackgrounds();
+  const languageTab = ref<InstanceType<typeof SettingsLanguageTab> | null>(null);
 
   const themeOptions: UiSelectOption<string>[] = [
     { value: 'desert', label: 'Desert' },
@@ -95,11 +103,6 @@
     { value: 'bottom', label: t('win.settings.bottom') },
     { value: 'top', label: t('win.settings.top') },
   ]);
-
-  function openLanguageSettings(): void {
-    openWindow(Win.SETTINGS_LANGUAGE);
-    closeWindow(Win.SETTINGS);
-  }
 
   function qualityChanged(): void {
     showAlert(t('win.settings.quality_changed'), t('messages.saved'), 'info');

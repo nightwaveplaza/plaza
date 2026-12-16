@@ -13,6 +13,7 @@
       "tab_background": "Background",
       "tab_appearance": "Appearance",
       "tab_audio": "Audio",
+      "tab_language": "Language",
       "btn_random": "Random",
       "application": "Application Settings",
       "bottom": "Bottom",
@@ -24,7 +25,6 @@
       "theme": "Theme",
       "title": "Application Settings",
       "top": "Top",
-      "language": "Change Language",
       "audio_quality": "Audio Quality",
       "low_quality": "Low Quality",
       "bg_notice": "Background images are sourced from the Internet. Know the author? {link}",
@@ -84,7 +84,6 @@
     },
     "settings_language": {
       "select": "Select Language",
-      "title": "Language Selection",
       "want_to_help": "Want to help translate Nightwave Plaza?",
       "crowdin_project": "Join our Crowdin project!",
       "translation_author_name": "mr. plaza",

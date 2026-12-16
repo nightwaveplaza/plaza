@@ -17,11 +17,7 @@ interface JSONValue {
   [key: string]: string | JSONValue;
 }
 
-interface LocaleArray {
-  [key: string]: JSONValue;
-}
-
-export default {
+const locales = {
   'ca-ES': ca_ES,
   'de-DE': de_DE,
   'en-US': en_US,
@@ -36,4 +32,8 @@ export default {
   'uk-UA': uk_UA,
   'zh-CN': zh_CN,
   'zh-TW': zh_TW,
-} as LocaleArray;
+};
+
+export type LocaleCode = keyof typeof locales;
+
+export default locales as Record<LocaleCode, JSONValue>;

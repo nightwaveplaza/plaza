@@ -47,7 +47,7 @@
   import { computed, ref, watch } from 'vue';
   import { expandHex6, normalizeHex } from '@app/utils/color.ts';
 
-  // 16 VGA colors + 4 Windows 95/98 standard system colors
+  // 16 VGA colors + 4 Windows 95/98 standard system colors + 7 pastel shades
   const palette = [
     '#ffffff',
     '#000000',
@@ -69,6 +69,13 @@
     '#a6caf0',
     '#c0dcc0',
     '#a0a0a4',
+    '#f2b8c6',
+    '#f6cbb0',
+    '#f3e6a8',
+    '#a8e0d8',
+    '#b8c4f2',
+    '#d4bcf0',
+    '#ecc0e2',
   ];
 
   const model = defineModel<string>({ required: true });
@@ -121,28 +128,26 @@
   .palette {
     .palette-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 20px));
+      grid-template-columns: repeat(9, minmax(0, 20px));
       gap: var(--win-space-xs);
+    }
 
-      @media (max-width: 460px) {
-        grid-template-columns: repeat(10, 20px);
-      }
+    .color,
+    .palette-preview {
+      @include d3-content;
 
-      @media (max-width: 360px) {
-        grid-template-columns: repeat(8, 20px);
-      }
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      line-height: 0;
+      cursor: pointer;
     }
 
     .color {
-      @include d3-content;
-
       width: 100%;
       max-width: 20px;
       height: auto;
       aspect-ratio: 1;
-      padding: 0;
-      line-height: 0;
-      cursor: pointer;
 
       &.is-selected {
         outline: 1px dotted var(--color);
@@ -155,17 +160,16 @@
     }
 
     .palette-preview {
-      @include d3-content;
-
-      width: 21px;
-      height: 21px;
-      padding: 0;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
-      cursor: pointer;
     }
 
     .palette-input {
       width: 72px;
+      height: 18px;
+      line-height: 14px;
+      padding: 2px 4px;
     }
 
     .palette-native-input {

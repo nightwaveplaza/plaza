@@ -143,7 +143,9 @@
                 </a>
                 <span v-else>{{ activeImage.author }}</span>
               </template>
-              <a v-else href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
+              <a v-else href="mailto:mail@plaza.one" class="bg-info__let-us-know">{{
+                t('win.settings.let_us_know')
+              }}</a>
             </div>
           </win-memo>
         </win-stack>
@@ -298,7 +300,7 @@
       min-width: 0;
 
       > .win-group-box__body {
-        min-height: 136px;
+        min-height: 122px;
 
         @media (max-width: 460px) {
           min-height: 0;
@@ -325,6 +327,10 @@
       & + .bg-info__row {
         margin-top: 2px;
       }
+    }
+
+    .bg-info__let-us-know {
+      font-style: italic;
     }
   }
 </style>

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'vue';
 import { WallpaperDisplay } from '@app/types';
+import { DEFAULT_BACKGROUND_COLOR } from '@app/utils/color.ts';
 
 export function useNumberOnly(e: KeyboardEvent): void {
   if (e.key.length === 1 && isNaN(Number(e.key))) {
@@ -13,7 +14,7 @@ export function buildBackgroundStyle(
   display?: WallpaperDisplay,
 ): CSSProperties {
   const style: CSSProperties = {
-    backgroundColor: color || '#008080',
+    backgroundColor: color || DEFAULT_BACKGROUND_COLOR,
   };
 
   if (!imageUrl) {
@@ -32,6 +33,10 @@ export function buildBackgroundStyle(
     style.backgroundSize = 'cover';
     style.backgroundPosition = 'center center';
     style.imageRendering = 'pixelated';
+  } else {
+    style.backgroundRepeat = 'no-repeat';
+    style.backgroundSize = 'cover';
+    style.backgroundPosition = 'center center';
   }
 
   return style;

@@ -81,9 +81,6 @@
       top: 17px;
       width: 152px;
       height: 112px;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
     }
 
     &__frame {

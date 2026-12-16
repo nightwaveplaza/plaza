@@ -13,7 +13,7 @@
             <SettingsThemePreview
               :theme="draftTheme"
               :desktop-color="bgDraft.backgroundColor.value"
-              :desktop-image="bgDraft.activeImage.value?.src_sm || bgDraft.activeImage.value?.src"
+              :desktop-image="bgDraft.previewImageUrl.value"
               :desktop-display="bgDraft.activeWallpaperDisplay.value"
             />
 

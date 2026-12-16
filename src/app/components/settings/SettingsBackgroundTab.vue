@@ -1,7 +1,7 @@
 <template>
   <win-stack gap="md" class="settings-bg-tab">
     <SettingsCrtMonitor
-      :image-url="activeImage?.src_sm || activeImage?.src"
+      :image-url="previewImageUrl"
       :color="backgroundColor"
       :display="activeWallpaperDisplay"
     />
@@ -153,7 +153,7 @@
             </win-row>
           </win-row>
 
-          <div v-if="hasImageCredits && activeImage" class="bg-info is-selectable">
+          <win-memo v-if="hasImageCredits && activeImage" class="bg-info">
             <div class="bg-info__row">
               <b>{{ t('win.settings.source') }}: </b>
               <a v-if="activeImage.source_link" :href="activeImage.source_link" target="_blank">
@@ -171,7 +171,7 @@
               </template>
               <a v-else href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
             </div>
-          </div>
+          </win-memo>
         </win-stack>
       </win-group-box>
     </div>
@@ -183,15 +183,15 @@
   import { useI18n } from 'vue-i18n';
   import type { UiSelectOption } from '@ui/types.ts';
   import SettingsCrtMonitor from '@app/components/settings/SettingsCrtMonitor.vue';
-  import type { BackgroundController } from '@app/composables/useBackgrounds.ts';
+  import type { BackgroundDraft } from '@app/composables/useBackgrounds.ts';
   import { BackgroundType, type BackgroundImage, WallpaperDisplay } from '@app/types';
+  import { DEFAULT_BACKGROUND_COLOR, normalizeHex } from '@app/utils/color.ts';
 
   const props = defineProps<{
-    background: BackgroundController;
+    background: BackgroundDraft;
   }>();
 
   const RANDOM_OPTION = 'random';
-  const DEFAULT_COLOR = '#008080';
 
   // 16 VGA colors + 4 Windows 95/98 standard system colors
   const palette = [
@@ -224,6 +224,7 @@
     wallpaperDisplay,
     activeList,
     activeImage,
+    previewImageUrl,
     activeWallpaperDisplay,
     isLoadingBackgrounds,
     isAnimationMode,
@@ -240,16 +241,9 @@
 
   const nativeColorInput = ref<HTMLInputElement | null>(null);
 
-  function normalizeHex(raw: string): string | null {
-    const trimmed = raw.trim();
-    const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`;
-    if (/^#[0-9a-f]{3}$/i.test(withHash) || /^#[0-9a-f]{6}$/i.test(withHash)) {
-      return withHash.toLowerCase();
-    }
-    return null;
-  }
-
-  const normalizedColor = computed(() => normalizeHex(backgroundColor.value) ?? DEFAULT_COLOR);
+  const normalizedColor = computed(
+    () => normalizeHex(backgroundColor.value) ?? DEFAULT_BACKGROUND_COLOR,
+  );
 
   const normalizedHex6 = computed(() => {
     const hex = normalizedColor.value;
@@ -310,18 +304,19 @@
         },
       ];
     }
-    return [
-      { value: RANDOM_OPTION, label: t('win.settings.bg_random') },
-      ...activeList.value.map(bg => ({
-        value: String(bg.id),
-        label: formatBackgroundLabel(bg),
-      })),
-    ];
+    const options = activeList.value.map(bg => ({
+      value: String(bg.id),
+      label: formatBackgroundLabel(bg),
+    }));
+
+    return isImageMode.value
+      ? [{ value: RANDOM_OPTION, label: t('win.settings.bg_random') }, ...options]
+      : options;
   });
 
   const selectedOptionValue = computed<string>(() => {
     if (activeList.value.length === 0) return '';
-    if (isRandomMode.value) return RANDOM_OPTION;
+    if (isImageMode.value && isRandomMode.value) return RANDOM_OPTION;
     return activeImage.value ? String(activeImage.value.id) : '';
   });
 
@@ -416,7 +411,7 @@
       min-width: 0;
 
       > .win-group-box__body {
-        min-height: 118px;
+        min-height: 136px;
 
         @media (max-width: 460px) {
           min-height: 0;

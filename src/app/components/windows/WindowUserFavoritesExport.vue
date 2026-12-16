@@ -28,8 +28,8 @@
       </win-stack>
     </win-panel>
 
-    <win-actions align="center">
-      <win-button @click="closeWindow(Win.USER_FAVORITES_EXPORT)">
+    <win-actions align="end">
+      <win-button primary @click="closeWindow(Win.USER_FAVORITES_EXPORT)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>

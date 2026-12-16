@@ -1,6 +1,7 @@
 <template>
   <win-window-body>
-    <win-row gap="md" align="start" stack-mobile class="login-layout">
+    <form @submit.prevent="login">
+      <win-row gap="md" align="start" stack-mobile class="login-layout">
       <win-row gap="md" align="start" stack-mobile class="win-flex-grow">
         <win-row gap="md" align="center" class="login-intro">
           <img alt="" class="img-key" height="48" width="45" src="@app/assets/img/key.png" />
@@ -47,7 +48,7 @@
       </win-row>
 
       <win-actions direction="column" row-mobile class="login-actions">
-        <win-button primary block :disabled="isLoading" @click="login">
+        <win-button primary block type="submit" :disabled="isLoading">
           {{ t('win.user_login.btn_sign_in') }}
         </win-button>
         <win-button block @click="openRegister">
@@ -58,6 +59,7 @@
         </win-button>
       </win-actions>
     </win-row>
+    </form>
   </win-window-body>
 </template>
 
@@ -86,6 +88,7 @@
   });
 
   async function login(): Promise<void> {
+    if (isLoading.value) return;
     if (fields.username.length === 0 || fields.password.length === 0) {
       return showAlert(t('errors.enter_user_pass'), t('errors.error'));
     }

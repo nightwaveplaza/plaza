@@ -16,7 +16,12 @@
     line-height: 13px;
 
     &.active {
-      @include d3-box(#808080, #dfdfdf, #000000, #c0c0c0);
+      @include d3-box(
+        var(--button-border-right),
+        var(--button-border-left),
+        var(--button-shadow-dark),
+        var(--button-shadow-light)
+      );
     }
   }
 

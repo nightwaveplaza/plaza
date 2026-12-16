@@ -6,7 +6,7 @@
     </div>
 
     <win-actions align="center">
-      <win-button primary @click="closeWindow(winId!)">
+      <win-button ref="okButton" primary @click="closeWindow(winId!)">
         {{ t('buttons.ok') }}
       </win-button>
     </win-actions>
@@ -15,7 +15,8 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n';
-  import { computed, inject, type Ref } from 'vue';
+  import { computed, inject, nextTick, onMounted, type Ref, ref } from 'vue';
+  import type WinButton from '@ui/components/forms/WinButton.vue';
   import type { AlertWindowParams } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';
   import msgInfoIcon from '@app/assets/img/msg_info.png';
@@ -25,9 +26,16 @@
 
   const { openedWindows, closeWindow } = useWindows();
   const winId: Ref<string> | undefined = inject('windowId');
+  const okButton = ref<InstanceType<typeof WinButton> | null>(null);
 
   const params = computed(() => openedWindows.value[winId!.value]?.params as AlertWindowParams);
   const iconSrc = computed(() => (params.value.type === 'info' ? msgInfoIcon : msgWarningIcon));
+
+  onMounted(() => {
+    nextTick(() => {
+      okButton.value?.focus();
+    });
+  });
 </script>
 
 <style lang="scss">
@@ -47,7 +55,7 @@
 
     .alert-text {
       min-width: 0;
-      line-height: 1.25;
+      line-height: 14px;
       overflow-wrap: break-word;
     }
   }

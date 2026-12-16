@@ -14,6 +14,7 @@ export interface AuthScheme {
 
 export interface FullscreenControl {
   readonly supported: boolean;
+  readonly isFullscreen: Readonly<Ref<boolean>>;
   toggle(): void;
 }
 

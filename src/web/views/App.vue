@@ -1,9 +1,9 @@
 <template>
   <div
     class="app-desktop"
-    :class="themeName"
     :data-theme="themeName"
-    :style="{ backgroundImage, backgroundColor }"
+    :style="desktopBackgroundStyle"
+    @pointerdown.self="clearActiveWindow"
   >
     <router-view />
     <win-window
@@ -19,16 +19,18 @@
 <script setup lang="ts">
   import { watch } from 'vue';
   import { useWindows } from '@app/composables/useWindows.ts';
+  import { useWindowKeyboard } from '@app/composables/useWindowKeyboard.ts';
   import { useRouter } from 'vue-router';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
   import { useThemeColor } from '@app/composables/useThemeColor.ts';
 
   const router = useRouter();
-  const { openedWindows } = useWindows();
+  const { openedWindows, clearActiveWindow } = useWindows();
+  useWindowKeyboard();
   const { themeName } = useAppSettings();
 
-  const { backgroundImage, backgroundColor, initBackground } = useBackgrounds();
+  const { desktopBackgroundStyle, initBackground } = useBackgrounds();
 
   // Automatically apply theme color to browser
   useThemeColor();

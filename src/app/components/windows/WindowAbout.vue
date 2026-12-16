@@ -1,8 +1,8 @@
 <template>
   <win-window-body>
-    <win-tabs>
+    <win-tabs equal-height>
       <!-- About tab -->
-      <win-tab name="about" label="About">
+      <win-tab name="about" :label="t('win.about.title')">
         <win-stack gap="md">
           <win-row gap="sm" align="center">
             <img src="@app/assets/img/pc.png" style="width: 64px" alt="" />
@@ -23,7 +23,7 @@
               <tbody>
                 <tr>
                   <td style="width: 54px">Email:</td>
-                  <td><a href="mailto:mail.plaza.one" target="_blank">mail@plaza.one</a></td>
+                  <td><a href="mailto:mail@plaza.one" target="_blank">mail@plaza.one</a></td>
                 </tr>
                 <tr>
                   <td>Discord:</td>
@@ -65,50 +65,47 @@
           </win-group-box>
 
           <div class="win-text-end">
-            <small
-              ><a href="https://plaza.one/privacy" target="_blank" class="is-selectable">{{
-                t('win.about.privacy_policy')
-              }}</a></small
-            >
+            <a href="https://plaza.one/privacy" target="_blank" class="is-selectable">{{
+              t('win.about.privacy_policy')
+            }}</a>
           </div>
         </win-stack>
       </win-tab>
 
       <!-- Clients tab -->
-      <win-tab name="Apps" :label="t('win.about.tab_apps')">
-        <win-stack gap="sm">
+      <win-tab name="apps" :label="t('win.about.tab_apps')">
+        <win-stack gap="md">
           <win-panel>
-            <win-row gap="sm" justify="between" align="center">
-              <p class="win-text-center win-flex-grow">{{ t('win.about.mobile_apps') }}</p>
-              <img src="@app/assets/img/mobilen.gif" alt="" />
+            <win-row gap="sm" align="center">
+              <p>{{ t('win.about.mobile_apps') }}</p>
+              <img src="@app/assets/img/mobilen.gif" class="apps-hero" alt="" />
             </win-row>
           </win-panel>
-          <win-memo :selectable="false">
-            <win-row equal gap="sm" class="app-links">
-              <div class="win-text-center">
-                <a href="https://plaza.one/ios" target="_blank" class="app-link">
-                  <img src="@app/assets/img/app_ios.png" class="app-icon" alt="" /><br />
-                  Apple iOS.app
+
+          <win-list class="apps-list">
+            <tr v-for="app in apps" :key="app.id" class="hover">
+              <td class="app-icon-cell">
+                <a :href="app.url" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                  <img :src="app.icon" alt="" />
                 </a>
-              </div>
-              <div class="win-text-center">
-                <a href="https://plaza.one/googleplay" target="_blank" class="app-link">
-                  <img src="@app/assets/img/app_android.png" class="app-icon" alt="" /><br />
-                  Android.app
+              </td>
+              <td class="app-cell show-info">
+                <a :href="app.url" target="_blank" rel="noopener noreferrer" class="app-link">
+                  <strong>{{ app.name }}</strong>
                 </a>
-              </div>
-            </win-row>
-          </win-memo>
+              </td>
+              <td class="app-store win-text-end nowrap">
+                {{ app.store }}
+              </td>
+            </tr>
+          </win-list>
         </win-stack>
       </win-tab>
 
       <!-- Streams tab -->
       <win-tab name="streams" :label="t('win.about.tab_streams')">
-        <win-stack gap="sm">
-          <p>
-            <strong>{{ t('win.about.playlists') }}:</strong>
-          </p>
-          <win-panel>
+        <win-stack gap="md">
+          <win-group-box :title="t('win.about.playlists')">
             <table class="is-selectable">
               <tbody>
                 <tr>
@@ -121,12 +118,9 @@
                 </tr>
               </tbody>
             </table>
-          </win-panel>
+          </win-group-box>
 
-          <p>
-            <strong>{{ t('win.about.streams') }}:</strong>
-          </p>
-          <win-panel>
+          <win-group-box :title="t('win.about.streams')">
             <table class="is-selectable">
               <tbody>
                 <tr>
@@ -149,33 +143,53 @@
                 </tr>
               </tbody>
             </table>
-          </win-panel>
+          </win-group-box>
         </win-stack>
       </win-tab>
 
       <!-- Credits tab -->
       <win-tab name="credits" :label="t('win.about.tab_credits')">
-        <win-memo>
-          <win-stack gap="sm">
-            <i18n-t keypath="win.about.credits.created_by" tag="p">
-              <template #nightwave_plaza>
-                <strong>Nightwave Plaza</strong>
-              </template>
-              <template #author>
-                <a href="https://discordapp.com/users/104038869388775424" target="_blank">
-                  <strong>Alexander Morozov</strong>
-                </a>
-              </template>
-            </i18n-t>
+        <win-stack gap="md">
+          <win-panel>
+            <win-row gap="md" align="center">
+              <win-icon icon="stock_person" :size="48" />
+              <div class="is-selectable win-flex-grow">
+                <i18n-t keypath="win.about.credits.created_by" tag="p">
+                  <template #nightwave_plaza>
+                    <strong>Nightwave Plaza</strong>
+                  </template>
+                  <template #author>
+                    <a href="https://discordapp.com/users/104038869388775424" target="_blank">
+                      <strong>Alexander Morozov</strong>
+                    </a>
+                  </template>
+                </i18n-t>
+              </div>
+            </win-row>
+          </win-panel>
 
-            <i18n-t keypath="win.about.credits.music_backgrounds" tag="p" />
-            <i18n-t keypath="win.about.credits.content_by" tag="p">
-              <template #email>
-                <a href="mailto:mail@plaza.one" target="_blank">mail@plaza.one</a>
-              </template>
-            </i18n-t>
-          </win-stack>
-        </win-memo>
+          <win-panel>
+            <win-row gap="md" align="center">
+              <win-icon icon="cd_library" :size="48" />
+              <div class="is-selectable win-flex-grow">
+                <i18n-t keypath="win.about.credits.music_backgrounds" tag="p" />
+              </div>
+            </win-row>
+          </win-panel>
+
+          <win-panel>
+            <win-row gap="md" align="center">
+              <win-icon icon="mail" :size="48" />
+              <div class="is-selectable win-flex-grow">
+                <i18n-t keypath="win.about.credits.content_by" tag="p">
+                  <template #email>
+                    <a href="mailto:mail@plaza.one" target="_blank">mail@plaza.one</a>
+                  </template>
+                </i18n-t>
+              </div>
+            </win-row>
+          </win-panel>
+        </win-stack>
       </win-tab>
     </win-tabs>
 
@@ -183,7 +197,7 @@
       <win-button @click="openNews">
         {{ t('win.about.btn_news') }}
       </win-button>
-      <win-button @click="closeWindow(Win.ABOUT)">
+      <win-button primary @click="closeWindow(Win.ABOUT)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>
@@ -192,15 +206,57 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n';
+  import appIosIcon from '@app/assets/img/app_ios.svg';
+  import appGooglePlayIcon from '@app/assets/img/app_googleplay.svg';
+  import appGithubIcon from '@app/assets/img/app_github.svg';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { usePlatform } from '@app/platform/index.ts';
   import { Win } from '@app/types';
+
+  interface MobileAppItem {
+    id: string;
+    name: string;
+    store: string;
+    icon: string;
+    url: string;
+  }
 
   const { t } = useI18n();
   const { openWindow, closeWindow } = useWindows();
   const { hostVersion } = usePlatform();
 
   const version = __APP_VERSION__ ?? 'n/a';
+
+  const apps: MobileAppItem[] = [
+    {
+      id: 'ios',
+      name: 'Nightwave Plaza (iOS)',
+      store: 'App Store',
+      icon: appIosIcon,
+      url: 'https://plaza.one/ios',
+    },
+    {
+      id: 'android',
+      name: 'Nightwave Plaza (Android)',
+      store: 'Google Play',
+      icon: appGooglePlayIcon,
+      url: 'https://plaza.one/googleplay',
+    },
+    {
+      id: 'android-lite',
+      name: 'Nightwave Plaza Lite (Android)',
+      store: 'Google Play',
+      icon: appGooglePlayIcon,
+      url: 'https://play.google.com/store/apps/details?id=one.plaza.nightwaveplaza.lite',
+    },
+    {
+      id: 'apk',
+      name: 'Nightwave Plaza (Android)',
+      store: 'APK',
+      icon: appGithubIcon,
+      url: 'https://github.com/nightwaveplaza/app-android/releases',
+    },
+  ];
 
   function openNews(): void {
     openWindow(Win.NEWS);
@@ -210,7 +266,7 @@
 <style lang="scss">
   #window-about {
     p {
-      line-height: 150%;
+      line-height: 16px;
 
       &.lead {
         font-size: 14px;
@@ -222,21 +278,51 @@
     table {
       td {
         padding: 2px 0;
-        line-height: 150%;
+        line-height: 16px;
       }
     }
 
-    .app-icon {
-      width: 36px;
+    .apps-hero {
+      width: 54px;
       height: auto;
+      flex-shrink: 0;
     }
 
-    .app-links {
-      padding: var(--win-space-xs) 0;
-    }
+    .apps-list {
+      table {
+        td {
+          padding: 5px var(--win-space-sm);
+        }
+      }
 
-    .app-link {
-      text-decoration: underline;
+      .app-icon-cell {
+        width: 34px;
+        padding-right: 0;
+
+        img {
+          width: 24px;
+          height: auto;
+          display: block;
+          background: transparent;
+          padding: 0;
+          box-shadow: none;
+        }
+      }
+
+      .app-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .show-info:hover .app-link {
+        text-decoration: underline;
+      }
+
+      .app-store {
+        width: 68px;
+        padding-left: 0;
+      }
     }
   }
 </style>

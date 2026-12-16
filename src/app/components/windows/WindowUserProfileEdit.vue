@@ -1,12 +1,7 @@
 <template>
-  <win-menu class="win-text-end">
-    <win-menu-action @click="open(Win.USER_PROFILE_DELETE)">
-      {{ t('win.user_profile_delete.title') }}
-    </win-menu-action>
-  </win-menu>
-
   <win-window-body>
-    <win-group-box :title="t('fields.user_details')">
+    <form class="win-stack win-gap--md" @submit.prevent="update">
+      <win-group-box :title="t('fields.user_details')">
       <win-stack gap="sm">
         <win-field :label="`${t('fields.username')}:`" for-id="username">
           <win-input id="username" v-model="fields.username" type="text" />
@@ -23,14 +18,20 @@
       </win-field>
     </win-panel>
 
-    <win-actions align="end">
-      <win-button primary :disabled="isLoading" @click="update">
-        {{ t('buttons.save') }}
+    <win-actions align="between" class="profile-edit-actions">
+      <win-button @click="open(Win.USER_PROFILE_DELETE)">
+        {{ t('win.user_profile_delete.title') }}
       </win-button>
-      <win-button @click="closeWindow(Win.USER_PROFILE_EDIT)">
-        {{ t('buttons.close') }}
-      </win-button>
+      <win-row gap="sm">
+        <win-button primary type="submit" :disabled="isLoading">
+          {{ t('buttons.save') }}
+        </win-button>
+        <win-button @click="closeWindow(Win.USER_PROFILE_EDIT)">
+          {{ t('buttons.cancel') }}
+        </win-button>
+      </win-row>
     </win-actions>
+    </form>
   </win-window-body>
 </template>
 
@@ -63,6 +64,8 @@
   }
 
   async function update() {
+    if (isLoading.value) return;
+
     if (fields.current_password.length === 0) {
       return showAlert(t('errors.fields.current_password_required'), t('errors.error'));
     }
@@ -86,3 +89,12 @@
     fetchUser();
   });
 </script>
+
+<style lang="scss">
+  #window-user-profile-edit {
+    .profile-edit-actions {
+      flex-wrap: wrap;
+      row-gap: var(--win-space-sm);
+    }
+  }
+</style>

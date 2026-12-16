@@ -1,5 +1,7 @@
 import type { App, Plugin } from 'vue';
 import WinList from '@ui/components/data/WinList.vue';
+import WinListBox from '@ui/components/forms/WinListBox.vue';
+import WinRadio from '@ui/components/forms/WinRadio.vue';
 import WinIcon from '@ui/components/data/WinIcon.vue';
 import WinLoadingBar from '@ui/components/data/WinLoadingBar.vue';
 import WinLoadingOverlay from '@ui/components/data/WinLoadingOverlay.vue';
@@ -31,6 +33,7 @@ export type {
   PlazaUiOptions,
   UiIcon,
   UiIconResolver,
+  UiListBoxOption,
   UiResizeDirection,
   UiSelectOption,
   UiSpacing,
@@ -47,6 +50,7 @@ export {
   WinIcon,
   WinInput,
   WinList,
+  WinListBox,
   WinLoadingBar,
   WinLoadingOverlay,
   WinMemo,
@@ -54,6 +58,7 @@ export {
   WinMenuAction,
   WinPagination,
   WinPanel,
+  WinRadio,
   WinRow,
   WinSelect,
   WinSprite,
@@ -82,6 +87,7 @@ export const plazaUi: Plugin<[PlazaUiOptions?]> = {
     app.component('WinIcon', WinIcon);
     app.component('WinInput', WinInput);
     app.component('WinList', WinList);
+    app.component('WinListBox', WinListBox);
     app.component('WinLoadingBar', WinLoadingBar);
     app.component('WinLoadingOverlay', WinLoadingOverlay);
     app.component('WinMemo', WinMemo);
@@ -89,6 +95,7 @@ export const plazaUi: Plugin<[PlazaUiOptions?]> = {
     app.component('WinMenuAction', WinMenuAction);
     app.component('WinPagination', WinPagination);
     app.component('WinPanel', WinPanel);
+    app.component('WinRadio', WinRadio);
     app.component('WinRow', WinRow);
     app.component('WinSelect', WinSelect);
     app.component('WinSprite', WinSprite);

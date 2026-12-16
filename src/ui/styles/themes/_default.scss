@@ -1,4 +1,5 @@
-:root {
+:root,
+div[data-theme] {
   // text colors
   --color: #000000;
   --color-disabled: #808080;
@@ -46,6 +47,11 @@
   --window-header-button-max: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath fill='%23000' d='M1 0h9v2H1zM1 2h1v6H1zM9 2h1v6H9zM1 8h9v1H1z'/%3E%3C/svg%3E");
   --window-header-button-min: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Crect x='2' y='7' width='6' height='2' fill='%23000'/%3E%3C/svg%3E");
   --window-header-button-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath fill='%23000' d='M2 1h1.8L6 3.4 8.2 1H10L6.9 4.5 10 8H8.2L6 5.6 3.8 8H2l3.1-3.5z'/%3E%3C/svg%3E");
+  --window-header-button-restore: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath fill='%23000' d='M4 0h6v2H4zM4 2h1v1H4zM9 2h1v4H9zM8 5h1v1H8zM2 3h6v2H2zM2 5h1v3H2zM7 5h1v3H7zM2 8h6v1H2z'/%3E%3C/svg%3E");
+  --color-disabled-shadow: var(--window-shadow-light);
+  --checkbox-checkmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%23000' d='M0 2.2L2.5 4.7 7 .2v2.1L2.5 6.8 0 4.3z'/%3E%3C/svg%3E");
+  --list-divider: #c8c8c8;
+  --artwork-placeholder-bg: #efe6eb;
 
   --input-bg: #ffffff;
   --tip-bg: #ffffff url('@ui/styles/icons/bg-dots-yellow.png');

@@ -2,6 +2,7 @@
 
 .win-tabs {
   position: relative;
+  isolation: isolate;
 
   > div:first-child {
     display: flex;
@@ -15,7 +16,7 @@
     padding: 2px 6px;
     border-radius: 0;
     position: relative;
-    z-index: 9900;
+    z-index: 1;
     background-color: transparent;
     box-shadow: none;
     background-image:
@@ -65,7 +66,7 @@
       margin-top: 0;
       margin-bottom: calc(-2 * var(--ui-px, 1px));
       padding: 2px 8px 4px 8px;
-      z-index: 9902;
+      z-index: 3;
 
       &:active:enabled {
         padding: 2px 8px 4px 8px;
@@ -95,11 +96,46 @@
     }
   }
 
+  &__panels--equal {
+    display: grid;
+
+    > .win-tabs__pane {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+
+      > .win-tabs__panel {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+
+        > .win-tabs__body {
+          flex: 1 1 auto;
+          display: flex;
+          flex-direction: column;
+        }
+      }
+    }
+  }
+
+  &__pane--hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    // Prevent descendants with explicit visibility or pointer-events (e.g. SimpleBar tracks) from leaking through
+    * {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
+
   &__panel {
     @include d3-object;
     padding: 1px;
     position: relative;
-    z-index: 9901;
+    z-index: 2;
   }
 
   &__body {

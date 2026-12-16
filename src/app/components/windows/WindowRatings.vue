@@ -53,7 +53,7 @@
         @change="changePage"
       />
       <span v-else />
-      <win-button @click="closeWindow(Win.RATINGS)">
+      <win-button primary @click="closeWindow(Win.RATINGS)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>

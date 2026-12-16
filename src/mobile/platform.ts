@@ -4,33 +4,43 @@ import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts'
 import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
 import { useAppSettings } from '@app/composables/useAppSettings.ts';
 import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
-import { themeColors } from '@app/composables/useThemeColor.ts';
+import { getThemeMetaColor } from '@app/utils/themes.ts';
 import { useWindows } from '@app/composables/useWindows.ts';
 import { useAuth } from '@app/composables/useAuth.ts';
 import { initAppSocket } from '@app/services/initAppSocket.ts';
 import { addRequestInterceptor } from '@app/api/index.ts';
 import { authApi } from '@app/api/auth.api.ts';
-import { PlayerState, type UserLoginForm, type UserLoginResource, Win } from '@app/types';
+import {
+  BackgroundType,
+  PlayerState,
+  type UserLoginForm,
+  type UserLoginResource,
+  Win,
+} from '@app/types';
 import { Native } from '@mobile/bridge/native.ts';
 
 const hostVersion = ref('');
+const isFullscreen = ref(false);
 let bearerToken: string | null = null;
 
 const { state } = usePlayerPlayback();
 const { sleepTime } = useSleepTimer();
 const { theme, language, lowQuality } = useAppSettings();
-const { background, isColorMode } = useBackgrounds();
+const { activeImage, backgroundType, isAnimationMode } = useBackgrounds();
 
-export function syncBackgroundNative(): void {
-  if (!isColorMode.value && !background.value.image) {
+function syncBackgroundNative(): void {
+  const image = activeImage.value;
+  if (backgroundType.value === BackgroundType.ANIMATION && !image) {
     return;
   }
 
-  if (typeof AndroidInterface !== 'undefined') {
-    Native.setBackground(isColorMode.value ? 'solid' : background.value.image!.src);
-  } else {
-    Native.setBackground(isColorMode.value ? 'solid' : background.value.image!.video_src);
+  // Static pictures render in the webview layer so tiling and transparent patterns work
+  if (!isAnimationMode.value || !image) {
+    Native.setBackground('solid');
+    return;
   }
+
+  Native.setBackground(image);
 }
 
 export default definePlatform({
@@ -85,7 +95,9 @@ export default definePlatform({
   },
   fullscreen: {
     supported: true,
+    isFullscreen,
     toggle(): void {
+      isFullscreen.value = !isFullscreen.value;
       Native.toggleFullscreen();
     },
   },
@@ -122,7 +134,7 @@ export default definePlatform({
     watch(
       theme,
       value => {
-        const color = themeColors[value as keyof typeof themeColors];
+        const color = getThemeMetaColor(value);
         if (color) {
           Native.setThemeColor(color);
         }
@@ -140,9 +152,7 @@ export default definePlatform({
       }
     });
 
-    watch([() => background.value.color, () => background.value.image, isColorMode], () => {
-      syncBackgroundNative();
-    });
+    watch([activeImage, backgroundType], syncBackgroundNative, { immediate: true });
 
     window.addEventListener('app:start', syncBackgroundNative);
 

@@ -51,7 +51,7 @@
 
   &:disabled {
     color: var(--color-disabled);
-    text-shadow: 1px 1px white;
+    text-shadow: 1px 1px 0 var(--color-disabled-shadow);
 
     .win-button__icon {
       opacity: 0.5;

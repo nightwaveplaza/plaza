@@ -1,208 +1,152 @@
 <template>
   <win-window-body>
-    <!-- Background -->
-    <win-group-box :title="t('win.settings.background')">
-      <win-stack gap="sm">
-        <win-row v-if="isColorMode" wrap gap="xs" class="palette">
-          <button
-            v-for="color in palette"
-            :key="color"
-            class="color"
-            :style="{ backgroundColor: color }"
-            @click="setColorBackground(color)"
+    <form class="win-stack win-gap--md" @submit.prevent="onOk">
+      <win-tabs v-model="activeTab" equal-height>
+        <win-tab name="background" :label="t('win.settings.tab_background')">
+          <SettingsBackgroundTab :background="bgDraft" :active="activeTab === 'background'" />
+        </win-tab>
+
+        <win-tab name="appearance" :label="t('win.settings.tab_appearance')">
+          <SettingsAppearanceTab
+            v-model:theme="draft.theme"
+            v-model:taskbar-position="draft.taskbarPosition"
+            :desktop-color="bgDraft.backgroundColor.value"
+            :desktop-image="
+              activeTab === 'appearance' ? bgDraft.previewImageUrl.value : undefined
+            "
+            :desktop-display="bgDraft.activeWallpaperDisplay.value"
           />
-          <win-input
-            :model-value="background.color"
-            class="palette-input"
-            @update:model-value="colorSelected"
+        </win-tab>
+
+        <win-tab name="audio" :label="t('win.settings.tab_audio')">
+          <SettingsAudioTab
+            v-model:low-quality="draft.lowQuality"
+            v-model:use-hls="draft.useHls"
+            v-model:visualizer="draft.visualizer"
           />
-        </win-row>
+        </win-tab>
 
-        <win-memo v-else>
-          <p>
-            <b>#{{ background.image?.id }}</b>
-          </p>
-          <p>
-            <b>{{ t('win.settings.source') }}: </b>
-            <a v-if="background.image?.source_link !== ''" :href="background.image?.source_link">
-              {{ background.image?.source }}
-            </a>
-          </p>
-          <p>
-            <b>{{ t('win.settings.author') }}: </b>
-            <a v-if="background.image?.author_link !== ''" :href="background.image?.author_link">
-              {{ background.image?.author }}
-            </a>
-          </p>
-        </win-memo>
+        <win-tab
+          name="language"
+          :label="t('win.settings.tab_language')"
+          @activate="languageTab?.onActivate()"
+        >
+          <SettingsLanguageTab ref="languageTab" v-model="draft.language" />
+        </win-tab>
+      </win-tabs>
 
-        <win-row gap="xs">
-          <win-button compact class="bg-nav-btn" @click="nextBackground(-1)"> &lt; </win-button>
-          <win-button compact class="bg-nav-btn" @click="nextBackground(1)"> &gt; </win-button>
-          <win-button class="win-flex-grow" :active="isRandomMode" @click="setRandomBackground">
-            {{ t('win.settings.btn_random') }}
-          </win-button>
-          <win-button class="win-flex-grow" :active="isColorMode" @click="enableSolidBackground">
-            {{ t('win.settings.btn_solid') }}
-          </win-button>
-        </win-row>
-
-        <i18n-t keypath="win.settings.bg_notice" tag="p">
-          <template #link>
-            <a href="mailto:mail@plaza.one">{{ t('win.settings.let_us_know') }}</a>
-          </template>
-        </i18n-t>
-      </win-stack>
-    </win-group-box>
-
-    <!-- Appearance Settings -->
-    <win-group-box :title="t('win.settings.appearance')">
-      <win-row gap="sm" align="end">
-        <win-field :label="t('win.settings.theme')" for-id="theme-select" class="theme-field">
-          <win-select id="theme-select" v-model="theme" :options="themeOptions" />
-        </win-field>
-        <win-field :label="t('win.settings.taskbar')" for-id="taskbar-select" class="win-flex-grow">
-          <win-select id="taskbar-select" v-model="taskbarPosition" :options="taskbarPositions" />
-        </win-field>
-      </win-row>
-    </win-group-box>
-
-    <!-- App Settings -->
-    <win-group-box :title="t('win.settings.application')">
-      <win-row gap="md" align="center" class="audio-quality-row">
-        <span>{{ t('win.settings.audio_quality') }}:</span>
-        <win-stack gap="xs" grow>
-          <win-checkbox v-model="lowQuality" @update:model-value="qualityChanged">
-            {{ t('win.settings.low_quality') }}
-          </win-checkbox>
-          <win-checkbox v-if="features.hls" v-model="useHls" @update:model-value="qualityChanged">
-            HLS
-          </win-checkbox>
-        </win-stack>
-      </win-row>
-    </win-group-box>
-
-    <win-actions align="between">
-      <win-button icon="world" @click="openLanguageSettings">
-        {{ t('win.settings.language') }}
-      </win-button>
-      <win-button @click="closeWindow(Win.SETTINGS)">
-        {{ t('buttons.close') }}
-      </win-button>
-    </win-actions>
+      <win-actions align="end">
+        <win-button primary type="submit">
+          {{ t('buttons.ok') }}
+        </win-button>
+        <win-button @click="onCancel">
+          {{ t('buttons.cancel') }}
+        </win-button>
+        <win-button :disabled="!isDirty" @click="onApply">
+          {{ t('buttons.apply') }}
+        </win-button>
+      </win-actions>
+    </form>
   </win-window-body>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue';
+  import { computed, reactive, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import type { UiSelectOption } from '@ui/types.ts';
+  import SettingsAppearanceTab from '@app/components/settings/SettingsAppearanceTab.vue';
+  import SettingsAudioTab from '@app/components/settings/SettingsAudioTab.vue';
+  import SettingsBackgroundTab from '@app/components/settings/SettingsBackgroundTab.vue';
+  import SettingsLanguageTab from '@app/components/settings/SettingsLanguageTab.vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
-  import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
-  import { usePlatform } from '@app/platform/index.ts';
-  import { Win } from '@app/types';
+  import { useBackgroundDraft } from '@app/composables/useBackgrounds.ts';
+  import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
+  import { PlayerState, Win } from '@app/types';
 
   const { t } = useI18n();
-  const { openWindow, closeWindow } = useWindows();
+  const { closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
-  const { features } = usePlatform();
-  const { theme, taskbarPosition, useHls, lowQuality } = useAppSettings();
-  const {
-    background,
-    setColorBackground,
-    setRandomBackground,
-    nextBackground,
-    isRandomMode,
-    isColorMode,
-  } = useBackgrounds();
+  const { theme, taskbarPosition, useHls, lowQuality, visualizer, language } = useAppSettings();
+  const { state: playerState } = usePlayerPlayback();
+  const bgDraft = useBackgroundDraft();
 
-  const palette = [
-    '#ffffff',
-    '#000000',
-    '#c0c0c0',
-    '#808080',
-    '#ff0000',
-    '#800000',
-    '#ffff00',
-    '#808000',
-    '#00ff00',
-    '#008000',
-    '#00ffff',
-    '#008080',
-    '#0000ff',
-    '#000080',
-    '#ff00ff',
-    '#800080',
-  ];
+  const activeTab = ref<string | null>('background');
+  const languageTab = ref<InstanceType<typeof SettingsLanguageTab> | null>(null);
 
-  const themeOptions: UiSelectOption<string>[] = [
-    { value: 'desert', label: 'Desert' },
-    { value: 'lilac', label: 'Lilac' },
-    { value: 'contrast', label: 'High Contrast #1' },
-    { value: 'contrast_2', label: 'High Contrast #2' },
-    { value: 'contrast_w', label: 'High Contrast White' },
-    { value: 'rainy', label: 'Rainy Day' },
-    { value: 'rose', label: 'Rose' },
-    { value: 'slate', label: 'Slate' },
-    { value: 'spruce', label: 'Spruce' },
-    { value: 'win98', label: 'Windows Standard' },
-  ];
-
-  const taskbarPositions = computed<UiSelectOption<string>[]>(() => [
-    { value: 'bottom', label: t('win.settings.bottom') },
-    { value: 'top', label: t('win.settings.top') },
-  ]);
-
-  function colorSelected(value: string | number): void {
-    setColorBackground(String(value));
+  function getSettingsSnapshot() {
+    return {
+      theme: theme.value,
+      taskbarPosition: taskbarPosition.value,
+      lowQuality: lowQuality.value,
+      useHls: useHls.value,
+      visualizer: visualizer.value,
+      language: language.value,
+    };
   }
 
-  function enableSolidBackground(): void {
-    const current = background.value.color;
-    setColorBackground(/^#[0-9a-f]{3,8}$/i.test(current) ? current : undefined);
+  const committed = ref(getSettingsSnapshot());
+  const draft = reactive(getSettingsSnapshot());
+
+  const isDirty = computed(
+    () =>
+      bgDraft.isDirty.value ||
+      draft.theme !== committed.value.theme ||
+      draft.taskbarPosition !== committed.value.taskbarPosition ||
+      draft.lowQuality !== committed.value.lowQuality ||
+      draft.useHls !== committed.value.useHls ||
+      draft.visualizer !== committed.value.visualizer ||
+      draft.language !== committed.value.language,
+  );
+
+  function applyChanges(): void {
+    const audioChanged =
+      draft.lowQuality !== committed.value.lowQuality ||
+      draft.useHls !== committed.value.useHls ||
+      draft.visualizer !== committed.value.visualizer;
+
+    if (bgDraft.isDirty.value) {
+      bgDraft.commit();
+    }
+    if (draft.theme !== committed.value.theme) {
+      theme.value = draft.theme;
+    }
+    if (draft.taskbarPosition !== committed.value.taskbarPosition) {
+      taskbarPosition.value = draft.taskbarPosition;
+    }
+    if (draft.lowQuality !== committed.value.lowQuality) {
+      lowQuality.value = draft.lowQuality;
+    }
+    if (draft.useHls !== committed.value.useHls) {
+      useHls.value = draft.useHls;
+    }
+    if (draft.visualizer !== committed.value.visualizer) {
+      visualizer.value = draft.visualizer;
+    }
+    if (draft.language !== committed.value.language) {
+      language.value = draft.language;
+    }
+
+    committed.value = { ...draft };
+
+    if (audioChanged && playerState.value !== PlayerState.IDLE) {
+      showAlert(t('win.settings.quality_changed'), t('messages.saved'), 'info');
+    }
   }
 
-  function openLanguageSettings(): void {
-    openWindow(Win.SETTINGS_LANGUAGE);
+  function onApply(): void {
+    if (!isDirty.value) return;
+    applyChanges();
+  }
+
+  function onOk(): void {
+    if (isDirty.value) {
+      applyChanges();
+    }
     closeWindow(Win.SETTINGS);
   }
 
-  function qualityChanged(): void {
-    showAlert(t('win.settings.quality_changed'), t('messages.saved'), 'info');
+  function onCancel(): void {
+    closeWindow(Win.SETTINGS);
   }
 </script>
-
-<style lang="scss">
-  #window-settings {
-    .bg-nav-btn {
-      min-width: 30px;
-    }
-
-    .theme-field {
-      flex: 1.4 1 0;
-      min-width: 0;
-    }
-
-    .audio-quality-row {
-      column-gap: 14px;
-    }
-
-    .palette {
-      .color {
-        width: 20px;
-        height: 20px;
-        padding: 0;
-
-        border: 1px solid;
-      }
-
-      .palette-input {
-        width: 64px;
-        height: 20px;
-        line-height: 100%;
-      }
-    }
-  }
-</style>

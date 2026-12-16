@@ -29,13 +29,9 @@
     <win-row gap="sm" align="stretch" equal>
       <win-group-box :title="t('win.user.statistics')">
         <table style="width: 100%">
-          <colgroup>
-            <col style="width: 75px" />
-            <col style="width: auto" />
-          </colgroup>
           <tbody>
             <tr>
-              <td>
+              <td class="stat-label">
                 <b>{{ t('win.user.likes') }}:</b>
               </td>
               <td>
@@ -43,7 +39,7 @@
               </td>
             </tr>
             <tr>
-              <td>
+              <td class="stat-label">
                 <b>{{ t('win.user.favorites') }}:</b>
               </td>
               <td>{{ favorites ?? '...' }}</td>
@@ -72,7 +68,7 @@
       <win-button @click="openWindow(Win.USER_FAVORITES)">
         {{ t('win.user_favorites.title') }}
       </win-button>
-      <win-button @click="closeWindow(Win.USER)">
+      <win-button primary @click="closeWindow(Win.USER)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>
@@ -138,7 +134,12 @@
     }
 
     .user-email {
-      opacity: 0.75;
+      color: var(--color-disabled);
+    }
+
+    .stat-label {
+      white-space: nowrap;
+      padding-right: var(--win-space-sm);
     }
 
     a {
@@ -149,7 +150,7 @@
     }
 
     td {
-      line-height: 150%;
+      line-height: 16px;
     }
   }
 </style>

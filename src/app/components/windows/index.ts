@@ -6,7 +6,6 @@ import WindowHistory from '@app/components/windows/WindowHistory.vue';
 import WindowLoading from '@app/components/windows/WindowLoading.vue';
 import WindowNews from '@app/components/windows/WindowNews.vue';
 import WindowRatings from '@app/components/windows/WindowRatings.vue';
-import WindowSettingsLanguage from '@app/components/windows/WindowSettingsLanguage.vue';
 import WindowSong from '@app/components/windows/WindowSong.vue';
 import WindowUser from '@app/components/windows/WindowUser.vue';
 import WindowUserProfileEdit from '@app/components/windows/WindowUserProfileEdit.vue';
@@ -35,7 +34,6 @@ export default {
     Vue.component('WindowPlayerTimer', WindowPlayerTimer);
     Vue.component('WindowRatings', WindowRatings);
     Vue.component('WindowSettings', WindowSettings);
-    Vue.component('WindowSettingsLanguage', WindowSettingsLanguage);
     Vue.component('WindowSong', WindowSong);
     Vue.component('WindowSupport', WindowSupport);
     Vue.component('WindowUser', WindowUser);

@@ -38,7 +38,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    background-image: url('@ui/styles/icons/checkmark.svg');
+    background-image: var(--checkbox-checkmark);
     background-size: 7px 7px;
     background-position: 3px 3px;
     background-repeat: no-repeat;
@@ -47,6 +47,30 @@
 
   .label-text {
     cursor: pointer;
+  }
+
+  &:not(.win-checkbox--disabled):active .checkmark {
+    background-color: var(--button-bg);
+  }
+
+  &--disabled {
+    cursor: default;
+
+    .checkmark {
+      background-color: var(--button-bg);
+      cursor: default;
+    }
+
+    .label-text {
+      color: var(--color-disabled);
+      text-shadow: 1px 1px 0 var(--color-disabled-shadow);
+      cursor: default;
+    }
+
+    input:checked + .checkmark::after {
+      opacity: 0.5;
+      cursor: default;
+    }
   }
 
   input:focus-visible ~ .label-text {

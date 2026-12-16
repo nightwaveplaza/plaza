@@ -1,3 +1,5 @@
+import type { BackgroundImage } from '@app/types';
+
 //prettier-ignore
 export const iOSBridge = {
   playAudio: (): Promise<void> =>
@@ -24,8 +26,8 @@ export const iOSBridge = {
     sendMessage<string>('getUserAgent'),
   getAppVersion: (): Promise<string> =>
     sendMessage<string>('getAppVersion'),
-  setBackground: (background: string): Promise<void> =>
-    sendMessage<void>('setBackground', [background]),
+  setBackground: (background: BackgroundImage | 'solid'): Promise<void> =>
+    sendMessage<void>('setBackground', [background === 'solid' ? 'solid' : background.video_src || background.src]),
   setLanguage: (lang: string): Promise<void> =>
     sendMessage<void>('setLanguage', [lang]),
   setThemeColor: (theme: string): Promise<void> =>

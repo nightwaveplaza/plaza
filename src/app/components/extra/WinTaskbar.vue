@@ -24,7 +24,7 @@
         {{ window.title ? window.title : window.titleKey ? t(window.titleKey) : ' ' }}
       </win-button>
 
-      <div class="local-time">
+      <div class="local-time" :title="fullDate">
         <win-connection-status />
         <div class="local-time__text">{{ time }}</div>
       </div>
@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onBeforeMount, onMounted, ref } from 'vue';
+  import { onBeforeMount, onMounted, onUnmounted, ref, watch } from 'vue';
   import { i18n } from '@locales/_i18n.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
@@ -45,19 +45,35 @@
   const { t } = useI18n();
 
   const time = ref('0:00 PM');
+  const fullDate = ref('');
+  let timerId = 0;
 
   function getNow(): void {
-    time.value = new Date().toLocaleString(i18n.global.locale as Intl.LocalesArgument, {
+    const now = new Date();
+    const locale = i18n.global.locale.value as Intl.LocalesArgument;
+    time.value = now.toLocaleString(locale, {
       hour: 'numeric',
       minute: 'numeric',
     });
+    fullDate.value = now.toLocaleDateString(locale, {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
   }
+
+  watch(i18n.global.locale, getNow);
 
   onBeforeMount(() => {
     getNow();
   });
 
   onMounted(() => {
-    setInterval(getNow, 1000);
+    timerId = window.setInterval(getNow, 1000);
+  });
+
+  onUnmounted(() => {
+    window.clearInterval(timerId);
   });
 </script>

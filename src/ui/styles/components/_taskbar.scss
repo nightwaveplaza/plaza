@@ -10,6 +10,7 @@
   padding-bottom: max(env(safe-area-inset-bottom), var(--android-safe-bottom));
   -webkit-user-select: none;
   user-select: none;
+  image-rendering: auto;
 
   &.is-top {
     top: 0;

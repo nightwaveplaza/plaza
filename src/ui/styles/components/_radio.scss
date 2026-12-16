@@ -1,0 +1,99 @@
+@import "../mixins";
+@import "../variables";
+
+.win-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0;
+  -webkit-user-select: none;
+  user-select: none;
+
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  &__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--win-space-xs);
+    flex-shrink: 0;
+  }
+
+  &__svg {
+    display: block;
+  }
+
+  &__fill {
+    fill: var(--input-bg);
+  }
+
+  &__border-tl {
+    fill: var(--forms-border-left);
+  }
+
+  &__shadow-tl {
+    fill: var(--forms-shadow-dark);
+  }
+
+  &__border-br {
+    fill: var(--forms-border-right);
+  }
+
+  &__shadow-br {
+    fill: var(--forms-shadow-light);
+  }
+
+  &__mark {
+    display: none;
+    fill: var(--color);
+  }
+
+  input:checked + .win-radio__dot .win-radio__mark {
+    display: block;
+  }
+
+  .label-text {
+    cursor: pointer;
+    line-height: 14px;
+  }
+
+  &:not(.win-radio--disabled):active .win-radio__fill {
+    fill: var(--button-bg);
+  }
+
+  &--disabled {
+    cursor: default;
+
+    .win-radio__fill {
+      fill: var(--button-bg);
+    }
+
+    .win-radio__mark {
+      fill: var(--color-disabled);
+    }
+
+    .label-text {
+      color: var(--color-disabled);
+      text-shadow: 1px 1px 0 var(--color-disabled-shadow);
+      cursor: default;
+    }
+  }
+
+  input:focus-visible ~ .label-text {
+    outline: 1px dotted var(--color);
+    outline-offset: 1px;
+  }
+}

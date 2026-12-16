@@ -25,14 +25,14 @@
               </p>
             </div>
           </td>
-          <td class="win-text-center nowrap" style="width: 72px">
-            <a
+          <td class="win-text-center nowrap" style="width: 80px">
+            <win-button
               v-if="!deleted.includes(f.id)"
-              class="link favorites-remove"
-              role="button"
+              compact
               @click="deleteLike(f.id)"
-              >{{ t('win.user_favorites.remove') }}</a
             >
+              {{ t('win.user_favorites.remove') }}
+            </win-button>
           </td>
         </tr>
       </template>
@@ -56,7 +56,7 @@
         <win-button @click="openWindow(Win.USER_FAVORITES_EXPORT)">
           {{ t('win.user_favorites_export.btn_export') }}
         </win-button>
-        <win-button @click="closeWindow(Win.USER_FAVORITES)">
+        <win-button primary @click="closeWindow(Win.USER_FAVORITES)">
           {{ t('buttons.close') }}
         </win-button>
       </win-row>
@@ -111,6 +111,7 @@
   async function deleteLike(favoriteId: number) {
     try {
       await deleteFavorite({ id: favoriteId });
+      deleted.value.push(favoriteId);
     } catch (e) {
       showAlert((e as ApiError).message, t('errors.error'));
     }
@@ -131,8 +132,7 @@
 <style lang="scss">
   #window-user-favorites {
     .date {
-      font-size: 10px;
-      opacity: 0.8;
+      color: var(--color-disabled);
     }
 
     .artwork-cell {

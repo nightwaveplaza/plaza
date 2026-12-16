@@ -1,7 +1,12 @@
-export enum BackgroundMode {
-  RANDOM,
-  SINGLE,
-  COLOR,
+export enum BackgroundType {
+  ANIMATION = 'animation',
+  IMAGE = 'image',
+  COLOR = 'color',
+}
+
+export enum WallpaperDisplay {
+  TILE = 'tile',
+  STRETCH = 'stretch',
 }
 
 export enum PlayerState {
@@ -26,7 +31,6 @@ export enum Win {
   PLAYER_TIMER = 'player-timer',
   RATINGS = 'ratings',
   SETTINGS = 'settings',
-  SETTINGS_LANGUAGE = 'settings-language',
   SONG = 'song',
   SUPPORT = 'support',
   USER = 'user',

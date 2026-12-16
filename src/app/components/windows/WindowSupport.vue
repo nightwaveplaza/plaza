@@ -39,7 +39,7 @@
     </p>
 
     <win-actions align="end">
-      <win-button @click="closeWindow(Win.SUPPORT)">
+      <win-button primary @click="closeWindow(Win.SUPPORT)">
         {{ t('buttons.close') }}
       </win-button>
     </win-actions>

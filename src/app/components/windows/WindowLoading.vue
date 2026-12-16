@@ -47,20 +47,19 @@
       min-width: 0;
 
       &__text {
-        line-height: 1.25;
+        line-height: 14px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       &__version {
-        font-size: 0.875em;
-        line-height: 1.25;
+        line-height: 14px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         color: var(--color-disabled);
-        text-shadow: 1px 1px 0 var(--window-shadow-light);
+        text-shadow: 1px 1px 0 var(--color-disabled-shadow);
       }
     }
   }

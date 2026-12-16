@@ -1,6 +1,7 @@
 <template>
   <win-window-body>
-    <win-stack v-if="active" gap="xs" align="center" class="win-text-center">
+    <form class="win-stack win-gap--md" @submit.prevent="start">
+      <win-stack v-if="active" gap="xs" align="center" class="win-text-center">
       <p>{{ t('win.player_timer.title') }}</p>
       <p class="time-left">
         {{ timeText }}
@@ -29,13 +30,14 @@
     </win-stack>
 
     <win-actions align="end">
-      <win-button primary @click="start()">
+      <win-button primary type="submit">
         {{ btnText }}
       </win-button>
       <win-button @click="closeWindow(Win.PLAYER_TIMER)">
-        {{ t('buttons.close') }}
+        {{ t('buttons.cancel') }}
       </win-button>
     </win-actions>
+    </form>
   </win-window-body>
 </template>
 

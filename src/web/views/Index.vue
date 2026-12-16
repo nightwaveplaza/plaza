@@ -1,3 +1,7 @@
+<template>
+  <span v-if="false" />
+</template>
+
 <script setup lang="ts">
   import { onMounted, watch } from 'vue';
   import { useWindows } from '@app/composables/useWindows.ts';

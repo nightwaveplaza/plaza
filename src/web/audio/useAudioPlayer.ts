@@ -49,7 +49,7 @@ export function useAudioPlayer(): {
 } {
   const { effectiveVolume } = useVolumeControl();
   const { prepareVisual, startVisual, stopVisual } = useVisual();
-  const { useHls, lowQuality } = useAppSettings();
+  const { useHls, lowQuality, visualizer } = useAppSettings();
   const { song, position, updatedAt } = useNowPlayingStatus();
   const { state } = usePlayerPlayback();
   const { sleepTime } = useSleepTimer();
@@ -227,7 +227,7 @@ export function useAudioPlayer(): {
       setMediaSessionActions();
       updateAudioMetadata();
 
-      if (visualCanvas && !visualStarted) {
+      if (visualizer.value && visualCanvas && !visualStarted) {
         visualStarted = true;
         startVisual(el, visualCanvas);
       }
@@ -394,7 +394,9 @@ export function useAudioPlayer(): {
     state.value = PlayerState.LOADING;
 
     // Runs synchronously inside the click so AudioContext is not left suspended
-    prepareVisual();
+    if (visualizer.value) {
+      prepareVisual();
+    }
     attachOnlineListener();
     startStream(currentSession);
   }

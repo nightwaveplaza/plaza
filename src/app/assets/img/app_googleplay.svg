@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <clipPath id="gplay-tri">
+      <path d="M3 3.4c0-1.1 1.2-1.8 2.2-1.2l15.4 8.6c1 .6 1 2 0 2.5L5.2 21.8C4.2 22.4 3 21.7 3 20.6V3.4Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#gplay-tri)">
+    <polygon points="2.5,1.5 12.6,12 2.5,22.5" fill="#4285F4" />
+    <polygon points="2.5,1.5 17.5,8.6 12.6,12" fill="#34A853" />
+    <polygon points="2.5,22.5 12.6,12 17.5,15.4" fill="#EA4335" />
+    <polygon points="12.6,12 17.5,8.6 22,12 17.5,15.4" fill="#FBBC04" />
+  </g>
+</svg>

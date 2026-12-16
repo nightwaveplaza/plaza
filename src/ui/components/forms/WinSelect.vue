@@ -1,6 +1,12 @@
 <template>
   <div class="win-select" :class="{ 'win-select--disabled': disabled }">
-    <select :id="id" v-model="model" :disabled="disabled" @change="emit('change', $event)">
+    <select
+      :id="id"
+      v-model="model"
+      :disabled="disabled"
+      :aria-label="ariaLabel"
+      @change="emit('change', $event)"
+    >
       <slot>
         <option v-for="option in options" :key="option.value" :value="option.value">
           {{ option.label }}
@@ -18,11 +24,13 @@
   withDefaults(
     defineProps<{
       id?: string;
+      ariaLabel?: string;
       options?: UiSelectOption<T>[];
       disabled?: boolean;
     }>(),
     {
       id: undefined,
+      ariaLabel: undefined,
       options: () => [],
       disabled: false,
     },

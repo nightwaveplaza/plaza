@@ -9,15 +9,15 @@
       shape-rendering="crispEdges"
     >
       <defs>
-        <pattern id="crt-dither-light" width="2" height="2" patternUnits="userSpaceOnUse">
+        <pattern :id="ditherLightId" width="2" height="2" patternUnits="userSpaceOnUse">
           <rect x="1" y="0" width="1" height="1" fill="var(--window-shadow-light)" />
           <rect x="0" y="1" width="1" height="1" fill="var(--window-shadow-light)" />
         </pattern>
-        <pattern id="crt-dither-dark-even" width="2" height="2" patternUnits="userSpaceOnUse">
+        <pattern :id="ditherDarkEvenId" width="2" height="2" patternUnits="userSpaceOnUse">
           <rect x="0" y="0" width="1" height="1" fill="var(--window-shadow-dark)" />
           <rect x="1" y="1" width="1" height="1" fill="var(--window-shadow-dark)" />
         </pattern>
-        <pattern id="crt-dither-dark-odd" width="2" height="2" patternUnits="userSpaceOnUse">
+        <pattern :id="ditherDarkOddId" width="2" height="2" patternUnits="userSpaceOnUse">
           <rect x="1" y="0" width="1" height="1" fill="var(--window-shadow-dark)" />
           <rect x="0" y="1" width="1" height="1" fill="var(--window-shadow-dark)" />
         </pattern>
@@ -28,10 +28,10 @@
         d="M1 0h182v17h-182zM0 1h1v144h-1zM183 1h1v145h-1zM1 17h15v130h-15zM168 17h15v130h-15zM16 129h152v18h-152zM48 147h88v2h-88zM49 149h87v2h-87zM50 151h85v1h-85zM51 152h83v1h-83zM52 153h81v1h-81zM53 154h79v1h-79zM55 155h76v1h-76zM56 156h72v13h-72zM37 163h19v6h-19zM128 163h18v6h-18zM36 164h1v4h-1zM146 164h1v4h-1z"
       />
 
-      <rect x="4" y="2" width="178" height="2" fill="url(#crt-dither-light)" />
-      <rect x="2" y="4" width="2" height="140" fill="url(#crt-dither-light)" />
-      <rect x="5" y="142" width="175" height="2" fill="url(#crt-dither-dark-even)" />
-      <rect x="180" y="4" width="2" height="139" fill="url(#crt-dither-dark-odd)" />
+      <rect x="4" y="2" width="178" height="2" :fill="`url(#${ditherLightId})`" />
+      <rect x="2" y="4" width="2" height="140" :fill="`url(#${ditherLightId})`" />
+      <rect x="5" y="142" width="175" height="2" :fill="`url(#${ditherDarkEvenId})`" />
+      <rect x="180" y="4" width="2" height="139" :fill="`url(#${ditherDarkOddId})`" />
 
       <path
         fill="var(--window-shadow-light)"
@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue';
+  import { computed, useId } from 'vue';
   import { WallpaperDisplay } from '@app/types';
   import { buildBackgroundStyle } from '@app/utils/helpers.ts';
 
@@ -60,6 +60,11 @@
     color?: string;
     display?: WallpaperDisplay;
   }>();
+
+  const uid = useId();
+  const ditherLightId = `${uid}-dither-light`;
+  const ditherDarkEvenId = `${uid}-dither-dark-even`;
+  const ditherDarkOddId = `${uid}-dither-dark-odd`;
 
   const screenStyle = computed(() =>
     buildBackgroundStyle(props.color, props.imageUrl, props.display),

@@ -1,9 +1,9 @@
 <template>
   <win-stack gap="md" class="settings-bg-tab">
     <SettingsCrtMonitor
-      :image-url="previewImageUrl"
-      :color="backgroundColor"
-      :display="activeWallpaperDisplay"
+      :image-url="background.previewImageUrl.value"
+      :color="background.backgroundColor.value"
+      :display="background.activeWallpaperDisplay.value"
     />
 
     <div class="bg-columns">
@@ -16,7 +16,7 @@
         >
           <win-radio
             name="bg-mode"
-            :model-value="backgroundType"
+            :model-value="background.backgroundType.value"
             :value="BackgroundType.ANIMATION"
             @update:model-value="onModeChange"
           >
@@ -24,7 +24,7 @@
           </win-radio>
           <win-radio
             name="bg-mode"
-            :model-value="backgroundType"
+            :model-value="background.backgroundType.value"
             :value="BackgroundType.IMAGE"
             @update:model-value="onModeChange"
           >
@@ -32,7 +32,7 @@
           </win-radio>
           <win-radio
             name="bg-mode"
-            :model-value="backgroundType"
+            :model-value="background.backgroundType.value"
             :value="BackgroundType.COLOR"
             @update:model-value="onModeChange"
           >
@@ -42,71 +42,35 @@
       </win-group-box>
 
       <win-group-box :title="activeModeTitle" padding="sm" class="bg-content-box">
-        <win-stack v-if="isColorMode" gap="sm" class="palette">
-          <div class="palette-grid">
-            <button
-              v-for="color in palette"
-              :key="color"
-              type="button"
-              class="color"
-              :class="{ 'is-selected': isSelectedColor(color) }"
-              :style="{ backgroundColor: color }"
-              :aria-label="color"
-              @click="setColorBackground(color)"
-            />
-          </div>
-
-          <win-row gap="sm" align="center" class="palette-controls">
-            <button
-              type="button"
-              class="palette-preview"
-              :style="{ backgroundColor: normalizedColor }"
-              aria-label="Pick custom color"
-              @click="openNativeColorPicker"
-            />
-            <win-input
-              v-model="colorDraft"
-              :block="false"
-              class="palette-input"
-              maxlength="7"
-              aria-label="Hex color"
-              @blur="syncColorDraft"
-            />
-            <input
-              ref="nativeColorInput"
-              type="color"
-              class="palette-native-input"
-              :value="normalizedHex6"
-              tabindex="-1"
-              aria-hidden="true"
-              @input="onNativeColorInput"
-            />
-          </win-row>
-        </win-stack>
+        <SettingsColorPicker
+          v-if="background.isColorMode.value"
+          :model-value="background.backgroundColor.value"
+          @update:model-value="background.setColorBackground"
+        />
 
         <win-stack v-else gap="sm">
-          <win-row v-if="isAnimationMode" gap="xs">
+          <win-row v-if="background.isAnimationMode.value" gap="xs">
             <win-button
               compact
               class="bg-nav-btn"
               icon="left_arrow"
               aria-label="Previous background"
-              :disabled="activeList.length === 0"
-              @click="stepBackground(-1)"
+              :disabled="background.activeList.value.length === 0"
+              @click="background.stepBackground(-1)"
             />
             <win-button
               compact
               class="bg-nav-btn"
               icon="right_arrow"
               aria-label="Next background"
-              :disabled="activeList.length === 0"
-              @click="stepBackground(1)"
+              :disabled="background.activeList.value.length === 0"
+              @click="background.stepBackground(1)"
             />
             <win-button
               class="win-flex-grow"
-              :active="isRandomMode"
-              :disabled="activeList.length === 0"
-              @click="setRandomBackground()"
+              :active="background.isRandomMode.value"
+              :disabled="background.activeList.value.length === 0"
+              @click="background.setRandomBackground()"
             >
               {{ t('win.settings.btn_random') }}
             </win-button>
@@ -116,13 +80,13 @@
             id="bg-item-select"
             :model-value="selectedOptionValue"
             :options="selectOptions"
-            :disabled="activeList.length === 0"
+            :disabled="background.activeList.value.length === 0"
             :aria-label="t('win.settings.bg_list_label')"
             @update:model-value="onOptionSelect"
           />
 
           <win-row
-            v-if="isImageMode"
+            v-if="background.isImageMode.value"
             gap="sm"
             align="center"
             wrap
@@ -134,18 +98,18 @@
             <win-row gap="md" align="center">
               <win-radio
                 name="bg-display"
-                :model-value="wallpaperDisplay"
+                :model-value="background.wallpaperDisplay.value"
                 :value="WallpaperDisplay.TILE"
-                :disabled="activeList.length === 0"
+                :disabled="background.activeList.value.length === 0"
                 @update:model-value="onDisplayChange"
               >
                 {{ t('win.settings.bg_display_tile') }}
               </win-radio>
               <win-radio
                 name="bg-display"
-                :model-value="wallpaperDisplay"
+                :model-value="background.wallpaperDisplay.value"
                 :value="WallpaperDisplay.STRETCH"
-                :disabled="activeList.length === 0"
+                :disabled="background.activeList.value.length === 0"
                 @update:model-value="onDisplayChange"
               >
                 {{ t('win.settings.bg_display_stretch') }}
@@ -154,9 +118,14 @@
           </win-row>
 
           <win-memo v-if="hasImageCredits && activeImage" class="bg-info">
-            <div class="bg-info__row">
+            <div v-if="hasSource" class="bg-info__row">
               <b>{{ t('win.settings.source') }}: </b>
-              <a v-if="activeImage.source_link" :href="activeImage.source_link" target="_blank">
+              <a
+                v-if="activeImage.source_link"
+                :href="activeImage.source_link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {{ activeImage.source }}
               </a>
               <span v-else>{{ activeImage.source }}</span>
@@ -164,7 +133,12 @@
             <div class="bg-info__row">
               <b>{{ t('win.settings.author') }}: </b>
               <template v-if="hasAuthor">
-                <a v-if="activeImage.author_link" :href="activeImage.author_link" target="_blank">
+                <a
+                  v-if="activeImage.author_link"
+                  :href="activeImage.author_link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {{ activeImage.author }}
                 </a>
                 <span v-else>{{ activeImage.author }}</span>
@@ -179,13 +153,13 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue';
+  import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { UiSelectOption } from '@ui/types.ts';
+  import SettingsColorPicker from '@app/components/settings/SettingsColorPicker.vue';
   import SettingsCrtMonitor from '@app/components/settings/SettingsCrtMonitor.vue';
   import type { BackgroundDraft } from '@app/composables/useBackgrounds.ts';
   import { BackgroundType, type BackgroundImage, WallpaperDisplay } from '@app/types';
-  import { DEFAULT_BACKGROUND_COLOR, normalizeHex } from '@app/utils/color.ts';
 
   const props = defineProps<{
     background: BackgroundDraft;
@@ -193,89 +167,12 @@
 
   const RANDOM_OPTION = 'random';
 
-  // 16 VGA colors + 4 Windows 95/98 standard system colors
-  const palette = [
-    '#ffffff',
-    '#000000',
-    '#c0c0c0',
-    '#808080',
-    '#ff0000',
-    '#800000',
-    '#ffff00',
-    '#808000',
-    '#00ff00',
-    '#008000',
-    '#00ffff',
-    '#008080',
-    '#0000ff',
-    '#000080',
-    '#ff00ff',
-    '#800080',
-    '#fffbf0',
-    '#a6caf0',
-    '#c0dcc0',
-    '#a0a0a4',
-  ];
-
   const { t } = useI18n();
-  const {
-    backgroundColor,
-    backgroundType,
-    wallpaperDisplay,
-    activeList,
-    activeImage,
-    previewImageUrl,
-    activeWallpaperDisplay,
-    isLoadingBackgrounds,
-    isAnimationMode,
-    isImageMode,
-    isColorMode,
-    isRandomMode,
-    setBackgroundType,
-    setWallpaperDisplay,
-    selectBackground,
-    stepBackground,
-    setRandomBackground,
-    setColorBackground,
-  } = props.background;
-
-  const nativeColorInput = ref<HTMLInputElement | null>(null);
-
-  const normalizedColor = computed(
-    () => normalizeHex(backgroundColor.value) ?? DEFAULT_BACKGROUND_COLOR,
-  );
-
-  const normalizedHex6 = computed(() => {
-    const hex = normalizedColor.value;
-    if (hex.length === 4) {
-      return `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`;
-    }
-    return hex;
-  });
-
-  const colorDraft = ref(normalizedColor.value);
-
-  watch(colorDraft, value => {
-    const valid = normalizeHex(value);
-    if (valid && valid !== backgroundColor.value.toLowerCase()) {
-      setColorBackground(valid);
-    }
-  });
-
-  watch(backgroundColor, value => {
-    const valid = normalizeHex(value);
-    if (valid && valid !== colorDraft.value.toLowerCase()) {
-      colorDraft.value = valid;
-    }
-  });
-
-  function syncColorDraft(): void {
-    colorDraft.value = normalizedColor.value;
-  }
+  const activeImage = computed(() => props.background.activeImage.value);
 
   const activeModeTitle = computed(() => {
-    if (isColorMode.value) return t('win.settings.bg_mode_color');
-    if (isImageMode.value) return t('win.settings.bg_mode_image');
+    if (props.background.isColorMode.value) return t('win.settings.bg_mode_color');
+    if (props.background.isImageMode.value) return t('win.settings.bg_mode_image');
     return t('win.settings.bg_mode_animation');
   });
 
@@ -293,31 +190,32 @@
   }
 
   const selectOptions = computed<UiSelectOption<string>[]>(() => {
-    if (activeList.value.length === 0) {
-      return [
-        {
-          value: '',
-          label:
-            isLoadingBackgrounds.value && isAnimationMode.value
-              ? t('loading')
-              : t('win.settings.bg_pictures_empty'),
-        },
-      ];
+    const list = props.background.activeList.value;
+    if (list.length === 0) {
+      return [{ value: '', label: t('loading') }];
     }
-    const options = activeList.value.map(bg => ({
+
+    const options = list.map(bg => ({
       value: String(bg.id),
       label: formatBackgroundLabel(bg),
     }));
 
-    return isImageMode.value
-      ? [{ value: RANDOM_OPTION, label: t('win.settings.bg_random') }, ...options]
+    return props.background.isImageMode.value
+      ? [{ value: RANDOM_OPTION, label: `(${t('win.settings.btn_random')})` }, ...options]
       : options;
   });
 
   const selectedOptionValue = computed<string>(() => {
-    if (activeList.value.length === 0) return '';
-    if (isImageMode.value && isRandomMode.value) return RANDOM_OPTION;
+    if (props.background.activeList.value.length === 0) return '';
+    if (props.background.isImageMode.value && props.background.isRandomMode.value) {
+      return RANDOM_OPTION;
+    }
     return activeImage.value ? String(activeImage.value.id) : '';
+  });
+
+  const hasSource = computed(() => {
+    const source = activeImage.value?.source?.trim();
+    return Boolean(source && source.toLowerCase() !== 'unknown');
   });
 
   const hasAuthor = computed(() => {
@@ -328,48 +226,31 @@
   const hasImageCredits = computed(() =>
     Boolean(
       activeImage.value &&
-        (isAnimationMode.value || activeImage.value.source || activeImage.value.author),
+        (props.background.isAnimationMode.value || hasSource.value || hasAuthor.value),
     ),
   );
 
   function onModeChange(value: BackgroundType | undefined): void {
     if (!value) return;
-    setBackgroundType(value);
+    props.background.setBackgroundType(value);
   }
 
   function onDisplayChange(value: WallpaperDisplay | undefined): void {
     if (!value) return;
-    setWallpaperDisplay(value);
+    props.background.setWallpaperDisplay(value);
   }
 
   function onOptionSelect(value: string | undefined): void {
     if (!value) return;
     if (value === RANDOM_OPTION) {
-      setRandomBackground();
+      props.background.setRandomBackground();
     } else {
-      selectBackground(Number(value));
-    }
-  }
-
-  function isSelectedColor(color: string): boolean {
-    return normalizedColor.value === color.toLowerCase();
-  }
-
-  function openNativeColorPicker(): void {
-    nativeColorInput.value?.click();
-  }
-
-  function onNativeColorInput(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    if (target.value) {
-      setColorBackground(target.value);
+      props.background.selectBackground(Number(value));
     }
   }
 </script>
 
 <style lang="scss">
-  @import '@ui/styles/mixins';
-
   .settings-bg-tab {
     .bg-columns {
       display: flex;
@@ -437,68 +318,6 @@
 
       & + .bg-info__row {
         margin-top: 2px;
-      }
-    }
-
-    .palette {
-      .palette-grid {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 20px));
-        gap: var(--win-space-xs);
-
-        @media (max-width: 460px) {
-          grid-template-columns: repeat(10, 20px);
-        }
-
-        @media (max-width: 360px) {
-          grid-template-columns: repeat(8, 20px);
-        }
-      }
-
-      .color {
-        @include d3-content;
-
-        width: 100%;
-        max-width: 20px;
-        height: auto;
-        aspect-ratio: 1;
-        padding: 0;
-        line-height: 0;
-        cursor: pointer;
-
-        &.is-selected {
-          outline: 1px dotted var(--color);
-          outline-offset: 1px;
-        }
-      }
-
-      .palette-controls {
-        position: relative;
-      }
-
-      .palette-preview {
-        @include d3-content;
-
-        width: 21px;
-        height: 21px;
-        padding: 0;
-        flex-shrink: 0;
-        cursor: pointer;
-      }
-
-      .palette-input {
-        width: 72px;
-      }
-
-      .palette-native-input {
-        position: absolute;
-        opacity: 0;
-        width: 0;
-        height: 0;
-        padding: 0;
-        border: 0;
-        box-shadow: none;
-        pointer-events: none;
       }
     }
   }

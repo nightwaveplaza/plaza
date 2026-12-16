@@ -10,22 +10,35 @@
   },
   "win": {
     "settings": {
+      "tab_background": "背景",
+      "tab_appearance": "外观",
+      "tab_audio": "音频",
+      "tab_language": "语言",
       "btn_random": "随机",
-      "application": "应用设置",
       "bottom": "底部",
       "author": "作者",
       "appearance": "外观设置",
-      "btn_solid": "填色",
       "source": "来源",
       "taskbar": "任务栏",
       "theme": "主题",
       "title": "应用设置",
       "top": "顶部",
-      "language": "更改语言",
       "audio_quality": "音质",
-      "low_quality": "低音质",
-      "bg_notice": "背景图片来自网络。你知道作者？{link}",
-      "background": "背景设置",
+      "audio_quality_standard": "标准",
+      "audio_quality_low": "低（节省带宽）",
+      "audio_format": "流格式",
+      "audio_format_hls": "HLS（推荐）",
+      "audio_format_mp3": "MP3（直接流）",
+      "audio_visualization": "可视化",
+      "audio_visualization_enable": "启用可视化",
+      "audio_restart_note": "音频更改将在重新开始播放后生效。",
+      "bg_mode": "模式",
+      "bg_mode_animation": "动画",
+      "bg_mode_image": "墙纸",
+      "bg_mode_color": "纯色",
+      "bg_display": "显示",
+      "bg_display_tile": "平铺",
+      "bg_display_stretch": "拉伸",
       "let_us_know": "告诉我们！",
       "quality_changed": "音质已更改。请重新开始播放。"
     },
@@ -59,6 +72,7 @@
       "listeners": "正在收听：{listeners} 人",
       "user": "已登录为：{user}",
       "volume": "音量：{volume}%",
+      "volume_muted": "音量：静音",
       "welcome": "欢迎回来！",
       "btn_play": "播放"
     },
@@ -70,7 +84,6 @@
     },
     "settings_language": {
       "select": "选择语言",
-      "title": "选择语言",
       "want_to_help": "想帮助翻译 Nightwave Plaza 吗？",
       "crowdin_project": "加入我们的 Crowdin 项目！",
       "translation_author_name": "soizo",
@@ -167,10 +180,11 @@
     },
     "loading": {
       "title": "正在连接到 Nightwave Plaza",
-      "status": "状态：正在拨号..."
+      "status": "状态：拨号中…"
     }
   },
   "buttons": {
+    "apply": "应用",
     "cancel": "取消",
     "ok": "确定",
     "change": "更改",

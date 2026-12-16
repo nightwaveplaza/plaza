@@ -19,7 +19,11 @@
         </win-tab>
 
         <win-tab name="audio" :label="t('win.settings.tab_audio')">
-          <SettingsAudioTab v-model:low-quality="draft.lowQuality" v-model:use-hls="draft.useHls" />
+          <SettingsAudioTab
+            v-model:low-quality="draft.lowQuality"
+            v-model:use-hls="draft.useHls"
+            v-model:visualizer="draft.visualizer"
+          />
         </win-tab>
 
         <win-tab
@@ -63,7 +67,7 @@
   const { t } = useI18n();
   const { closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
-  const { theme, taskbarPosition, useHls, lowQuality, language } = useAppSettings();
+  const { theme, taskbarPosition, useHls, lowQuality, visualizer, language } = useAppSettings();
   const { state: playerState } = usePlayerPlayback();
   const bgDraft = useBackgroundDraft();
 
@@ -76,6 +80,7 @@
       taskbarPosition: taskbarPosition.value,
       lowQuality: lowQuality.value,
       useHls: useHls.value,
+      visualizer: visualizer.value,
       language: language.value,
     };
   }
@@ -90,12 +95,15 @@
       draft.taskbarPosition !== committed.value.taskbarPosition ||
       draft.lowQuality !== committed.value.lowQuality ||
       draft.useHls !== committed.value.useHls ||
+      draft.visualizer !== committed.value.visualizer ||
       draft.language !== committed.value.language,
   );
 
   function applyChanges(): void {
     const audioChanged =
-      draft.lowQuality !== committed.value.lowQuality || draft.useHls !== committed.value.useHls;
+      draft.lowQuality !== committed.value.lowQuality ||
+      draft.useHls !== committed.value.useHls ||
+      draft.visualizer !== committed.value.visualizer;
 
     if (bgDraft.isDirty.value) {
       bgDraft.commit();
@@ -111,6 +119,9 @@
     }
     if (draft.useHls !== committed.value.useHls) {
       useHls.value = draft.useHls;
+    }
+    if (draft.visualizer !== committed.value.visualizer) {
+      visualizer.value = draft.visualizer;
     }
     if (draft.language !== committed.value.language) {
       language.value = draft.language;

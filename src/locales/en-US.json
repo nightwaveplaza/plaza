@@ -18,6 +18,8 @@
       "bottom": "Bottom",
       "author": "Author",
       "appearance": "Appearance Settings",
+      "player": "Player Settings",
+      "player_cover": "Show song cover",
       "source": "Source",
       "taskbar": "Taskbar",
       "theme": "Theme",

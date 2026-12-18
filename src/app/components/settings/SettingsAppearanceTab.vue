@@ -21,6 +21,12 @@
         </win-field>
       </win-row>
     </win-group-box>
+
+    <win-group-box :title="t('win.settings.player')">
+      <win-checkbox v-model="showCover">
+        {{ t('win.settings.player_cover') }}
+      </win-checkbox>
+    </win-group-box>
   </win-stack>
 </template>
 
@@ -35,6 +41,7 @@
 
   const theme = defineModel<ThemeId>('theme', { required: true });
   const taskbarPosition = defineModel<TaskbarPosition>('taskbarPosition', { required: true });
+  const showCover = defineModel<boolean>('showCover', { required: true });
 
   defineProps<{
     desktopColor?: string;

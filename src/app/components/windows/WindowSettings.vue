@@ -10,6 +10,7 @@
           <SettingsAppearanceTab
             v-model:theme="draft.theme"
             v-model:taskbar-position="draft.taskbarPosition"
+            v-model:show-cover="draft.showCover"
             :desktop-color="bgDraft.backgroundColor.value"
             :desktop-image="
               activeTab === 'appearance' ? bgDraft.previewImageUrl.value : undefined
@@ -67,7 +68,8 @@
   const { t } = useI18n();
   const { closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
-  const { theme, taskbarPosition, useHls, lowQuality, visualizer, language } = useAppSettings();
+  const { theme, taskbarPosition, useHls, lowQuality, visualizer, showCover, language } =
+    useAppSettings();
   const { state: playerState } = usePlayerPlayback();
   const bgDraft = useBackgroundDraft();
 
@@ -81,6 +83,7 @@
       lowQuality: lowQuality.value,
       useHls: useHls.value,
       visualizer: visualizer.value,
+      showCover: showCover.value,
       language: language.value,
     };
   }
@@ -96,6 +99,7 @@
       draft.lowQuality !== committed.value.lowQuality ||
       draft.useHls !== committed.value.useHls ||
       draft.visualizer !== committed.value.visualizer ||
+      draft.showCover !== committed.value.showCover ||
       draft.language !== committed.value.language,
   );
 
@@ -122,6 +126,9 @@
     }
     if (draft.visualizer !== committed.value.visualizer) {
       visualizer.value = draft.visualizer;
+    }
+    if (draft.showCover !== committed.value.showCover) {
+      showCover.value = draft.showCover;
     }
     if (draft.language !== committed.value.language) {
       language.value = draft.language;

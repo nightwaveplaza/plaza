@@ -12,6 +12,7 @@ enum PrefKeys {
   TASKBAR_POSITION = 'taskbar_position',
   USE_HLS = 'use_hls',
   VISUALIZER = 'visualizer',
+  SHOW_COVER = 'show_cover',
 }
 
 function getDefaultLocale(): string {
@@ -50,6 +51,7 @@ const lowQuality = useLocalStorage<boolean>(PrefKeys.LOW_QUALITY, false);
 const taskbarPosition = useLocalStorage<TaskbarPosition>(PrefKeys.TASKBAR_POSITION, 'bottom');
 const useHls = useLocalStorage<boolean>(PrefKeys.USE_HLS, true);
 const visualizer = useLocalStorage<boolean>(PrefKeys.VISUALIZER, true);
+const showCover = useLocalStorage<boolean>(PrefKeys.SHOW_COVER, true);
 
 const themeName = computed(() => getThemeAttr(theme.value));
 
@@ -61,6 +63,7 @@ export function useAppSettings() {
     taskbarPosition,
     useHls,
     visualizer,
+    showCover,
     themeName,
   };
 }

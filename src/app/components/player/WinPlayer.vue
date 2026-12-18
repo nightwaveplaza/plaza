@@ -1,6 +1,6 @@
 <template>
   <div class="player-layout">
-    <div class="player-cover-col">
+    <div v-if="showCover" class="player-cover-col">
       <div
         class="cover simple-border"
         :style="{ 'background-image': `url('${artwork}')` }"
@@ -85,11 +85,13 @@
   import { PlayerState, Win } from '@app/types';
   import { usePlayerPlayback } from '@app/composables/player/usePlayerPlayback.ts';
   import { useSleepTimer } from '@app/composables/useSleepTimer.ts';
+  import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { usePlatform } from '@app/platform/index.ts';
 
   const { volume, isMuted, setVolume, commitVolume, toggleMute } = useVolumeControl();
   const { audio, features } = usePlatform();
   const { song } = useNowPlayingStatus();
+  const { showCover } = useAppSettings();
 
   const { t } = useI18n();
   const { openWindow } = useWindows();

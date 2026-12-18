@@ -18,7 +18,7 @@ export function createPlazaApp(rootComponent: Component, platform: Plugin): App 
     language,
     value => {
       if (value) {
-        void loadLocale(value);
+        void loadLocale(value).catch(() => {});
       }
     },
     { immediate: true },

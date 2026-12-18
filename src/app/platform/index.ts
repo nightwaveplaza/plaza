@@ -31,6 +31,7 @@ export interface Platform {
   readonly audio: AudioOutput;
   readonly auth: AuthScheme;
   readonly fullscreen: FullscreenControl;
+  preloadAudio?: () => void;
   install?(app: App): void;
 }
 

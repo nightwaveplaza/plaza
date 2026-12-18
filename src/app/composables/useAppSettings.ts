@@ -1,4 +1,4 @@
-import _locales from '@locales/_locales.ts';
+import { LOCALE_CODES } from '@locales/_locales.ts';
 import { computed } from 'vue';
 import { useLocalStorage } from '@vueuse/core';
 import { DEFAULT_THEME, getThemeAttr, type ThemeId } from '@app/utils/themes.ts';
@@ -30,7 +30,7 @@ function getDefaultLocale(): string {
     return alias;
   }
 
-  const availableLocales = Object.keys(_locales);
+  const availableLocales: readonly string[] = LOCALE_CODES;
   const exactMatch = availableLocales.find(l => l.toLowerCase() === userLocale);
   if (exactMatch) return exactMatch;
 

@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-  import { watch } from 'vue';
+  import { onMounted, watch } from 'vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowKeyboard } from '@app/composables/useWindowKeyboard.ts';
   import { useRouter } from 'vue-router';
@@ -34,7 +34,10 @@
 
   // Automatically apply theme color to browser
   useThemeColor();
-  initBackground();
+
+  onMounted(() => {
+    void initBackground();
+  });
 
   // Redirect to index if all windows are closed
   watch(

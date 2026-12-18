@@ -1,39 +1,49 @@
-import ca_ES from '@locales/ca-ES.json';
-import de_DE from '@locales/de-DE.json';
 import en_US from '@locales/en-US.json';
-import es_ES from '@locales/es-ES.json';
-import fr_FR from '@locales/fr-FR.json';
-import it_IT from '@locales/it-IT.json';
-import ja_JP from '@locales/ja-JP.json';
-import ko_KR from '@locales/ko-KR.json';
-import pt_BR from '@locales/pt-BR.json';
-import ru_RU from '@locales/ru-RU.json';
-import tr_TR from '@locales/tr-TR.json';
-import uk_UA from '@locales/uk-UA.json';
-import zh_CN from '@locales/zh-CN.json';
-import zh_TW from '@locales/zh-TW.json';
+import rawLocaleMeta from 'virtual:locale-meta';
+import { LOCALE_CODES, type LocaleCode } from '@locales/codes.ts';
 
-interface JSONValue {
+export { LOCALE_CODES, type LocaleCode };
+
+export interface JSONValue {
   [key: string]: string | JSONValue;
 }
 
-const locales = {
-  'ca-ES': ca_ES,
-  'de-DE': de_DE,
-  'en-US': en_US,
-  'es-ES': es_ES,
-  'fr-FR': fr_FR,
-  'it-IT': it_IT,
-  'ja-JP': ja_JP,
-  'ko-KR': ko_KR,
-  'pt-BR': pt_BR,
-  'ru-RU': ru_RU,
-  'tr-TR': tr_TR,
-  'uk-UA': uk_UA,
-  'zh-CN': zh_CN,
-  'zh-TW': zh_TW,
+export interface LocaleMeta {
+  name: string;
+  authorName: string;
+  authorLink: string;
+}
+
+const LOCALE_CODE_SET = new Set<string>(LOCALE_CODES);
+
+export function isLocaleCode(code: string): code is LocaleCode {
+  return LOCALE_CODE_SET.has(code);
+}
+
+export const enUSMessages = en_US as unknown as JSONValue;
+export const localeMeta = rawLocaleMeta as Record<LocaleCode, LocaleMeta>;
+
+const localeLoaders: Record<Exclude<LocaleCode, 'en-US'>, () => Promise<{ default: unknown }>> = {
+  'ca-ES': () => import('@locales/ca-ES.json'),
+  'de-DE': () => import('@locales/de-DE.json'),
+  'es-ES': () => import('@locales/es-ES.json'),
+  'fr-FR': () => import('@locales/fr-FR.json'),
+  'it-IT': () => import('@locales/it-IT.json'),
+  'ja-JP': () => import('@locales/ja-JP.json'),
+  'ko-KR': () => import('@locales/ko-KR.json'),
+  'pt-BR': () => import('@locales/pt-BR.json'),
+  'ru-RU': () => import('@locales/ru-RU.json'),
+  'tr-TR': () => import('@locales/tr-TR.json'),
+  'uk-UA': () => import('@locales/uk-UA.json'),
+  'zh-CN': () => import('@locales/zh-CN.json'),
+  'zh-TW': () => import('@locales/zh-TW.json'),
 };
 
-export type LocaleCode = keyof typeof locales;
+export async function loadLocaleMessages(code: LocaleCode): Promise<JSONValue> {
+  if (code === 'en-US') {
+    return enUSMessages;
+  }
 
-export default locales as Record<LocaleCode, JSONValue>;
+  const mod = await localeLoaders[code]();
+  return mod.default as JSONValue;
+}

@@ -71,7 +71,7 @@ export function initAppSocket(): AppSocketController {
       }
     },
     disconnect(): void {
-      if (echo.connectionStatus() === 'connected') {
+      if (echo.connectionStatus() !== 'disconnected') {
         echo.disconnect();
       }
     },

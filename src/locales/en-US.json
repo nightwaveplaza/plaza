@@ -189,7 +189,8 @@
     "ok": "OK",
     "change": "Change",
     "close": "Close",
-    "save": "Save"
+    "save": "Save",
+    "retry": "Retry"
   },
   "errors": {
     "error": "Error",
@@ -218,7 +219,8 @@
     "user_not_found": "User not found.",
     "song_not_found": "Song not found.",
     "please_sign": "Please sign in to your Nightwave Plaza account to access this feature.",
-    "reset_link_invalid": "Password reset link is invalid or expired."
+    "reset_link_invalid": "Password reset link is invalid or expired.",
+    "captcha_load": "Failed to load security check."
   },
   "fields": {
     "current_password": "Please enter your current password to continue",

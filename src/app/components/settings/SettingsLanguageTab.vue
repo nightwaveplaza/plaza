@@ -54,41 +54,26 @@
   import { useI18n } from 'vue-i18n';
   import type { UiListBoxOption } from '@ui/types.ts';
   import _flags from '@locales/_flags.ts';
-  import _locales, { type LocaleCode } from '@locales/_locales.ts';
+  import { LOCALE_CODES, localeMeta, type LocaleCode } from '@locales/_locales.ts';
 
   const { t } = useI18n();
   const language = defineModel<string>({ required: true });
   const listBox = ref<{ scrollToSelected: () => void } | null>(null);
 
-  const languageOptions: UiListBoxOption<string>[] = Object.entries(_locales).map(
-    ([code, locale]) => ({
-      value: code,
-      label: typeof locale.name === 'string' ? locale.name : code,
-    }),
-  );
+  const languageOptions: UiListBoxOption<string>[] = LOCALE_CODES.map(code => ({
+    value: code,
+    label: localeMeta[code]?.name || code,
+  }));
 
   function getFlag(code: string): string {
     return _flags[code as LocaleCode] ?? '';
   }
 
   const selectedAuthor = computed<{ name: string; link: string } | null>(() => {
-    const localeData = _locales[language.value as LocaleCode];
-    const win = localeData?.win;
-    const section = win && typeof win === 'object' ? win.settings_language : undefined;
-    if (!section || typeof section !== 'object') return null;
+    const meta = localeMeta[language.value as LocaleCode];
+    if (!meta?.authorName) return null;
 
-    const name =
-      typeof section.translation_author_name === 'string'
-        ? section.translation_author_name.trim()
-        : '';
-    if (!name) return null;
-
-    const link =
-      typeof section.translation_author_link === 'string'
-        ? section.translation_author_link.trim()
-        : '';
-
-    return { name, link };
+    return { name: meta.authorName, link: meta.authorLink };
   });
 
   function onActivate(): void {

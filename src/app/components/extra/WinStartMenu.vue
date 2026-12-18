@@ -51,7 +51,7 @@
   </div>
 </template>
 <script setup lang="ts">
-  import { ref, watch } from 'vue';
+  import { onBeforeUnmount, ref, watch } from 'vue';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { Win } from '@app/types';
   import { useStartMenu } from '@app/composables/useStartMenu.ts';
@@ -81,11 +81,19 @@
     }
   };
 
-  watch(isOpen, open => {
-    if (open) {
-      document.addEventListener('pointerdown', handleOutsideClick, true);
-    } else {
-      document.removeEventListener('pointerdown', handleOutsideClick, true);
-    }
+  watch(
+    isOpen,
+    open => {
+      if (open) {
+        document.addEventListener('pointerdown', handleOutsideClick, true);
+      } else {
+        document.removeEventListener('pointerdown', handleOutsideClick, true);
+      }
+    },
+    { immediate: true },
+  );
+
+  onBeforeUnmount(() => {
+    document.removeEventListener('pointerdown', handleOutsideClick, true);
   });
 </script>

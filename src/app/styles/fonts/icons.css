@@ -1,10 +1,7 @@
 @font-face {
     font-family: 'icons';
-    src:  url('@app/assets/fonts/icons/icons.eot?e3a5vr');
-    src:  url('@app/assets/fonts/icons/icons.eot?e3a5vr#iefix') format('embedded-opentype'),
-    url('@app/assets/fonts/icons/icons.ttf?e3a5vr') format('truetype'),
-    url('@app/assets/fonts/icons/icons.woff?e3a5vr') format('woff'),
-    url('@app/assets/fonts/icons/icons.svg?e3a5vr#icons') format('svg');
+    src: url('@app/assets/fonts/icons/icons.woff?e3a5vr') format('woff'),
+    url('@app/assets/fonts/icons/icons.ttf?e3a5vr') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: block;

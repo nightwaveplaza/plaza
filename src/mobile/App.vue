@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, watch } from 'vue';
+  import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
   import { Native } from '@mobile/bridge/native';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowKeyboard } from '@app/composables/useWindowKeyboard.ts';
@@ -26,10 +26,11 @@
   import { Win } from '@app/types';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
+  import { loadLocale } from '@locales/_i18n.ts';
 
   const { openWindow, openedWindows, closeWindow, clearActiveWindow } = useWindows();
   useWindowKeyboard();
-  const { themeName } = useAppSettings();
+  const { themeName, language } = useAppSettings();
   const { desktopBackgroundStyle, hasBackgroundImage, isAnimationMode, initBackground } =
     useBackgrounds();
 
@@ -43,23 +44,41 @@
 
   const { song } = useNowPlayingStatus();
 
-  initBackground();
+  let localeReady: Promise<void> = Promise.resolve();
+  let hasOpenedPlayer = false;
+  let stopSongWatch: (() => void) | undefined;
 
   onMounted(() => {
     openWindow(Win.LOADING);
+    localeReady = loadLocale(language.value);
+    void initBackground();
     setTimeout(() => Native.onReady(), 1000); // let loading animation play a bit
 
     auth.restoreSession();
+
+    stopSongWatch = watch(
+      () => song.id,
+      async id => {
+        if (!id || hasOpenedPlayer) {
+          return;
+        }
+        hasOpenedPlayer = true;
+        stopSongWatch?.();
+
+        await localeReady.catch(() => {});
+        openWindow(Win.PLAYER);
+        closeWindow(Win.LOADING);
+        openNewsIfUpdated();
+      },
+      { immediate: true },
+    );
+
+    if (hasOpenedPlayer) {
+      stopSongWatch();
+    }
   });
 
-  // waiting for the first status response then check news and open up player
-  watch(
-    () => song.id,
-    () => {
-      openWindow(Win.PLAYER);
-      closeWindow(Win.LOADING);
-      openNewsIfUpdated();
-    },
-    { once: true },
-  );
+  onBeforeUnmount(() => {
+    stopSongWatch?.();
+  });
 </script>

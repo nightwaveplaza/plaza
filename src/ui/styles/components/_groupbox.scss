@@ -1,6 +1,22 @@
 @import "../mixins";
 
 .win-group-box {
+  &__label {
+    position: relative;
+    z-index: 1;
+    padding: 0 8px;
+    // Overlap the body's top border so the etched line bisects the 13px label
+    margin-bottom: -7px;
+    line-height: 13px;
+
+    span {
+      display: inline-block;
+      vertical-align: top;
+      padding: 0 2px;
+      background-color: var(--button-bg);
+    }
+  }
+
   &__body {
     @include d3-box(
       var(--forms-border-left),
@@ -9,34 +25,21 @@
       var(--window-shadow-dark)
     );
 
+    // Top padding adds 5px visual glyph overhang minus 2px border width (+3px over side/bottom padding)
     &--pad-none {
-      padding: calc(var(--win-space-md) + 1px) 1px 1px;
+      padding: 7px 1px 1px;
     }
 
     &--pad-xs {
-      padding: calc(var(--win-space-md) + 3px) calc(var(--win-space-xs) + 1px) calc(var(--win-space-xs) + 1px);
+      padding: calc(var(--win-space-xs) + 4px) calc(var(--win-space-xs) + 1px) calc(var(--win-space-xs) + 1px);
     }
 
     &--pad-sm {
-      padding: calc(var(--win-space-md) + 3px) calc(var(--win-space-sm) + 1px) calc(var(--win-space-sm) + 1px);
+      padding: calc(var(--win-space-sm) + 4px) calc(var(--win-space-sm) + 1px) calc(var(--win-space-sm) + 1px);
     }
 
     &--pad-md {
-      padding: calc(var(--win-space-md) + 3px) calc(var(--win-space-md) + 1px) calc(var(--win-space-md) + 1px);
-    }
-  }
-
-  &__label {
-    position: relative;
-    height: 5px;
-
-    span {
-      position: absolute;
-      top: 0;
-      left: 8px;
-      z-index: 5;
-      padding: 0 2px;
-      background-color: var(--button-bg);
+      padding: calc(var(--win-space-md) + 4px) calc(var(--win-space-md) + 1px) calc(var(--win-space-md) + 1px);
     }
   }
 }

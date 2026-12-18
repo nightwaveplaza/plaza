@@ -112,7 +112,8 @@ function reconcileAnimations(): void {
 // Refresh persisted picture URLs against current bundle assets on startup
 reconcileStaticImages();
 
-async function initBackground(): Promise<void> {
+async function initBackground(force = false): Promise<void> {
+  if (!force && backgroundType.value !== BackgroundType.ANIMATION) return;
   if (animations.value.length > 0) return;
   if (initPromise) return initPromise;
 
@@ -183,7 +184,7 @@ function getBackgroundSnapshot(): BackgroundSnapshot {
 
 export function useBackgroundDraft() {
   if (animations.value.length === 0) {
-    void initBackground();
+    void initBackground(true);
   }
 
   const committed = ref<BackgroundSnapshot>(getBackgroundSnapshot());

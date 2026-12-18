@@ -1,4 +1,3 @@
-import 'altcha';
 import { createApp, h, watch, type App, type Component, type Plugin } from 'vue';
 import { i18n } from '@locales/_i18n.ts';
 import plazaUi from '@ui/index.ts';
@@ -9,13 +8,6 @@ import plazaWindows from '@app/components/windows';
 import { useAppSettings } from '@app/composables/useAppSettings.ts';
 
 export function createPlazaApp(rootComponent: Component, platform: Plugin): App {
-  $altcha.defaults.set({
-    challenge: 'https://api.plaza.one/altcha-challenge',
-    debug: true,
-    hideLogo: true,
-    auto: 'onload',
-  });
-
   // Fix button active state on iOS
   if ('ontouchstart' in document.documentElement) {
     document.body.addEventListener('touchstart', () => {}, { passive: true });

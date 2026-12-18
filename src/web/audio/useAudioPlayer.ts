@@ -1,5 +1,7 @@
-import Hls, { type ErrorData } from 'hls.js';
+import type Hls from 'hls.js';
+import type { ErrorData } from 'hls.js';
 import { effectScope, watch } from 'vue';
+import { isHlsSupported } from '@web/audio/hlsSupport.ts';
 import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
 import { PlayerState } from '@app/types';
 import { useVisual } from '@web/audio/useVisual.ts';
@@ -22,6 +24,8 @@ const STABLE_PLAYBACK_MS = 5000;
 
 let isInitialized = false;
 let hls: Hls | null = null;
+let cachedHlsCtor: typeof Hls | null = null;
+let hlsLoadPromise: Promise<typeof Hls> | null = null;
 let audio: HTMLAudioElement | null = null;
 let visualCanvas: HTMLCanvasElement | null = null;
 let sessionId = 0;
@@ -38,6 +42,31 @@ let isRecovering = false;
 let isOnlineListenerAttached = false;
 
 let detachAudioListeners: (() => void) | null = null;
+
+function loadHls(): Promise<typeof Hls> {
+  if (cachedHlsCtor) {
+    return Promise.resolve(cachedHlsCtor);
+  }
+  if (!hlsLoadPromise) {
+    hlsLoadPromise = import('hls.js')
+      .then(mod => {
+        cachedHlsCtor = mod.default;
+        return cachedHlsCtor;
+      })
+      .catch(err => {
+        hlsLoadPromise = null;
+        throw err;
+      });
+  }
+  return hlsLoadPromise;
+}
+
+export function preloadHls(): void {
+  const { useHls } = useAppSettings();
+  if (isHlsSupported() && useHls.value && !cachedHlsCtor) {
+    void loadHls().catch(() => {});
+  }
+}
 
 /**
  * Shared singleton controller for web HTML5 / HLS audio playback and MediaSession
@@ -311,8 +340,8 @@ export function useAudioPlayer(): {
       el.removeEventListener('error', onError);
     };
 
-    if (Hls.isSupported() && useHls.value) {
-      const hlsInstance = new Hls({
+    const attachHls = (HlsCtor: typeof Hls): void => {
+      const hlsInstance = new HlsCtor({
         backBufferLength: 30,
         lowLatencyMode: false,
         startLevel: lowQuality.value ? 0 : -1,
@@ -320,20 +349,20 @@ export function useAudioPlayer(): {
       hlsInstance.autoLevelCapping = lowQuality.value ? 0 : -1;
       hls = hlsInstance;
 
-      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+      hlsInstance.on(HlsCtor.Events.MANIFEST_PARSED, () => {
         if (currentSession !== sessionId || hls !== hlsInstance) {
           return;
         }
         attemptPlay(currentSession, el, markPlaybackStarted);
       });
 
-      hlsInstance.on(Hls.Events.ERROR, (_event, data: ErrorData) => {
+      hlsInstance.on(HlsCtor.Events.ERROR, (_event, data: ErrorData) => {
         if (currentSession !== sessionId || hls !== hlsInstance || !data.fatal) {
           return;
         }
 
         switch (data.type) {
-          case Hls.ErrorTypes.NETWORK_ERROR:
+          case HlsCtor.ErrorTypes.NETWORK_ERROR:
             if (networkRecoveryAttempts < MAX_HLS_NETWORK_RECOVERIES && navigator.onLine) {
               networkRecoveryAttempts += 1;
               state.value = PlayerState.LOADING;
@@ -343,14 +372,14 @@ export function useAudioPlayer(): {
             }
             break;
 
-          case Hls.ErrorTypes.MEDIA_ERROR: {
+          case HlsCtor.ErrorTypes.MEDIA_ERROR: {
             const now = Date.now();
             if (now - lastMediaRecoveryAt > MEDIA_RECOVERY_COOLDOWN_MS) {
               lastMediaRecoveryAt = now;
               isRecovering = true;
               state.value = PlayerState.LOADING;
 
-              hlsInstance.once(Hls.Events.MEDIA_ATTACHED, () => {
+              hlsInstance.once(HlsCtor.Events.MEDIA_ATTACHED, () => {
                 if (currentSession === sessionId && audio === el && el.paused) {
                   attemptPlay(currentSession, el, markPlaybackStarted);
                 }
@@ -369,10 +398,33 @@ export function useAudioPlayer(): {
 
       hlsInstance.loadSource(HLS_STREAM_URL);
       hlsInstance.attachMedia(el);
-    } else {
+    };
+
+    const startMp3Stream = (): void => {
       const noCacheStr = 'nocache=' + Date.now();
       el.src = (lowQuality.value ? MP3_LOW_STREAM_URL : MP3_STREAM_URL) + '?' + noCacheStr;
       attemptPlay(currentSession, el, markPlaybackStarted);
+    };
+
+    if (isHlsSupported() && useHls.value) {
+      if (cachedHlsCtor) {
+        attachHls(cachedHlsCtor);
+      } else {
+        void loadHls()
+          .then(HlsCtor => {
+            if (currentSession !== sessionId || audio !== el) {
+              return;
+            }
+            attachHls(HlsCtor);
+          })
+          .catch(() => {
+            if (currentSession === sessionId && audio === el) {
+              startMp3Stream();
+            }
+          });
+      }
+    } else {
+      startMp3Stream();
     }
   }
 

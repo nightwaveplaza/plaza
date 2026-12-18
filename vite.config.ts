@@ -6,6 +6,17 @@ import legacy from '@vitejs/plugin-legacy';
 import type { Plugin } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
+const STARTUP_ICONS = new Set([
+  'modem.png',
+  'win_start.png',
+  'conn_pcs_on_on.png',
+  'conn_pcs_on_off.png',
+  'conn_pcs_off_on.png',
+  'ball.png',
+]);
+
+const STARTUP_IMAGES = new Set(['dialup-connecting.png', 'dialup-connecting@2x.png']);
+
 export default ({ mode }: { mode: string }): UserConfig => {
   const env = loadEnv(mode, process.cwd(), '');
 
@@ -17,7 +28,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
     );
   }
 
-  const root: string = resolve(__dirname, 'src/' + appType);
+  const root: string = resolve(import.meta.dirname, 'src/' + appType);
   const minify: boolean = env.NODE_ENV !== 'development';
   const base: string = env.VITE_APP === 'mobile' ? '' : '/';
 
@@ -37,31 +48,49 @@ export default ({ mode }: { mode: string }): UserConfig => {
     root,
     base,
     publicDir: 'assets/public',
-    envDir: resolve(__dirname),
+    envDir: resolve(import.meta.dirname),
     build: {
-      outDir: resolve(__dirname, env.VITE_BUILD_PATH ?? 'dist'),
+      outDir: resolve(import.meta.dirname, env.VITE_BUILD_PATH ?? 'dist'),
       emptyOutDir: true,
       manifest: false,
       rollupOptions: {
         input: '/index.html',
         output: {
           manualChunks: id => {
-            if (id.includes('hls.js')) {
+            const normalizedId = id.replace(/\\/g, '/');
+            if (normalizedId.includes('hls.js')) {
               return 'hls';
             }
-            if (id.includes('node_modules')) {
+            if (normalizedId.includes('/node_modules/altcha/')) {
+              return undefined;
+            }
+            if (normalizedId.includes('/node_modules/')) {
               return 'vendor';
             }
+            return undefined;
           },
         },
       },
-      target: ['es2015'],
-      assetsInlineLimit: 4096,
+      target: env.VITE_APP === 'web' ? ['es2020'] : ['es2015'],
+      assetsInlineLimit: (filePath, content) => {
+        const normalizedPath = filePath.replace(/\\/g, '/');
+        if (normalizedPath.includes('/src/app/assets/icons/') && normalizedPath.endsWith('.png')) {
+          const fileName = normalizedPath.split('/').pop() ?? '';
+          return STARTUP_ICONS.has(fileName) ? content.byteLength < 4096 : false;
+        }
+        if (normalizedPath.includes('/src/app/assets/img/')) {
+          const fileName = normalizedPath.split('/').pop() ?? '';
+          return STARTUP_IMAGES.has(fileName) ? content.byteLength < 4096 : false;
+        }
+        return content.byteLength < 4096;
+      },
       minify,
     },
 
     define: {
       __APP_VERSION__: JSON.stringify(getBuildDate()),
+      __VUE_I18N_LEGACY_API__: false,
+      __INTLIFY_PROD_DEVTOOLS__: false,
     },
 
     resolve: {

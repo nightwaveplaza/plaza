@@ -10,26 +10,79 @@
         }}</a>
       </div>
       <div class="win-captcha__status">
-        <win-loading-bar v-if="model === ''" :height="20" />
+        <win-loading-bar v-if="!hasLoadError && model === ''" :height="20" />
+        <win-button v-else-if="hasLoadError" compact @click="loadAltcha">
+          {{ t('buttons.retry') }}
+        </win-button>
         <img v-else src="@app/assets/img/check-0.png" class="win-captcha__check" alt="ok" />
       </div>
     </div>
 
-    <div v-show="needsInteractive" class="win-captcha__widget">
-      <altcha-widget @statechange="onStateChange" @expired="onExpired" />
+    <p v-if="hasLoadError" class="win-captcha__error">
+      {{ t('errors.captcha_load') }}
+    </p>
+
+    <div v-show="needsInteractive && !hasLoadError" class="win-captcha__widget">
+      <altcha-widget v-if="isAltchaReady" @statechange="onStateChange" @expired="onExpired" />
     </div>
   </win-panel>
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue';
+  import { onBeforeUnmount, onMounted, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import { State } from 'altcha/types';
   const { t } = useI18n();
+
+  let altchaReadyPromise: Promise<void> | null = null;
+
+  function ensureAltcha(): Promise<void> {
+    if (!altchaReadyPromise) {
+      altchaReadyPromise = import('altcha')
+        .then(() => {
+          $altcha.defaults.set({
+            challenge: 'https://api.plaza.one/altcha-challenge',
+            debug: import.meta.env.DEV,
+            hideLogo: true,
+            auto: 'onload',
+          });
+        })
+        .catch(err => {
+          altchaReadyPromise = null;
+          throw err;
+        });
+    }
+    return altchaReadyPromise;
+  }
 
   const model = defineModel<string>({ default: '' });
 
   const needsInteractive = ref(false);
+  const isAltchaReady = ref(false);
+  const hasLoadError = ref(false);
+  let isUnmounted = false;
+
+  function loadAltcha(): void {
+    hasLoadError.value = false;
+    ensureAltcha()
+      .then(() => {
+        if (!isUnmounted) {
+          isAltchaReady.value = true;
+        }
+      })
+      .catch(() => {
+        if (!isUnmounted) {
+          hasLoadError.value = true;
+        }
+      });
+  }
+
+  onMounted(() => {
+    loadAltcha();
+  });
+
+  onBeforeUnmount(() => {
+    isUnmounted = true;
+  });
 
   function onExpired() {
     model.value = '';
@@ -39,11 +92,11 @@
   const onStateChange = (ev: CustomEvent | Event) => {
     if ('detail' in ev) {
       const { payload, state } = ev.detail;
-      if (state === State.ERROR) {
+      if (state === 'error') {
         needsInteractive.value = true;
       }
 
-      if (State.VERIFIED && payload) {
+      if (state === 'verified' && payload) {
         model.value = payload;
       } else {
         model.value = '';
@@ -79,6 +132,11 @@
     &__status {
       flex: 1 1 0;
       min-width: 0;
+      text-align: right;
+    }
+
+    &__error {
+      margin-top: var(--win-space-xs);
     }
 
     &__check {

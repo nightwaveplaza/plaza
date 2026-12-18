@@ -1,8 +1,8 @@
 import { ref, type App } from 'vue';
-import Hls from 'hls.js';
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { definePlatform } from '@app/platform/index.ts';
-import { useAudioPlayer } from '@web/audio/useAudioPlayer.ts';
+import { isHlsSupported } from '@web/audio/hlsSupport.ts';
+import { preloadHls, useAudioPlayer } from '@web/audio/useAudioPlayer.ts';
 import { useAuth } from '@app/composables/useAuth.ts';
 import api, { addResponseErrorInterceptor, retryRequest } from '@app/api/index.ts';
 import { authApi } from '@app/api/auth.api.ts';
@@ -41,7 +41,7 @@ export default definePlatform({
   features: {
     visualizer: true,
     volume: true,
-    hls: Hls.isSupported(),
+    hls: isHlsSupported(),
     rememberMe: true,
     orientationOnlyResize: false,
     windowResize: true,
@@ -67,6 +67,7 @@ export default definePlatform({
       }
     },
   },
+  preloadAudio: () => preloadHls(),
   install(app: App): void {
     app.component('WinPlayerVisual', WinPlayerVisual);
     app.component('WinPlayerVolume', WinPlayerVolume);

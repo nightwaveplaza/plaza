@@ -1,11 +1,8 @@
 @font-face {
     font-family: 'Tahoma';
-    src: url('@app/assets/fonts/tahoma/subset-Tahoma.eot');
-    src: url('@app/assets/fonts/tahoma/subset-Tahoma.eot?#iefix') format('embedded-opentype'),
-    url('@app/assets/fonts/tahoma/subset-Tahoma.woff2') format('woff2'),
+    src: url('@app/assets/fonts/tahoma/subset-Tahoma.woff2') format('woff2'),
     url('@app/assets/fonts/tahoma/subset-Tahoma.woff') format('woff'),
-    url('@app/assets/fonts/tahoma/subset-Tahoma.ttf') format('truetype'),
-    url('@app/assets/fonts/tahoma/subset-Tahoma.svg#Tahoma') format('svg');
+    url('@app/assets/fonts/tahoma/subset-Tahoma.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -13,12 +10,9 @@
 
 @font-face {
     font-family: 'Tahoma';
-    src: url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.eot');
-    src: url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.eot?#iefix') format('embedded-opentype'),
-    url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.woff2') format('woff2'),
+    src: url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.woff2') format('woff2'),
     url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.woff') format('woff'),
-    url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.ttf') format('truetype'),
-    url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.svg#Tahoma-Bold') format('svg');
+    url('@app/assets/fonts/tahoma/subset-Tahoma-Bold.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
     font-display: swap;

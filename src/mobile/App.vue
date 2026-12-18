@@ -43,23 +43,25 @@
 
   const { song } = useNowPlayingStatus();
 
-  initBackground();
+  function openPlayer(): void {
+    openWindow(Win.PLAYER);
+    closeWindow(Win.LOADING);
+    openNewsIfUpdated();
+  }
 
   onMounted(() => {
     openWindow(Win.LOADING);
+    void initBackground();
     setTimeout(() => Native.onReady(), 1000); // let loading animation play a bit
 
     auth.restoreSession();
-  });
 
-  // waiting for the first status response then check news and open up player
-  watch(
-    () => song.id,
-    () => {
-      openWindow(Win.PLAYER);
-      closeWindow(Win.LOADING);
-      openNewsIfUpdated();
-    },
-    { once: true },
-  );
+    if (song.id) {
+      openPlayer();
+      return;
+    }
+
+    // waiting for the first status response then check news and open up player
+    watch(() => song.id, openPlayer, { once: true });
+  });
 </script>

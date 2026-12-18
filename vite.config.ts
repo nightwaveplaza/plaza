@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type UserConfig } from 'vite';
@@ -6,7 +5,6 @@ import vue from '@vitejs/plugin-vue';
 import legacy from '@vitejs/plugin-legacy';
 import type { Plugin } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
-import { LOCALE_CODES } from './src/locales/codes.ts';
 
 const STARTUP_ICONS = new Set([
   'modem.png',
@@ -18,55 +16,6 @@ const STARTUP_ICONS = new Set([
 ]);
 
 const STARTUP_IMAGES = new Set(['dialup-connecting.png', 'dialup-connecting@2x.png']);
-
-function localeMetaPlugin(): Plugin {
-  const virtualId = 'virtual:locale-meta';
-  const resolvedVirtualId = `\0${virtualId}`;
-
-  return {
-    name: 'plaza-locale-meta',
-    resolveId(id) {
-      if (id === virtualId) {
-        return resolvedVirtualId;
-      }
-    },
-    load(id) {
-      if (id !== resolvedVirtualId) {
-        return;
-      }
-
-      const meta: Record<string, { name: string; authorName: string; authorLink: string }> = {};
-
-      for (const code of LOCALE_CODES) {
-        const filePath = resolve(import.meta.dirname, 'src/locales', `${code}.json`);
-        this.addWatchFile(filePath);
-        const json = JSON.parse(readFileSync(filePath, 'utf8')) as {
-          name?: unknown;
-          win?: {
-            settings_language?: {
-              translation_author_name?: unknown;
-              translation_author_link?: unknown;
-            };
-          };
-        };
-        const langSection = json.win?.settings_language;
-        meta[code] = {
-          name: typeof json.name === 'string' && json.name ? json.name : code,
-          authorName:
-            typeof langSection?.translation_author_name === 'string'
-              ? langSection.translation_author_name.trim()
-              : '',
-          authorLink:
-            typeof langSection?.translation_author_link === 'string'
-              ? langSection.translation_author_link.trim()
-              : '',
-        };
-      }
-
-      return `export default ${JSON.stringify(meta)};`;
-    },
-  };
-}
 
 export default ({ mode }: { mode: string }): UserConfig => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -85,7 +34,6 @@ export default ({ mode }: { mode: string }): UserConfig => {
 
   return defineConfig({
     plugins: [
-      localeMetaPlugin(),
       vue({
         template: {
           compilerOptions: {

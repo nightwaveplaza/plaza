@@ -1,5 +1,5 @@
 import { createApp, h, watch, type App, type Component, type Plugin } from 'vue';
-import { i18n, loadLocale } from '@locales/_i18n.ts';
+import { i18n } from '@locales/_i18n.ts';
 import plazaUi from '@ui/index.ts';
 import { getIcon } from '@app/utils/icons.ts';
 import plazaExtraComponents from '@app/components/extra';
@@ -18,10 +18,10 @@ export function createPlazaApp(rootComponent: Component, platform: Plugin): App 
     language,
     value => {
       if (value) {
-        void loadLocale(value).catch(() => {});
+        i18n.global.locale.value = value as typeof i18n.global.locale.value;
       }
     },
-    { immediate: true },
+    { immediate: true, flush: 'sync' },
   );
 
   const app = createApp({

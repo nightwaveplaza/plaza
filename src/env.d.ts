@@ -12,8 +12,3 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
-
-declare module 'virtual:locale-meta' {
-  const meta: Record<string, { name: string; authorName: string; authorLink: string }>;
-  export default meta;
-}

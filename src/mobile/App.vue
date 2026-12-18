@@ -16,15 +16,18 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted } from 'vue';
+  import { computed, onMounted, watch } from 'vue';
   import { Native } from '@mobile/bridge/native';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowKeyboard } from '@app/composables/useWindowKeyboard.ts';
   import { useAppSettings } from '@app/composables/useAppSettings.ts';
   import { useBackgrounds } from '@app/composables/useBackgrounds.ts';
-  import { useAppStartup } from '@app/composables/useAppStartup.ts';
+  import { usePlatform } from '@app/platform/index.ts';
+  import { Win } from '@app/types';
+  import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
+  import { useNewsPopup } from '@app/composables/useNewsPopup.ts';
 
-  const { openedWindows, clearActiveWindow } = useWindows();
+  const { openWindow, openedWindows, closeWindow, clearActiveWindow } = useWindows();
   useWindowKeyboard();
   const { themeName } = useAppSettings();
   const { desktopBackgroundStyle, hasBackgroundImage, isAnimationMode, initBackground } =
@@ -35,12 +38,30 @@
       ? { backgroundColor: 'transparent' }
       : desktopBackgroundStyle.value,
   );
+  const { openNewsIfUpdated } = useNewsPopup();
+  const { auth } = usePlatform();
 
-  const { startStartup } = useAppStartup();
+  const { song } = useNowPlayingStatus();
+
+  function openPlayer(): void {
+    openWindow(Win.PLAYER);
+    closeWindow(Win.LOADING);
+    openNewsIfUpdated();
+  }
 
   onMounted(() => {
-    startStartup();
+    openWindow(Win.LOADING);
     void initBackground();
     setTimeout(() => Native.onReady(), 1000); // let loading animation play a bit
+
+    auth.restoreSession();
+
+    if (song.id) {
+      openPlayer();
+      return;
+    }
+
+    // waiting for the first status response then check news and open up player
+    watch(() => song.id, openPlayer, { once: true });
   });
 </script>

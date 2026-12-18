@@ -19,6 +19,7 @@
       "author": "Author",
       "appearance": "Appearance Settings",
       "player": "Player Settings",
+      "player_compact": "Compact mode",
       "player_cover": "Show song cover",
       "source": "Source",
       "taskbar": "Taskbar",

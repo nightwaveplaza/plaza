@@ -13,6 +13,7 @@ enum PrefKeys {
   USE_HLS = 'use_hls',
   VISUALIZER = 'visualizer',
   SHOW_COVER = 'show_cover',
+  COMPACT_PLAYER = 'compact_player',
 }
 
 function getDefaultLocale(): string {
@@ -52,6 +53,7 @@ const taskbarPosition = useLocalStorage<TaskbarPosition>(PrefKeys.TASKBAR_POSITI
 const useHls = useLocalStorage<boolean>(PrefKeys.USE_HLS, true);
 const visualizer = useLocalStorage<boolean>(PrefKeys.VISUALIZER, true);
 const showCover = useLocalStorage<boolean>(PrefKeys.SHOW_COVER, true);
+const compactPlayer = useLocalStorage<boolean>(PrefKeys.COMPACT_PLAYER, false);
 
 const themeName = computed(() => getThemeAttr(theme.value));
 
@@ -64,6 +66,7 @@ export function useAppSettings() {
     useHls,
     visualizer,
     showCover,
+    compactPlayer,
     themeName,
   };
 }

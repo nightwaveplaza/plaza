@@ -1,6 +1,6 @@
 <template>
   <!-- Menu -->
-  <win-menu class="win-hide-sm">
+  <win-menu v-if="!compactPlayer" class="win-hide-sm">
     <win-menu-action @click="openWindow(Win.ABOUT)">
       {{ t('start_menu.about') }}
     </win-menu-action>
@@ -16,11 +16,11 @@
   </win-menu>
 
   <!-- Player -->
-  <div class="player-container">
+  <div class="player-container" :class="{ 'player-container--compact': compactPlayer }">
     <win-player />
   </div>
 
-  <win-status-bar>
+  <win-status-bar v-if="!compactPlayer">
     <win-status-bar-cell grow>
       {{ t('win.player.listeners', { listeners }) }}
     </win-status-bar-cell>
@@ -31,16 +31,30 @@
 </template>
 
 <script setup lang="ts">
+  import { watch } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useNowPlayingStatus } from '@app/composables/player/useNowPlayingStatus.ts';
   import { useAuth } from '@app/composables/useAuth.ts';
+  import { useAppSettings } from '@app/composables/useAppSettings.ts';
+  import { registry } from '@app/utils/windowsConfig.ts';
   import { Win } from '@app/types';
 
+  const COMPACT_WIDTH = 320;
+
   const { t } = useI18n();
-  const { openWindow } = useWindows();
+  const { openWindow, setBounds } = useWindows();
   const { listeners } = useNowPlayingStatus();
   const { user, isSigned } = useAuth();
+  const { compactPlayer } = useAppSettings();
+
+  watch(
+    compactPlayer,
+    isCompact => {
+      setBounds(Win.PLAYER, { width: isCompact ? COMPACT_WIDTH : registry[Win.PLAYER].width });
+    },
+    { immediate: true },
+  );
 </script>
 
 <style lang="scss">
@@ -51,6 +65,10 @@
       box-shadow:
         inset calc(-1 * var(--ui-px, 1px)) calc(-1 * var(--ui-px, 1px)) 0 0 var(--forms-border-right),
         inset var(--ui-px, 1px) var(--ui-px, 1px) 0 0 var(--forms-border-left);
+
+      &--compact {
+        padding: var(--win-space-sm);
+      }
     }
 
     .player-artist {
@@ -88,6 +106,7 @@
       padding: 0;
       margin: 0;
       position: relative;
+      overflow: hidden;
       background-color: var(--button-bg);
     }
 
@@ -120,15 +139,47 @@
       z-index: 1;
       position: absolute;
     }
+
+    .player-compact {
+      .cover {
+        width: 40px;
+        height: 40px;
+      }
+
+      .player-artist,
+      .player-title,
+      .player-time {
+        font-size: 12px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .player-artist,
+      .player-title {
+        line-height: 15px;
+      }
+
+      .player-artist {
+        margin: 0 0 2px;
+      }
+
+      .player-time {
+        line-height: 23px;
+        padding: 0 4px;
+      }
+    }
   }
 
   @media (max-width: 500px) {
-    .cover {
-      width: 100% !important;
-    }
+    #window-player .player-layout {
+      .cover {
+        width: 100% !important;
+      }
 
-    .player-meta {
-      text-align: center;
+      .player-meta {
+        text-align: center;
+      }
     }
   }
 </style>

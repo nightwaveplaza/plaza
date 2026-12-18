@@ -364,25 +364,23 @@ export function useWindowGeometry(windowRef: Ref<HTMLElement | null>, winId: str
   useEventListener(window, 'pointerup', stopPointer);
   useEventListener(window, 'pointercancel', stopPointer);
 
-  watch([workArea, canResize], async () => {
+  const syncPosition = async (): Promise<void> => {
+    if (isResizing.value) return;
     await nextTick();
     if (isCentered.value) {
       centerWindow();
     } else {
       clampToBounds();
     }
-  });
+  };
+
+  watch([workArea, canResize, () => openedWindows.value[winId]?.width], syncPosition);
 
   watch(
     () => openedWindows.value[winId]?.isMinimized,
-    async (minimized, wasMinimized) => {
+    (minimized, wasMinimized) => {
       if (wasMinimized && minimized === false) {
-        await nextTick();
-        if (isCentered.value) {
-          centerWindow();
-        } else {
-          clampToBounds();
-        }
+        void syncPosition();
       }
     },
   );

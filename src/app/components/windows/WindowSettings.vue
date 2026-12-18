@@ -11,6 +11,7 @@
             v-model:theme="draft.theme"
             v-model:taskbar-position="draft.taskbarPosition"
             v-model:show-cover="draft.showCover"
+            v-model:compact-player="draft.compactPlayer"
             :desktop-color="bgDraft.backgroundColor.value"
             :desktop-image="
               activeTab === 'appearance' ? bgDraft.previewImageUrl.value : undefined
@@ -68,8 +69,16 @@
   const { t } = useI18n();
   const { closeWindow } = useWindows();
   const { showAlert } = useWindowDialogs();
-  const { theme, taskbarPosition, useHls, lowQuality, visualizer, showCover, language } =
-    useAppSettings();
+  const {
+    theme,
+    taskbarPosition,
+    useHls,
+    lowQuality,
+    visualizer,
+    showCover,
+    compactPlayer,
+    language,
+  } = useAppSettings();
   const { state: playerState } = usePlayerPlayback();
   const bgDraft = useBackgroundDraft();
 
@@ -84,6 +93,7 @@
       useHls: useHls.value,
       visualizer: visualizer.value,
       showCover: showCover.value,
+      compactPlayer: compactPlayer.value,
       language: language.value,
     };
   }
@@ -100,6 +110,7 @@
       draft.useHls !== committed.value.useHls ||
       draft.visualizer !== committed.value.visualizer ||
       draft.showCover !== committed.value.showCover ||
+      draft.compactPlayer !== committed.value.compactPlayer ||
       draft.language !== committed.value.language,
   );
 
@@ -129,6 +140,9 @@
     }
     if (draft.showCover !== committed.value.showCover) {
       showCover.value = draft.showCover;
+    }
+    if (draft.compactPlayer !== committed.value.compactPlayer) {
+      compactPlayer.value = draft.compactPlayer;
     }
     if (draft.language !== committed.value.language) {
       language.value = draft.language;

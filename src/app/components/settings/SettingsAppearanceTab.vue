@@ -23,9 +23,14 @@
     </win-group-box>
 
     <win-group-box :title="t('win.settings.player')">
-      <win-checkbox v-model="showCover">
-        {{ t('win.settings.player_cover') }}
-      </win-checkbox>
+      <win-stack gap="sm">
+        <win-checkbox v-model="showCover">
+          {{ t('win.settings.player_cover') }}
+        </win-checkbox>
+        <win-checkbox v-model="compactPlayer">
+          {{ t('win.settings.player_compact') }}
+        </win-checkbox>
+      </win-stack>
     </win-group-box>
   </win-stack>
 </template>
@@ -42,6 +47,7 @@
   const theme = defineModel<ThemeId>('theme', { required: true });
   const taskbarPosition = defineModel<TaskbarPosition>('taskbarPosition', { required: true });
   const showCover = defineModel<boolean>('showCover', { required: true });
+  const compactPlayer = defineModel<boolean>('compactPlayer', { required: true });
 
   defineProps<{
     desktopColor?: string;

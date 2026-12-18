@@ -1,5 +1,46 @@
 <template>
-  <div class="player-layout">
+  <div v-if="compactPlayer" class="player-compact">
+    <div class="player-compact-top">
+      <div
+        v-if="showCover"
+        class="cover simple-border player-compact-cover"
+        :style="{ 'background-image': `url('${artwork}')` }"
+        @click="openSongInfo"
+      />
+      <div class="player-track is-selectable">
+        <div class="player-artist track-artist" :title="song.artist">
+          {{ song.artist }}
+        </div>
+        <div class="player-title track-title" :title="song.title">
+          {{ song.title }}
+        </div>
+      </div>
+    </div>
+
+    <div class="player-compact-controls">
+      <win-button
+        compact
+        :icon="playIcon"
+        :title="playText"
+        :aria-label="playText"
+        class="player-play player-compact-icon-btn"
+        @click="play()"
+      />
+      <win-button
+        v-if="isPlaying"
+        compact
+        class="player-compact-icon-btn"
+        @click="openTimerWindow"
+      >
+        <i :style="{ color: timerColor }" class="i icon-clock" />
+      </win-button>
+      <win-player-reactions class="player-compact-reactions" />
+      <div id="player-time-slot-compact" class="player-compact-time" />
+      <win-start-button class="win-show-sm player-compact-start" />
+    </div>
+  </div>
+
+  <div v-else class="player-layout">
     <div v-if="showCover" class="player-cover-col">
       <div
         class="cover simple-border"
@@ -20,12 +61,7 @@
         </div>
 
         <div class="win-grid player-status-row">
-          <div class="win-col-12 player-time-col">
-            <div class="simple-border player-time-container">
-              <win-player-visual v-if="features.visualizer" />
-              <win-player-time ref="time" @stop-by-timer="audio.stop" />
-            </div>
-          </div>
+          <div id="player-time-slot-standard" class="win-col-12 player-time-col" />
 
           <div v-if="features.volume" class="win-col-5 player-volume-col">
             <win-player-volume
@@ -72,6 +108,13 @@
       </div>
     </div>
   </div>
+
+  <Teleport defer :to="compactPlayer ? '#player-time-slot-compact' : '#player-time-slot-standard'">
+    <div class="simple-border player-time-container">
+      <win-player-visual v-if="features.visualizer" />
+      <win-player-time ref="time" @stop-by-timer="audio.stop" />
+    </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -91,7 +134,7 @@
   const { volume, isMuted, setVolume, commitVolume, toggleMute } = useVolumeControl();
   const { audio, features } = usePlatform();
   const { song } = useNowPlayingStatus();
-  const { showCover } = useAppSettings();
+  const { showCover, compactPlayer } = useAppSettings();
 
   const { t } = useI18n();
   const { openWindow } = useWindows();
@@ -117,6 +160,9 @@
   });
 
   const isPlaying = computed(() => state.value === PlayerState.PLAYING);
+  const playIcon = computed(() =>
+    state.value === PlayerState.IDLE ? 'player_play' : 'player_stop',
+  );
   const timerColor = computed(() => (sleepTime.value > 0 ? '#3455DB' : ''));
 
   function onUpdateVolume(vol: number): void {
@@ -218,6 +264,62 @@
       @media (min-width: 768px) {
         grid-column: span 5;
       }
+    }
+  }
+
+  .player-compact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--win-space-sm);
+
+    .player-compact-top,
+    .player-compact-controls {
+      display: flex;
+      align-items: center;
+    }
+
+    .player-compact-top {
+      gap: var(--win-space-sm);
+    }
+
+    .player-compact-controls {
+      gap: var(--win-space-xs);
+    }
+
+    .player-compact-cover {
+      flex: 0 0 40px;
+    }
+
+    .player-track {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .player-compact-icon-btn,
+    .player-compact-start {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .player-compact-icon-btn {
+      flex: 0 0 28px;
+      width: 28px;
+    }
+
+    .player-compact-reactions {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 48px;
+    }
+
+    .player-compact-time {
+      flex: 1 1 0;
+      min-width: 68px;
+    }
+
+    .player-compact-start {
+      flex: 0 0 32px;
+      width: 32px;
     }
   }
 </style>

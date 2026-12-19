@@ -1,6 +1,7 @@
 import type Hls from 'hls.js';
 import type { ErrorData } from 'hls.js';
 import { effectScope, watch } from 'vue';
+import { resolveArtwork } from '@app/utils/artwork.ts';
 import { isHlsSupported } from '@web/audio/hlsSupport.ts';
 import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
 import { PlayerState } from '@app/types';
@@ -484,7 +485,7 @@ export function useAudioPlayer(): {
         title: song.title,
         artist: song.artist,
         album: song.album,
-        artwork: song.artwork_sm_src ? [{ src: song.artwork_sm_src }] : [],
+        artwork: song.artwork_sm_src ? [{ src: resolveArtwork(song.artwork_sm_src) }] : [],
       });
     }
   }

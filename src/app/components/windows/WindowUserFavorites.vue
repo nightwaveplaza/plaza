@@ -10,7 +10,7 @@
           class="hover"
         >
           <td class="artwork-cell" style="width: 62px">
-            <img :src="f.song.artwork_sm_src" alt="artwork" />
+            <img :src="resolveArtwork(f.song.artwork_sm_src)" alt="artwork" />
           </td>
           <td class="song-cell show-info is-selectable" @click="showSongInfo(f.song.id)">
             <p>
@@ -76,6 +76,7 @@
 <script setup lang="ts">
   import { onBeforeMount, onMounted, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import { resolveArtwork } from '@app/utils/artwork.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { fmtDate } from '@app/utils/timeFormats.ts';

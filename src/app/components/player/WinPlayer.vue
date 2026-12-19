@@ -130,6 +130,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import { resolveArtwork } from '@app/utils/artwork.ts';
   import type WinPlayerTime from '@app/components/player/WinPlayerTime.vue';
   import { useVolumeControl } from '@app/composables/player/useVolumeControl.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
@@ -155,7 +156,7 @@
   const time = ref<InstanceType<typeof WinPlayerTime>>();
 
   const artwork = computed(() => {
-    return song.artwork_sm_src ?? 'https://i.plaza.one/artwork_dead.jpg';
+    return resolveArtwork(song.artwork_sm_src);
   });
 
   const playText = computed((): string => {

@@ -80,6 +80,7 @@
 <script setup lang="ts">
   import { computed, inject, onBeforeUnmount, onMounted, type Ref, ref, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import { resolveArtwork } from '@app/utils/artwork.ts';
   import { type SongWindowParams, Win } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
@@ -108,7 +109,9 @@
   const sending = ref(false);
   const playTimeLeft = ref(0);
   const songLength = computed(() => fmtDuration(song.value?.data.length ?? 0));
-  const artwork = computed(() => song.value?.data.artwork_sm_src);
+  const artwork = computed(() =>
+    song.value ? resolveArtwork(song.value.data.artwork_sm_src) : undefined,
+  );
   const favoriteColor = computed(() => (song.value?.current_user?.favorite_id ? '#FFD300' : ''));
   const playText = computed(() => {
     if (!song.value) {
@@ -128,7 +131,7 @@
     if (!data?.artwork_src) return;
 
     openWindow(Win.ARTWORK, `artwork-${data.id}`, {
-      src: data.artwork_src,
+      src: resolveArtwork(data.artwork_src),
       alt: `${data.artist} - ${data.title}`,
     });
   }
@@ -266,9 +269,7 @@
 
     .song-info__value {
       display: block;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      overflow-wrap: break-word;
     }
 
     .song-info__hourglass {

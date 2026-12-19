@@ -30,10 +30,10 @@
         v-if="isPlaying"
         compact
         class="player-compact-icon-btn"
+        :icon="timerIcon"
+        :aria-label="t('win.player_timer.title')"
         @click="openTimerWindow"
-      >
-        <i :style="{ color: timerColor }" class="i icon-clock" />
-      </win-button>
+      />
       <win-player-reactions class="player-compact-reactions" />
       <div id="player-time-slot-compact" class="player-compact-time" />
       <win-start-button class="win-show-sm player-compact-start" />
@@ -83,9 +83,13 @@
                 </win-button>
               </div>
               <div v-if="isPlaying" class="win-col-3">
-                <win-button block compact @click="openTimerWindow">
-                  <i :style="{ color: timerColor }" class="i icon-clock" />
-                </win-button>
+                <win-button
+                  block
+                  compact
+                  :icon="timerIcon"
+                  :aria-label="t('win.player_timer.title')"
+                  @click="openTimerWindow"
+                />
               </div>
               <div :class="isPlaying ? 'win-col-4' : 'win-col-5'">
                 <win-player-reactions />
@@ -96,7 +100,13 @@
           <div class="win-col-4 player-controls-extra">
             <div class="win-grid win-gap--xs win-hide-sm">
               <div class="win-col-6">
-                <win-button block compact icon="person" @click="openWindow(Win.USER)" />
+                <win-button
+                  block
+                  compact
+                  class="player-profile"
+                  icon="person"
+                  @click="openWindow(Win.USER)"
+                />
               </div>
               <div class="win-col-6">
                 <win-button block compact icon="gears" @click="openWindow(Win.SETTINGS)" />
@@ -163,7 +173,7 @@
   const playIcon = computed(() =>
     state.value === PlayerState.IDLE ? 'player_play' : 'player_stop',
   );
-  const timerColor = computed(() => (sleepTime.value > 0 ? '#3455DB' : ''));
+  const timerIcon = computed(() => (sleepTime.value > 0 ? 'player_clock' : 'player_clock_gray'));
 
   function onUpdateVolume(vol: number): void {
     setVolume(vol);
@@ -198,6 +208,13 @@
 </script>
 
 <style lang="scss">
+  @media (min-resolution: 2dppx) {
+    .player-profile .win-button__icon {
+      position: relative;
+      top: -0.5px;
+    }
+  }
+
   .player-layout {
     display: flex;
     align-items: stretch;

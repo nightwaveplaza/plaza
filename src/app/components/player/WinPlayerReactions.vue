@@ -1,6 +1,6 @@
 <template>
   <win-button block compact :disabled="isLoading" :icon="icon" @click="handleLikeClick">
-    {{ totalReactions }}
+    <span class="player-reaction-count">{{ totalReactions }}</span>
   </win-button>
 </template>
 
@@ -64,3 +64,12 @@
     reactionTip.value = 1;
   }
 </script>
+
+<style lang="scss">
+  @media (min-resolution: 2dppx) {
+    .player-reaction-count {
+      position: relative;
+      top: -0.5px;
+    }
+  }
+</style>

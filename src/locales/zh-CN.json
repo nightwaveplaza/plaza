@@ -20,7 +20,7 @@
       "appearance": "外观设置",
       "player": "播放器设置",
       "player_compact": "精简模式",
-      "player_cover": "显示歌曲封面",
+      "player_cover": "",
       "source": "来源",
       "taskbar": "任务栏",
       "theme": "主题",
@@ -100,7 +100,7 @@
       "btn_stop": "停止 ({time})",
       "song_title": "标题",
       "title": "歌曲信息",
-      "first_played": "首次播放"
+      "first_played": ""
     },
     "support": {
       "title": "支持我们",
@@ -237,13 +237,13 @@
   },
   "loading": "加载中…",
   "messages": {
-    "auth_success": "认证成功！",
+    "auth_success": "",
     "nice": "ＮＩＣＥ",
     "password_changed": "密码更新成功！",
     "reset_success": "密码重置说明已发到你的邮箱。",
     "success": "成功！",
     "saved": "已保存",
-    "reaction_tip": "喜欢了这首歌！双击喜欢按钮来收藏。试试吧！",
+    "reaction_tip": "",
     "profile_updated": "资料已更新。",
     "profile_deleted": "你的账户已被删除。"
   },

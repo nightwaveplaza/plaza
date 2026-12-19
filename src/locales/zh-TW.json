@@ -20,7 +20,7 @@
       "appearance": "外觀設定",
       "player": "播放器設定",
       "player_compact": "精簡模式",
-      "player_cover": "顯示歌曲封面",
+      "player_cover": "",
       "source": "來源",
       "taskbar": "工作列",
       "theme": "主題",
@@ -100,7 +100,7 @@
       "btn_stop": "停止 ({time})",
       "song_title": "歌名",
       "title": "歌曲資訊",
-      "first_played": "首次播放"
+      "first_played": ""
     },
     "support": {
       "title": "支持我們",
@@ -237,13 +237,13 @@
   },
   "loading": "載入中…",
   "messages": {
-    "auth_success": "驗證成功！",
+    "auth_success": "",
     "nice": "很棒",
     "password_changed": "密碼更新成功！",
     "reset_success": "密碼重設說明已發送到你的電子郵件。",
     "success": "成功！",
     "saved": "存檔",
-    "reaction_tip": "歌曲已點讚！快速點擊兩次喜歡按鈕即可收藏。動手試試吧！",
+    "reaction_tip": "",
     "profile_updated": "個人資料已更新。",
     "profile_deleted": "你的帳號已刪除。"
   },

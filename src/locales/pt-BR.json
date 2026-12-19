@@ -18,9 +18,9 @@
       "bottom": "Em Baixo",
       "author": "Créditos",
       "appearance": "Configurações de Estilo",
-      "player": "",
-      "player_compact": "",
-      "player_cover": "",
+      "player": "Configurações do Player",
+      "player_compact": "Modo compacto",
+      "player_cover": "Mostrar capa da música",
       "source": "Fonte",
       "taskbar": "Barra de Tarefas",
       "theme": "Tema",
@@ -193,7 +193,7 @@
     "change": "Trocar",
     "close": "Fechar",
     "save": "Salvar",
-    "retry": ""
+    "retry": "Tentar novamente"
   },
   "errors": {
     "error": "Erro",
@@ -223,7 +223,7 @@
     "song_not_found": "Música não encontrada.",
     "please_sign": "Por gentileza, acesse sua conta do Nightwave Plaza para usar essa função.",
     "reset_link_invalid": "O link de redefinição de senha expirou ou é inválido.",
-    "captcha_load": ""
+    "captcha_load": "Falha ao carregar o captcha."
   },
   "fields": {
     "current_password": "Digite sua senha atual para continuar.",

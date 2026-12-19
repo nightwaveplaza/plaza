@@ -18,6 +18,9 @@
       "bottom": "In basso",
       "author": "Autore",
       "appearance": "Aspetto",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Fonte",
       "taskbar": "Barra delle Applicazioni",
       "theme": "Tema",
@@ -189,7 +192,8 @@
     "ok": "OK",
     "change": "Cambia",
     "close": "Chiudi",
-    "save": "Salva"
+    "save": "Salva",
+    "retry": ""
   },
   "errors": {
     "error": "Errore",
@@ -218,7 +222,8 @@
     "user_not_found": "Utente non trovato.",
     "song_not_found": "Brano non trovato.",
     "please_sign": "Accedi al tuo account Nightwave Plaza per utilizzare questa funzione.",
-    "reset_link_invalid": "Il link per reimpostare la password è scaduto o non è valido."
+    "reset_link_invalid": "Il link per reimpostare la password è scaduto o non è valido.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Inserisci la tua password attuale per continuare",

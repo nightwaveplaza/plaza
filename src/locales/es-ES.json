@@ -20,7 +20,7 @@
       "appearance": "Configuraciones de apariencia",
       "player": "Configuraciones del reproductor",
       "player_compact": "Modo compacto",
-      "player_cover": "Mostrar portada de la canción",
+      "player_cover": "",
       "source": "Fuente",
       "taskbar": "Barra de tareas",
       "theme": "Tema",
@@ -100,7 +100,7 @@
       "btn_stop": "Detener ({time})",
       "song_title": "Título",
       "title": "Información de la canción",
-      "first_played": "Primer reproducción"
+      "first_played": ""
     },
     "support": {
       "title": "Apóyenos",
@@ -237,13 +237,13 @@
   },
   "loading": "Cargando…",
   "messages": {
-    "auth_success": "¡Autenticación exitosa!",
+    "auth_success": "",
     "nice": "B I E N",
     "password_changed": "¡La contraseña ha cambiado!",
     "reset_success": "Las instrucciones han sido enviadas a su correo electrónico.",
     "success": "¡Éxito!",
     "saved": "Guardado",
-    "reaction_tip": "Le ha gustado la canción. ¡Genial! Al hacer clic en el botón Me gusta dos veces, se agregará la canción a su lista de favoritos. ¡Pruébelo!",
+    "reaction_tip": "",
     "profile_updated": "Tu perfil ha sido actualizado.",
     "profile_deleted": "Tu cuenta ha sido eliminada."
   },

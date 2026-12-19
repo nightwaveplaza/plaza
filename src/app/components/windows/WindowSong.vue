@@ -26,7 +26,7 @@
             type="button"
             class="artwork simple-border"
             :disabled="!song?.data.artwork_src"
-            :aria-label="t('win.artwork.view')"
+            aria-label="View full-size cover art"
             :style="artwork ? { backgroundImage: `url('${artwork}')` } : undefined"
             @click="showArtwork"
           >

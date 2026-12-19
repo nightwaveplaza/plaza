@@ -10,8 +10,7 @@
   },
   "win": {
     "artwork": {
-      "title": "Cover Art",
-      "view": "View full-size cover art"
+      "title": "Cover Art"
     },
     "settings": {
       "tab_background": "Background",

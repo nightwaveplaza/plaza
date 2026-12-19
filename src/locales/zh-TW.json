@@ -18,9 +18,9 @@
       "bottom": "底部",
       "author": "作者",
       "appearance": "外觀設定",
-      "player": "",
-      "player_compact": "",
-      "player_cover": "",
+      "player": "播放器設定",
+      "player_compact": "精簡模式",
+      "player_cover": "顯示歌曲封面",
       "source": "來源",
       "taskbar": "工作列",
       "theme": "主題",
@@ -193,7 +193,7 @@
     "change": "更改",
     "close": "關閉",
     "save": "儲存",
-    "retry": ""
+    "retry": "重試"
   },
   "errors": {
     "error": "錯誤",
@@ -223,7 +223,7 @@
     "song_not_found": "查無此歌曲。",
     "please_sign": "請登入你的 Nightwave Plaza 帳號才能使用這項功能。",
     "reset_link_invalid": "密碼重設連結已失效或逾期。",
-    "captcha_load": ""
+    "captcha_load": "驗證碼載入失敗。"
   },
   "fields": {
     "current_password": "若要繼續，請輸入你現在的密碼",

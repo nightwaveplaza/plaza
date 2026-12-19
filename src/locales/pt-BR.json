@@ -4,7 +4,7 @@
     "ratings": "Mais Populares",
     "play_history": "Histórico",
     "support_us": "Apoie-nos",
-    "my_favorites": "Favoritas",
+    "my_favorites": "Favoritos",
     "my_profile": "Perfil",
     "settings": "Configurações"
   },
@@ -16,15 +16,15 @@
       "tab_language": "Idioma",
       "btn_random": "Aleatório",
       "bottom": "Em Baixo",
-      "author": "Créditos",
-      "appearance": "Configurações de Estilo",
+      "author": "Autor",
+      "appearance": "Configurações de aparência",
       "player": "Configurações do Player",
       "player_compact": "Modo compacto",
-      "player_cover": "",
+      "player_cover": "Mostrar capa",
       "source": "Fonte",
       "taskbar": "Barra de Tarefas",
       "theme": "Tema",
-      "title": "Configurações do Sistema",
+      "title": "Configurações do aplicativo",
       "top": "Em Cima",
       "audio_quality": "Qualidade do Áudio",
       "audio_quality_standard": "Padrão",
@@ -41,9 +41,9 @@
       "bg_mode_color": "Cor sólida",
       "bg_display": "Exibição",
       "bg_display_tile": "Lado a lado",
-      "bg_display_stretch": "Alongar",
+      "bg_display_stretch": "Esticar",
       "let_us_know": "Avise-nos",
-      "quality_changed": "Qualidade do áudio ajustada. Por gentileza, reinicie a transmissão."
+      "quality_changed": "A qualidade do áudio foi alterada. Reinicie a reprodução."
     },
     "about": {
       "btn_news": "Novidades",
@@ -51,7 +51,7 @@
       "tab_apps": "Aplicativos",
       "tab_credits": "Créditos",
       "tab_streams": "Transmissões",
-      "playlists": "Listas",
+      "playlists": "Listas de reprodução",
       "title": "Sobre",
       "version": "Versão",
       "contact_info": "Meios de Contato",
@@ -72,7 +72,7 @@
     },
     "player": {
       "btn_stop": "Parar",
-      "listeners": "{listeners} ouvinte(s).",
+      "listeners": "Ouvintes: {listeners}",
       "user": "Usuário: {user}",
       "volume": "Volume: {volume}%.",
       "volume_muted": "Volume: Mudo",
@@ -81,7 +81,7 @@
     },
     "ratings": {
       "btn_monthly": "Do Mês",
-      "btn_overtime": "De Todas",
+      "btn_overtime": "Geral",
       "btn_weekly": "Da Semana",
       "title": "Mais Populares"
     },
@@ -96,11 +96,11 @@
     "song": {
       "album": "Álbum",
       "artist": "Artista",
-      "btn_play_preview": "Tocar palinha",
+      "btn_play_preview": "Ouvir trecho",
       "btn_stop": "Parar ({time})",
       "song_title": "Título",
       "title": "Dados da Música",
-      "first_played": ""
+      "first_played": "Primeira vez no ar"
     },
     "support": {
       "title": "Apoie-nos",
@@ -111,7 +111,7 @@
     "user": {
       "btn_logout": "Sair",
       "title": "Perfil",
-      "registered": "Registrado",
+      "registered": "Data de cadastro",
       "statistics": "Estatísticas",
       "likes": "Curtidas",
       "favorites": "Favoritos",
@@ -119,8 +119,8 @@
     },
     "user_favorites": {
       "remove": "Remover",
-      "title": "Favoritas",
-      "list_empty": "Sua aba \"Favoritas\" está vazia. Clique no botão \"{icon}\" para adicionar músicas aqui."
+      "title": "Favoritos",
+      "list_empty": "Sua lista está vazia. Clique no botão {icon} para adicionar músicas."
     },
     "user_login": {
       "btn_register": "Cadastrar",
@@ -154,11 +154,11 @@
       "instruction": "Insira seu endereço de e-mail para receber um link de redefinição de senha."
     },
     "player_timer": {
-      "title": "Contagem",
+      "title": "Temporizador",
       "start": "Iniciar",
-      "timer_set": "Contagem Regressiva",
-      "info": "Defina um limite para a Contagem. A música vai parar automaticamente.",
-      "alert": "A música vai parar daqui a {minutes} minuto(s).",
+      "timer_set": "Temporizador ativado.",
+      "info": "Defina um temporizador para parar a reprodução automaticamente.",
+      "alert": "A reprodução vai parar em {minutes} min.",
       "stop": "Parar"
     },
     "user_profile_edit": {
@@ -203,8 +203,8 @@
     "fields": {
       "email_email": "E-mail inválido.",
       "email_required": "Insira seu e-mail, por gentileza.",
-      "username_min": "Esse usuário é muito curto.",
-      "username_max": "Esse usuário é muito longo.",
+      "username_min": "O nome de usuário é muito curto.",
+      "username_max": "O nome de usuário é muito longo.",
       "password_match": "As senhas não coincidem.",
       "email_unique": "Outro usuário já se cadastrou com esse endereço.",
       "username_required": "Por favor, insira seu usuário.",
@@ -213,7 +213,7 @@
       "captcha_invalid": "A resolução do Captcha foi malsucedida.",
       "password_min": "Essa senha é muito curta.",
       "current_password_required": "Insira sua senha atual.",
-      "username_unique": "Esse usuário já foi escolhido.",
+      "username_unique": "Esse nome de usuário já está em uso.",
       "username_alphadash": "Usuário inválido. Apenas letras, números e sublinhados são permitidos.",
       "delete_confirm_required": "Você deve confirmar a exclusão da conta."
     },
@@ -237,19 +237,19 @@
   },
   "loading": "Aguarde…",
   "messages": {
-    "auth_success": "",
+    "auth_success": "Login efetuado com sucesso.",
     "nice": "M A S S A",
     "password_changed": "Senha alterada!",
     "reset_success": "Enviamos as instruções para o seu e-mail.",
     "success": "Sucesso!",
     "saved": "Salvo",
-    "reaction_tip": "",
+    "reaction_tip": "Você curtiu a música! Clique mais uma vez no botão Curtir para adicioná-la aos favoritos. Experimente!",
     "profile_updated": "O perfil foi atualizado.",
     "profile_deleted": "Sua conta foi excluída."
   },
   "pagination": {
-    "pages": "{n} página(s).",
-    "songs": "{n} música(s)."
+    "pages": "Páginas: {n}",
+    "songs": "Músicas: {n}"
   },
   "name": "Português Brasileiro"
 }

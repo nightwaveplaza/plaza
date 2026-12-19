@@ -18,6 +18,9 @@
       "bottom": "Em Baixo",
       "author": "Créditos",
       "appearance": "Configurações de Estilo",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Fonte",
       "taskbar": "Barra de Tarefas",
       "theme": "Tema",
@@ -189,7 +192,8 @@
     "ok": "Confirmar",
     "change": "Trocar",
     "close": "Fechar",
-    "save": "Salvar"
+    "save": "Salvar",
+    "retry": ""
   },
   "errors": {
     "error": "Erro",
@@ -218,7 +222,8 @@
     "user_not_found": "Usuário não encontrado.",
     "song_not_found": "Música não encontrada.",
     "please_sign": "Por gentileza, acesse sua conta do Nightwave Plaza para usar essa função.",
-    "reset_link_invalid": "O link de redefinição de senha expirou ou é inválido."
+    "reset_link_invalid": "O link de redefinição de senha expirou ou é inválido.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Digite sua senha atual para continuar.",

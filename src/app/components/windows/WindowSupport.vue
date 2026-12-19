@@ -1,8 +1,8 @@
 <template>
   <win-window-body>
-    <win-row gap="sm" align="center">
+    <win-row gap="md" align="center">
       <img src="@app/assets/img/plaza.png" style="width: 64px" class="simple-border" alt="" />
-      <i18n-t keypath="win.support.description" tag="p">
+      <i18n-t keypath="win.support.description" tag="p" class="description">
         <template #nightwave_plaza>
           <strong>Nightwave Plaza</strong>
         </template>
@@ -57,6 +57,12 @@
 
 <style lang="scss">
   #window-support {
+    // Offset Tahoma line-height leading to optically center text against the logo
+    .description {
+      position: relative;
+      top: -1px;
+    }
+
     .app-icon {
       width: 40px;
       height: auto;

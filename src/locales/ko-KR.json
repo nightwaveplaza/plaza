@@ -20,7 +20,7 @@
       "appearance": "모양 설정",
       "player": "플레이어 설정",
       "player_compact": "컴팩트 모드",
-      "player_cover": "",
+      "player_cover": "커버 이미지 표시",
       "source": "출처",
       "taskbar": "작업 표시줄",
       "theme": "테마",
@@ -47,7 +47,7 @@
     },
     "about": {
       "btn_news": "새 소식",
-      "privacy_policy": "개인정보 보호",
+      "privacy_policy": "개인정보 처리방침",
       "tab_apps": "앱",
       "tab_credits": "제작진",
       "tab_streams": "스트림",
@@ -100,7 +100,7 @@
       "btn_stop": "정지 ({time})",
       "song_title": "제목",
       "title": "곡 정보",
-      "first_played": ""
+      "first_played": "최초 방송일"
     },
     "support": {
       "title": "후원하기",
@@ -237,13 +237,13 @@
   },
   "loading": "불러오는 중…",
   "messages": {
-    "auth_success": "",
+    "auth_success": "로그온했습니다.",
     "nice": "ＮＩＣＥ",
     "password_changed": "암호가 변경되었습니다!",
     "reset_success": "암호 재설정 안내를 전자 메일로 보냈습니다.",
     "success": "성공!",
     "saved": "저장됨",
-    "reaction_tip": "",
+    "reaction_tip": "이 곡에 좋아요를 눌렀어요! 좋아요 버튼을 한 번 더 누르면 즐겨찾기에 추가할 수 있어요. 한번 해 보세요!",
     "profile_updated": "프로필이 수정되었습니다.",
     "profile_deleted": "계정이 삭제되었습니다."
   },

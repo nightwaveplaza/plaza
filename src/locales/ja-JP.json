@@ -18,6 +18,9 @@
       "bottom": "下部",
       "author": "作者",
       "appearance": "外観の設定",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "画像元",
       "taskbar": "タスクバー",
       "theme": "テーマ",
@@ -189,7 +192,8 @@
     "ok": "OK",
     "change": "変更",
     "close": "閉じる",
-    "save": "保存"
+    "save": "保存",
+    "retry": ""
   },
   "errors": {
     "error": "エラー",
@@ -218,7 +222,8 @@
     "user_not_found": "ユーザーが見つかりません。",
     "song_not_found": "曲が見つかりません。",
     "please_sign": "この機能を使うにはログインしてください。",
-    "reset_link_invalid": "パスワードのリセット期限を過ぎているか、無効なアドレスです。"
+    "reset_link_invalid": "パスワードのリセット期限を過ぎているか、無効なアドレスです。",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "現在のパスワード",

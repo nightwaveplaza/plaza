@@ -20,7 +20,7 @@
       "appearance": "Appearance Settings",
       "player": "Player Settings",
       "player_compact": "Compact mode",
-      "player_cover": "Show song cover",
+      "player_cover": "Show cover art",
       "source": "Source",
       "taskbar": "Taskbar",
       "theme": "Theme",
@@ -100,7 +100,7 @@
       "btn_stop": "Stop ({time})",
       "song_title": "Title",
       "title": "Song Info",
-      "first_played": "First Played"
+      "first_played": "First Aired"
     },
     "support": {
       "title": "Support Us",
@@ -237,13 +237,13 @@
   },
   "loading": "Loading…",
   "messages": {
-    "auth_success": "Authentication successful!",
+    "auth_success": "Logged in successfully.",
     "nice": "N I C E",
     "password_changed": "Password updated successfully!",
     "reset_success": "Password reset instructions have been sent to your email.",
     "success": "Success!",
     "saved": "Saved",
-    "reaction_tip": "Song liked! Double-click the like button to add to favorites. Give it a try!",
+    "reaction_tip": "Song liked! Click the like button again to add to favorites. Give it a try!",
     "profile_updated": "Profile has been updated.",
     "profile_deleted": "Your account has been deleted."
   },

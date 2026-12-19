@@ -18,6 +18,9 @@
       "bottom": "नीचे",
       "author": "रचयिता",
       "appearance": "प्रकटन सेटिंग",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "स्रोत",
       "taskbar": "कार्यपट्टी",
       "theme": "थीम",
@@ -189,7 +192,8 @@
     "ok": "",
     "change": "",
     "close": "",
-    "save": ""
+    "save": "",
+    "retry": ""
   },
   "errors": {
     "error": "",
@@ -218,7 +222,8 @@
     "user_not_found": "",
     "song_not_found": "",
     "please_sign": "",
-    "reset_link_invalid": ""
+    "reset_link_invalid": "",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "",

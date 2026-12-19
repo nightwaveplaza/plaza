@@ -2,6 +2,7 @@ import type { App } from 'vue';
 import WinWindow from '@app/components/windows/WinWindow.vue';
 import WindowAbout from '@app/components/windows/WindowAbout.vue';
 import WindowAlert from '@app/components/windows/WindowAlert.vue';
+import WindowArtwork from '@app/components/windows/WindowArtwork.vue';
 import WindowHistory from '@app/components/windows/WindowHistory.vue';
 import WindowLoading from '@app/components/windows/WindowLoading.vue';
 import WindowNews from '@app/components/windows/WindowNews.vue';
@@ -27,6 +28,7 @@ export default {
     Vue.component('WinWindow', WinWindow);
     Vue.component('WindowAbout', WindowAbout);
     Vue.component('WindowAlert', WindowAlert);
+    Vue.component('WindowArtwork', WindowArtwork);
     Vue.component('WindowHistory', WindowHistory);
     Vue.component('WindowLoading', WindowLoading);
     Vue.component('WindowNews', WindowNews);

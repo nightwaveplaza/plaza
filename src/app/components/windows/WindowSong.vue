@@ -22,9 +22,13 @@
           </p>
         </win-stack>
         <div class="artwork-wrap">
-          <div
+          <button
+            type="button"
             class="artwork simple-border"
+            :disabled="!song?.data.artwork_src"
+            :aria-label="t('win.artwork.view')"
             :style="artwork ? { backgroundImage: `url('${artwork}')` } : undefined"
+            @click="showArtwork"
           >
             <win-sprite
               v-if="!artwork"
@@ -35,7 +39,7 @@
               :frame-duration="100"
               aria-hidden="true"
             />
-          </div>
+          </button>
         </div>
       </win-row>
     </win-panel>
@@ -76,7 +80,7 @@
 <script setup lang="ts">
   import { computed, inject, onBeforeUnmount, onMounted, type Ref, ref, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import type { SongWindowParams } from '@app/types';
+  import { type SongWindowParams, Win } from '@app/types';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
   import { fmtDate, fmtDuration } from '@app/utils/timeFormats.ts';
@@ -92,7 +96,7 @@
   const { showAlert } = useWindowDialogs();
   const { execute: addFavorite } = useApi(userFavoritesApi.addFavorite);
   const { execute: deleteFavorite } = useApi(userFavoritesApi.deleteFavorite);
-  const { openedWindows, closeWindow } = useWindows();
+  const { openedWindows, openWindow, closeWindow } = useWindows();
 
   const winId: Ref<string> | undefined = inject('windowId');
 
@@ -104,7 +108,7 @@
   const sending = ref(false);
   const playTimeLeft = ref(0);
   const songLength = computed(() => fmtDuration(song.value?.data.length ?? 0));
-  const artwork = computed(() => song.value?.data.artwork_src);
+  const artwork = computed(() => song.value?.data.artwork_sm_src);
   const favoriteColor = computed(() => (song.value?.current_user?.favorite_id ? '#FFD300' : ''));
   const playText = computed(() => {
     if (!song.value) {
@@ -118,6 +122,16 @@
 
   const { execute: getSong, data: song } = useApi(songApi.getSong);
   const { effectiveVolume } = useVolumeControl();
+
+  function showArtwork(): void {
+    const data = song.value?.data;
+    if (!data?.artwork_src) return;
+
+    openWindow(Win.ARTWORK, `artwork-${data.id}`, {
+      src: data.artwork_src,
+      alt: `${data.artist} - ${data.title}`,
+    });
+  }
 
   async function fetchSong(): Promise<void> {
     try {
@@ -226,9 +240,16 @@
     .artwork {
       position: relative;
       width: 100%;
+      display: block;
+      padding: 0;
+      background-color: transparent;
       aspect-ratio: 1 / 1;
       background-size: cover;
       background-position: center center;
+
+      &:enabled {
+        cursor: zoom-in;
+      }
 
       @supports not (aspect-ratio: 1 / 1) {
         &::before {

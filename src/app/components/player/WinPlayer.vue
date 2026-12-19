@@ -155,7 +155,7 @@
   const time = ref<InstanceType<typeof WinPlayerTime>>();
 
   const artwork = computed(() => {
-    return song.artwork_src ?? 'https://i.plaza.one/artwork_dead.jpg';
+    return song.artwork_sm_src ?? 'https://i.plaza.one/artwork_dead.jpg';
   });
 
   const playText = computed((): string => {
@@ -241,7 +241,7 @@
 
   .player-status-row {
     margin: 8px 0;
-    padding: 4px 0;
+    padding: 2px 0;
 
     @media (max-width: 575.98px) {
       margin: 4px 0;

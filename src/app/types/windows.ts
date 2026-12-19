@@ -35,7 +35,7 @@ export interface WindowState extends WindowConfig {
   isMinimized: boolean;
   zIndex: number;
 
-  params?: AlertWindowParams | SongWindowParams;
+  params?: WindowParams;
 }
 
 export interface AlertWindowParams {
@@ -47,3 +47,10 @@ export interface AlertWindowParams {
 export interface SongWindowParams {
   songId: string;
 }
+
+export interface ArtworkWindowParams {
+  src: string;
+  alt: string;
+}
+
+export type WindowParams = AlertWindowParams | SongWindowParams | ArtworkWindowParams;

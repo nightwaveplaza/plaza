@@ -9,6 +9,10 @@
     "settings": "Settings"
   },
   "win": {
+    "artwork": {
+      "title": "Cover Art",
+      "view": "View full-size cover art"
+    },
     "settings": {
       "tab_background": "Background",
       "tab_appearance": "Appearance",

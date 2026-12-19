@@ -10,7 +10,7 @@
           class="hover"
         >
           <td class="artwork-cell" style="width: 62px">
-            <img :src="f.song.artwork_src" alt="artwork" />
+            <img :src="f.song.artwork_sm_src" alt="artwork" />
           </td>
           <td class="song-cell show-info is-selectable" @click="showSongInfo(f.song.id)">
             <p>

@@ -24,6 +24,7 @@ export enum RatingsRange {
 export enum Win {
   ABOUT = 'about',
   ALERT = 'alert',
+  ARTWORK = 'artwork',
   HISTORY = 'history',
   LOADING = 'loading',
   NEWS = 'news',

@@ -484,7 +484,7 @@ export function useAudioPlayer(): {
         title: song.title,
         artist: song.artist,
         album: song.album,
-        artwork: [{ src: song.artwork_src ?? '', sizes: '500x500', type: 'image/jpg' }],
+        artwork: song.artwork_sm_src ? [{ src: song.artwork_sm_src }] : [],
       });
     }
   }

@@ -1,11 +1,5 @@
 import { ref } from 'vue';
-import {
-  type AlertWindowParams,
-  type SongWindowParams,
-  Win,
-  type WindowBounds,
-  type WindowState,
-} from '@app/types';
+import { Win, type WindowBounds, type WindowParams, type WindowState } from '@app/types';
 import { registry } from '@app/utils/windowsConfig.ts';
 
 const windows = ref(<Record<string, WindowState>>{});
@@ -13,11 +7,7 @@ const activeWindow = ref('');
 const activeZIndex = ref(100);
 const savedSizes = new Map<Win, { width: number; height?: number }>();
 
-function applyInstanceParams(
-  state: WindowState,
-  win: Win,
-  params?: AlertWindowParams | SongWindowParams,
-): void {
+function applyInstanceParams(state: WindowState, win: Win, params?: WindowParams): void {
   if (params === undefined) {
     return;
   }
@@ -56,11 +46,7 @@ export function useWindows() {
    * @param id
    * @param params
    */
-  const openWindow = (
-    win: Win,
-    id?: string,
-    params?: AlertWindowParams | SongWindowParams,
-  ): void => {
+  const openWindow = (win: Win, id?: string, params?: WindowParams): void => {
     const winId = id ?? win;
 
     if (winId in windows.value) {

@@ -118,17 +118,17 @@
           </win-row>
 
           <win-memo v-if="hasImageCredits && activeImage" class="bg-info">
-            <div v-if="hasSource" class="bg-info__row">
+            <div v-if="background.isAnimationMode.value || hasSource" class="bg-info__row">
               <b>{{ t('win.settings.source') }}: </b>
               <a
-                v-if="activeImage.source_link"
+                v-if="hasSource && activeImage.source_link"
                 :href="activeImage.source_link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {{ activeImage.source }}
               </a>
-              <span v-else>{{ activeImage.source }}</span>
+              <span v-else-if="hasSource">{{ activeImage.source }}</span>
             </div>
             <div class="bg-info__row">
               <b>{{ t('win.settings.author') }}: </b>

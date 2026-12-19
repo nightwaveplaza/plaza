@@ -61,7 +61,7 @@
   #window-player {
     .player-container {
       padding: 9px;
-      margin: 1px 1px 0 1px;
+      margin: 0 1px;
       box-shadow:
         inset calc(-1 * var(--ui-px, 1px)) calc(-1 * var(--ui-px, 1px)) 0 0 var(--forms-border-right),
         inset var(--ui-px, 1px) var(--ui-px, 1px) 0 0 var(--forms-border-left);

@@ -198,7 +198,7 @@
   }
 
   .win-window__menu {
-    margin: 1px 1px;
+    padding: 1px;
     color: var(--color);
     font-size: 0;
     -webkit-user-select: none;
@@ -209,7 +209,7 @@
       display: inline-block;
       font-size: $font-size;
       line-height: 13px;
-      padding: 3px 6px;
+      padding: 4px 6px;
       text-decoration: none;
 
       &::first-letter {

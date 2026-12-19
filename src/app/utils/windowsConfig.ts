@@ -13,6 +13,13 @@ export const registry: Record<Win, WindowConfig> = {
     icon: 'msg_warning',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
+  [Win.ARTWORK]: {
+    titleKey: 'win.artwork.title',
+    width: 508,
+    height: 528,
+    resizable: true,
+    icon: 'cd_audio',
+  },
   [Win.HISTORY]: {
     titleKey: 'win.history.title',
     width: 400,

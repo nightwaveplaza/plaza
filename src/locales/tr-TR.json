@@ -18,6 +18,9 @@
       "bottom": "Alt",
       "author": "Hazırlayan",
       "appearance": "Görünüm ayarları",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Kaynak",
       "taskbar": "Görev çubuğu",
       "theme": "Tema",
@@ -189,7 +192,8 @@
     "ok": "Tamam",
     "change": "Değiştir",
     "close": "Kapat",
-    "save": "Kaydet"
+    "save": "Kaydet",
+    "retry": ""
   },
   "errors": {
     "error": "Hata",
@@ -218,7 +222,8 @@
     "user_not_found": "Kullanıcı bulunamadı.",
     "song_not_found": "Şarkı bulunamadı.",
     "please_sign": "Bu özelliğe erişmek için lütfen Nightwave Plaza hesabınızda oturum açın.",
-    "reset_link_invalid": "Parola sıfırlama bağlantısı geçersiz veya süresi dolmuş."
+    "reset_link_invalid": "Parola sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Devam etmek için lütfen mevcut şifrenizi girin",

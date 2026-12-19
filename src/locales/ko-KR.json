@@ -18,9 +18,9 @@
       "bottom": "아래쪽",
       "author": "작가",
       "appearance": "모양 설정",
-      "player": "",
-      "player_compact": "",
-      "player_cover": "",
+      "player": "플레이어 설정",
+      "player_compact": "컴팩트 모드",
+      "player_cover": "곡 커버 표시",
       "source": "출처",
       "taskbar": "작업 표시줄",
       "theme": "테마",
@@ -193,7 +193,7 @@
     "change": "변경",
     "close": "닫기",
     "save": "저장",
-    "retry": ""
+    "retry": "다시 시도"
   },
   "errors": {
     "error": "오류",
@@ -223,7 +223,7 @@
     "song_not_found": "곡을 찾을 수 없습니다.",
     "please_sign": "이 기능을 사용하려면 Nightwave Plaza 계정으로 로그온하십시오.",
     "reset_link_invalid": "암호 재설정 링크가 유효하지 않거나 만료되었습니다.",
-    "captcha_load": ""
+    "captcha_load": "보안 확인을 불러오지 못했습니다."
   },
   "fields": {
     "current_password": "계속하려면 현재 암호를 입력하십시오",

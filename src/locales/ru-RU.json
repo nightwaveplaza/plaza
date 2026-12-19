@@ -18,6 +18,9 @@
       "bottom": "Снизу",
       "author": "Автор",
       "appearance": "Настройки вида",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Источник",
       "taskbar": "Панель задач",
       "theme": "Тема",
@@ -189,7 +192,8 @@
     "ok": "OK",
     "change": "Изменить",
     "close": "Закрыть",
-    "save": "Сохранить"
+    "save": "Сохранить",
+    "retry": ""
   },
   "errors": {
     "error": "Ошибка",
@@ -218,7 +222,8 @@
     "user_not_found": "Пользователь не найден.",
     "song_not_found": "Песня не найдена.",
     "please_sign": "Пожалуйста, войдите в свою учетную запись Nightwave Plaza, чтобы использовать эту функцию.",
-    "reset_link_invalid": "Ссылка для сброса пароля устарела или неверная."
+    "reset_link_invalid": "Ссылка для сброса пароля устарела или неверная.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Введите текущий пароль",

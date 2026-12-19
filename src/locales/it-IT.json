@@ -20,7 +20,7 @@
       "appearance": "Aspetto",
       "player": "Impostazioni Lettore",
       "player_compact": "Modalità compatta",
-      "player_cover": "Mostra copertina del brano",
+      "player_cover": "",
       "source": "Fonte",
       "taskbar": "Barra delle Applicazioni",
       "theme": "Tema",
@@ -100,7 +100,7 @@
       "btn_stop": "Ferma ({time})",
       "song_title": "Titolo",
       "title": "Informazioni Brano",
-      "first_played": "Prima riprodotto"
+      "first_played": ""
     },
     "support": {
       "title": "Supportaci",
@@ -237,13 +237,13 @@
   },
   "loading": "Caricamento…",
   "messages": {
-    "auth_success": "Autenticazione avvenuta con successo!",
+    "auth_success": "",
     "nice": "N I C E",
     "password_changed": "Password aggiornata!",
     "reset_success": "Le istruzioni sono state inviate alla tua email.",
     "success": "Completato!",
     "saved": "Salvato",
-    "reaction_tip": "La canzone ti è piaciuta. Ottimo! Cliccando il bottone like due volte aggiungerai la canzone alla lista dei tuo preferiti. Prova!",
+    "reaction_tip": "",
     "profile_updated": "Il profilo è stato aggiornato.",
     "profile_deleted": "Il tuo account è stato cancellato."
   },

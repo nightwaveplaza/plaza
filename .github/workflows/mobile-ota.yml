@@ -11,7 +11,7 @@ on:
 env:
   VITE_API_URL: https://api.plaza.one
   VITE_REVERB_APP_ID: ${{ secrets.VITE_REVERB_APP_ID }}
-  CDN_URL: https://assets.plaza.one
+  CDN_URL: https://updates.plaza.one
 
 jobs:
   build-mobile-ota:
@@ -40,14 +40,14 @@ jobs:
             RAW_VERSION=$(echo ${{ github.ref_name }} | sed 's/app-v//')
             echo "IS_DEV=false" >> $GITHUB_ENV
             echo "APP_VERSION=$RAW_VERSION" >> $GITHUB_ENV
-            echo "S3_PATH=app/$RAW_VERSION/build-mobile-$RAW_VERSION.zip" >> $GITHUB_ENV
+            echo "S3_PATH=$RAW_VERSION/build-mobile-$RAW_VERSION.zip" >> $GITHUB_ENV
             echo "::notice::Raw version $RAW_VERSION"
           else
             echo "::notice::Snapshot build selected"
             SHORT_SHA="${GITHUB_SHA::7}"
             echo "IS_DEV=true" >> $GITHUB_ENV
             echo "APP_VERSION=snapshot-$SHORT_SHA" >> $GITHUB_ENV
-            echo "S3_PATH=app/dev/build-mobile-snapshot-$SHORT_SHA.zip" >> $GITHUB_ENV
+            echo "S3_PATH=dev/build-mobile-snapshot-$SHORT_SHA.zip" >> $GITHUB_ENV
           fi
 
       # --- BUILD MOBILE ---
@@ -84,8 +84,8 @@ jobs:
           MIN_ANDROID=$(jq -r '.min_android_version' version_manifest.json)
           MIN_IOS=$(jq -r '.min_ios_version' version_manifest.json)
           
-          ANDROID_MANIFEST="app/manifest-android.json"
-          IOS_MANIFEST="app/manifest-ios.json"
+          ANDROID_MANIFEST="manifest-android.json"
+          IOS_MANIFEST="manifest-ios.json"
           
           # Set download url
           DOWNLOAD_URL="${{ env.CDN_URL }}/${{ env.S3_PATH }}"
@@ -133,7 +133,7 @@ jobs:
       - name: Update dev manifest
         if: env.IS_DEV == 'true'
         run: |
-          DEV_MANIFEST="app/dev-manifest.json"
+          DEV_MANIFEST="dev-manifest.json"
           DOWNLOAD_URL="${{ env.CDN_URL }}/${{ env.S3_PATH }}"
           FILE_HASH=$(sha256sum build-mobile-${{ env.APP_VERSION }}.zip | awk '{ print $1 }')
           UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")

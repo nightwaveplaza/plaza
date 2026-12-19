@@ -18,6 +18,9 @@
       "bottom": "A baix",
       "author": "Autor",
       "appearance": "Configuracions d'aparença",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Font",
       "taskbar": "Barra de tasques",
       "theme": "Tema",
@@ -189,7 +192,8 @@
     "ok": "Acceptar",
     "change": "Canviar",
     "close": "Tancar",
-    "save": "Desar"
+    "save": "Desar",
+    "retry": ""
   },
   "errors": {
     "error": "Error",
@@ -218,7 +222,8 @@
     "user_not_found": "Usuari no trobat.",
     "song_not_found": "Cançó no trobada.",
     "please_sign": "Si us plau, iniciï sessió al seu compte de Nightwave Plaza per fer ús d'aquesta funció.",
-    "reset_link_invalid": "L'enllaç per a restablir la contrasenya ha expirat o no és vàlid."
+    "reset_link_invalid": "L'enllaç per a restablir la contrasenya ha expirat o no és vàlid.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Contrasenya actual",

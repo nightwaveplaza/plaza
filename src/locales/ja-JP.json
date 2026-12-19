@@ -20,7 +20,7 @@
       "appearance": "外観の設定",
       "player": "プレーヤーの設定",
       "player_compact": "コンパクトモード",
-      "player_cover": "曲のカバーを表示",
+      "player_cover": "",
       "source": "画像元",
       "taskbar": "タスクバー",
       "theme": "テーマ",
@@ -100,7 +100,7 @@
       "btn_stop": "停止 ( {time} )",
       "song_title": "タイトル",
       "title": "楽曲情報",
-      "first_played": "初回再生日"
+      "first_played": ""
     },
     "support": {
       "title": "支援",
@@ -237,13 +237,13 @@
   },
   "loading": "読み込み中…",
   "messages": {
-    "auth_success": "認証成功！",
+    "auth_success": "",
     "nice": "ナ・イ・ス",
     "password_changed": "パスワードが変更されました！",
     "reset_success": "パスワード変更用のメールが入力したアドレスあてに送信されました。",
     "success": "成功！",
     "saved": "保存されました",
-    "reaction_tip": "この曲を気に入りましたね。「いいね！」ボタンを 2 回押すと、曲がお気に入りリストに追加されます。",
+    "reaction_tip": "",
     "profile_updated": "プロフィールが更新されました。",
     "profile_deleted": "アカウントが削除されました。"
   },

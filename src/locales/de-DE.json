@@ -9,6 +9,10 @@
     "settings": "Einstellungen"
   },
   "win": {
+    "artwork": {
+      "title": "",
+      "view": ""
+    },
     "settings": {
       "tab_background": "Hintergrund",
       "tab_appearance": "Darstellung",

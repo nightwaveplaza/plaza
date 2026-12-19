@@ -18,9 +18,9 @@
       "bottom": "Alt",
       "author": "Hazırlayan",
       "appearance": "Görünüm ayarları",
-      "player": "",
-      "player_compact": "",
-      "player_cover": "",
+      "player": "Oynatıcı Ayarları",
+      "player_compact": "Kompakt mod",
+      "player_cover": "Şarkı kapağını göster",
       "source": "Kaynak",
       "taskbar": "Görev çubuğu",
       "theme": "Tema",
@@ -193,7 +193,7 @@
     "change": "Değiştir",
     "close": "Kapat",
     "save": "Kaydet",
-    "retry": ""
+    "retry": "Yeniden dene"
   },
   "errors": {
     "error": "Hata",
@@ -223,7 +223,7 @@
     "song_not_found": "Şarkı bulunamadı.",
     "please_sign": "Bu özelliğe erişmek için lütfen Nightwave Plaza hesabınızda oturum açın.",
     "reset_link_invalid": "Parola sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
-    "captcha_load": ""
+    "captcha_load": "Captcha yüklenemedi."
   },
   "fields": {
     "current_password": "Devam etmek için lütfen mevcut şifrenizi girin",

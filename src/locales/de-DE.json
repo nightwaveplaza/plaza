@@ -20,7 +20,7 @@
       "appearance": "Erscheinungsbild-Einstellungen",
       "player": "Player-Einstellungen",
       "player_compact": "Kompaktmodus",
-      "player_cover": "Titelcover anzeigen",
+      "player_cover": "",
       "source": "Quelle",
       "taskbar": "Taskleiste",
       "theme": "Thema",
@@ -100,7 +100,7 @@
       "btn_stop": "Stop: ({time})",
       "song_title": "Titel",
       "title": "Titel-Info",
-      "first_played": "Erstmalig gespielt"
+      "first_played": ""
     },
     "support": {
       "title": "Spenden",
@@ -237,13 +237,13 @@
   },
   "loading": "Laden…",
   "messages": {
-    "auth_success": "Authentifizierung erfolgreich!",
+    "auth_success": "",
     "nice": "G E I L",
     "password_changed": "Passwort wurde erfolgreich geändert!",
     "reset_success": "Die Anweisungen wurde Dir per E-Mail gesendet.",
     "success": "Erfolg!",
     "saved": "Gespeichert",
-    "reaction_tip": "Du hast diesen Song ge-liked, schön! Klicke den Like-Button nochmal, um diesen Song zu deinen Favoriten hinzuzufügen. Versuch's mal!",
+    "reaction_tip": "",
     "profile_updated": "Das Profil wurde aktualisiert.",
     "profile_deleted": "Ihr Konto wurde gelöscht."
   },

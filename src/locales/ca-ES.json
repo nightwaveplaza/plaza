@@ -20,7 +20,7 @@
       "appearance": "Configuracions d'aparença",
       "player": "Configuracions del reproductor",
       "player_compact": "Mode compacte",
-      "player_cover": "",
+      "player_cover": "Mostra la portada",
       "source": "Font",
       "taskbar": "Barra de tasques",
       "theme": "Tema",
@@ -43,7 +43,7 @@
       "bg_display_tile": "Mosaic",
       "bg_display_stretch": "Estirat",
       "let_us_know": "Fes-nos-ho saber!",
-      "quality_changed": "La qualitat de l'àudio ha canviat. Si us plau, reiniciï la reproducció."
+      "quality_changed": "La qualitat de l’àudio ha canviat. Reinicia la reproducció."
     },
     "about": {
       "btn_news": "Novetats",
@@ -59,7 +59,7 @@
       "mobile_apps": "Les aplicacions oficials per a Android i iOS estan disponibles. Descarrega-les ara per escoltar al teu dispositiu mòbil.",
       "streams": "Transmissions",
       "welcome": "Benvinguts a l'estació de ràdio vaporwave i future funk online 24/7.",
-      "submission_form": "Vols enviar-nos música per a transmetre? Si us plau, utilitzi {link}:",
+      "submission_form": "Vols enviar música perquè soni a la ràdio? Fes servir aquest formulari:",
       "credits": {
         "created_by": "Pàgina web {nightwave_plaza} i aplicacions creades i mantingudes per {author}.",
         "music_backgrounds": "Tota la música i els fons pertanyen als seus respectius autors.",
@@ -73,7 +73,7 @@
     "player": {
       "btn_stop": "Aturar",
       "listeners": "Oients: {listeners}",
-      "user": "Registrat com: {user}",
+      "user": "Sessió iniciada com a: {user}",
       "volume": "Volum: {volume}%",
       "volume_muted": "Volum: Silenciat",
       "welcome": "Benvingut de nou!",
@@ -96,11 +96,11 @@
     "song": {
       "album": "Àlbum",
       "artist": "Artista",
-      "btn_play_preview": "Reproduir vista prèvia",
+      "btn_play_preview": "Escolta un fragment",
       "btn_stop": "Aturar ({time})",
       "song_title": "Títol",
       "title": "Informació de la cançó",
-      "first_played": ""
+      "first_played": "Primera emissió"
     },
     "support": {
       "title": "Ajudeu-nos",
@@ -111,7 +111,7 @@
     "user": {
       "btn_logout": "Tancar sessió",
       "title": "El meu perfil",
-      "registered": "Registrat",
+      "registered": "Data de registre",
       "statistics": "Estadístiques",
       "likes": "M'agrada",
       "favorites": "Preferits",
@@ -151,7 +151,7 @@
     },
     "user_reset": {
       "title": "Restablir contrasenya",
-      "instruction": "Introdueixi la seva adreça de correu electrònic i polsi el botó - li enviarem un correu electrònic amb un enllaç per a reiniciar la seva contrasenya."
+      "instruction": "Introdueix la teva adreça electrònica per rebre un enllaç per restablir la contrasenya."
     },
     "player_timer": {
       "title": "Temporitzador",
@@ -179,7 +179,7 @@
       "description": "Exporta la teva llista de preferits com a fitxer CSV. Fes clic a sota per començar.",
       "success": "Exportat amb èxit! El teu fitxer està llest per descarregar.",
       "error": "Exportació fallida. Si us plau, torna a provar-ho més tard.",
-      "btn_download": "Descarregar."
+      "btn_download": "Descarregar"
     },
     "loading": {
       "title": "Connectant a Nightwave Plaza",
@@ -237,13 +237,13 @@
   },
   "loading": "Carregant…",
   "messages": {
-    "auth_success": "",
+    "auth_success": "Sessió iniciada correctament.",
     "nice": "G U A I",
     "password_changed": "La contrasenya ha canviat!",
     "reset_success": "Les instruccions han sigut enviades al seu correu electrònic.",
     "success": "Èxit!",
     "saved": "Guardat",
-    "reaction_tip": "",
+    "reaction_tip": "T’ha agradat la cançó! Torna a prémer el botó M’agrada per afegir-la als preferits. Prova-ho!",
     "profile_updated": "El teu perfil ha sigut actualitzat.",
     "profile_deleted": "El teu compte ha estat esborrat."
   },

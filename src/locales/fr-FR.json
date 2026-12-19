@@ -20,7 +20,7 @@
       "appearance": "Paramètres d’apparence",
       "player": "Paramètres du lecteur",
       "player_compact": "Mode compact",
-      "player_cover": "Afficher la pochette du morceau",
+      "player_cover": "",
       "source": "Source",
       "taskbar": "Barre des tâches",
       "theme": "Thème",
@@ -100,7 +100,7 @@
       "btn_stop": "Arrêter ({time})",
       "song_title": "Titre",
       "title": "Infos sur le morceau",
-      "first_played": "Première diffusion"
+      "first_played": ""
     },
     "support": {
       "title": "Nous soutenir",
@@ -237,13 +237,13 @@
   },
   "loading": "Chargement…",
   "messages": {
-    "auth_success": "Authentification réussie !",
+    "auth_success": "",
     "nice": "N I C E",
     "password_changed": "Mot de passe mis à jour avec succès !",
     "reset_success": "Les instructions de réinitialisation ont été envoyées à ton e-mail.",
     "success": "Succès !",
     "saved": "Enregistré",
-    "reaction_tip": "Morceau aimé ! Double-clique sur le bouton J’aime pour l’ajouter aux favoris.",
+    "reaction_tip": "",
     "profile_updated": "Profil mis à jour.",
     "profile_deleted": "Ton compte a été supprimé."
   },

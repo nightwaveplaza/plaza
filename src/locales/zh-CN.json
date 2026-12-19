@@ -18,9 +18,9 @@
       "bottom": "底部",
       "author": "作者",
       "appearance": "外观设置",
-      "player": "",
-      "player_compact": "",
-      "player_cover": "",
+      "player": "播放器设置",
+      "player_compact": "精简模式",
+      "player_cover": "显示歌曲封面",
       "source": "来源",
       "taskbar": "任务栏",
       "theme": "主题",
@@ -193,7 +193,7 @@
     "change": "更改",
     "close": "关闭",
     "save": "保存",
-    "retry": ""
+    "retry": "重试"
   },
   "errors": {
     "error": "错误",
@@ -223,7 +223,7 @@
     "song_not_found": "歌曲未找到。",
     "please_sign": "请登录你的 Nightwave Plaza 账号使用此功能。",
     "reset_link_invalid": "密码重置链接无效或过期。",
-    "captcha_load": ""
+    "captcha_load": "人机验证加载失败。"
   },
   "fields": {
     "current_password": "请输入你目前的密码来继续",

@@ -9,6 +9,10 @@
     "settings": "Настройки"
   },
   "win": {
+    "artwork": {
+      "title": "",
+      "view": ""
+    },
     "settings": {
       "tab_background": "Фон",
       "tab_appearance": "Оформление",

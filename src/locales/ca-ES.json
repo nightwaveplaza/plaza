@@ -9,6 +9,10 @@
     "settings": "Configuració"
   },
   "win": {
+    "artwork": {
+      "title": "",
+      "view": ""
+    },
     "settings": {
       "tab_background": "Fons",
       "tab_appearance": "Aparença",

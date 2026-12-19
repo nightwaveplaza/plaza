@@ -20,7 +20,7 @@
       "appearance": "Configuracions d'aparença",
       "player": "Configuracions del reproductor",
       "player_compact": "Mode compacte",
-      "player_cover": "Mostrar la portada de la cançó",
+      "player_cover": "",
       "source": "Font",
       "taskbar": "Barra de tasques",
       "theme": "Tema",
@@ -100,7 +100,7 @@
       "btn_stop": "Aturar ({time})",
       "song_title": "Títol",
       "title": "Informació de la cançó",
-      "first_played": "Primera reproducció"
+      "first_played": ""
     },
     "support": {
       "title": "Ajudeu-nos",
@@ -237,13 +237,13 @@
   },
   "loading": "Carregant…",
   "messages": {
-    "auth_success": "Autentificació amb èxit!",
+    "auth_success": "",
     "nice": "G U A I",
     "password_changed": "La contrasenya ha canviat!",
     "reset_success": "Les instruccions han sigut enviades al seu correu electrònic.",
     "success": "Èxit!",
     "saved": "Guardat",
-    "reaction_tip": "T'ha agradat la cançó. Molt bé! Pitjant el botó \"M'agrada\" dos cops afegirà la cançó a la llista dels teus preferits. Prova-ho!",
+    "reaction_tip": "",
     "profile_updated": "El teu perfil ha sigut actualitzat.",
     "profile_deleted": "El teu compte ha estat esborrat."
   },

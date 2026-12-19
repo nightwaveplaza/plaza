@@ -18,6 +18,9 @@
       "bottom": "En bas",
       "author": "Auteur",
       "appearance": "Paramètres d’apparence",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Source",
       "taskbar": "Barre des tâches",
       "theme": "Thème",
@@ -189,7 +192,8 @@
     "ok": "OK",
     "change": "Modifier",
     "close": "Fermer",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "retry": ""
   },
   "errors": {
     "error": "Erreur",
@@ -218,7 +222,8 @@
     "user_not_found": "Utilisateur introuvable.",
     "song_not_found": "Morceau introuvable.",
     "please_sign": "Connecte-toi à ton compte Nightwave Plaza pour accéder à cette fonctionnalité.",
-    "reset_link_invalid": "Le lien de réinitialisation est invalide ou expiré."
+    "reset_link_invalid": "Le lien de réinitialisation est invalide ou expiré.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Saisis ton mot de passe actuel pour continuer",

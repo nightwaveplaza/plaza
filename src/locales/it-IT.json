@@ -1,7 +1,7 @@
 {
   "start_menu": {
     "about": "Chi siamo",
-    "ratings": "Valutazioni",
+    "ratings": "Classifiche",
     "play_history": "Cronologia",
     "support_us": "Supportaci",
     "my_favorites": "Preferiti",
@@ -9,6 +9,9 @@
     "settings": "Impostazioni"
   },
   "win": {
+    "artwork": {
+      "title": "Copertina"
+    },
     "settings": {
       "tab_background": "Sfondo",
       "tab_appearance": "Aspetto",
@@ -18,6 +21,9 @@
       "bottom": "In basso",
       "author": "Autore",
       "appearance": "Aspetto",
+      "player": "Impostazioni Lettore",
+      "player_compact": "Modalità compatta",
+      "player_cover": "Mostra copertina",
       "source": "Fonte",
       "taskbar": "Barra delle Applicazioni",
       "theme": "Tema",
@@ -39,7 +45,7 @@
       "bg_display": "Visualizzazione",
       "bg_display_tile": "Affianca",
       "bg_display_stretch": "Estendi",
-      "let_us_know": "Facci  sapere!",
+      "let_us_know": "Facci sapere!",
       "quality_changed": "La qualità audio è cambiata. Riavvia la riproduzione."
     },
     "about": {
@@ -58,7 +64,7 @@
       "welcome": "Benvenuti alla stazione radio online 24/7 di vaporwave e future funk.",
       "submission_form": "Vuoi inviare musica per la trasmissione? Usa:",
       "credits": {
-        "created_by": "{nightwave_plaza} sito web e applicazioni create e mantenute da {author}.",
+        "created_by": "Il sito e le app di {nightwave_plaza} sono sviluppati e mantenuti da {author}.",
         "music_backgrounds": "Tutta la musica e gli sfondi appartengono ai rispettivi autori.",
         "content_by": "I contenuti musicali sono forniti da artisti ed etichette discografiche. In caso di dubbi relativi al copyright, inviare un'e-mail all'indirizzo {email}."
       }
@@ -80,7 +86,7 @@
       "btn_monthly": "Mensile",
       "btn_overtime": "Di sempre",
       "btn_weekly": "Settimanale",
-      "title": "Valutazioni"
+      "title": "Classifiche"
     },
     "settings_language": {
       "select": "Seleziona lingua",
@@ -96,8 +102,8 @@
       "btn_play_preview": "Riproduci anteprima",
       "btn_stop": "Ferma ({time})",
       "song_title": "Titolo",
-      "title": "Informazioni Brano",
-      "first_played": "Prima riprodotto"
+      "title": "Informazioni sul brano",
+      "first_played": "Prima messa in onda"
     },
     "support": {
       "title": "Supportaci",
@@ -106,11 +112,11 @@
       "select_platform": "Seleziona piattaforma"
     },
     "user": {
-      "btn_logout": "Log Out",
+      "btn_logout": "Esci",
       "title": "Il Mio Profilo",
-      "registered": "Registrato",
+      "registered": "Data di registrazione",
       "statistics": "Statistiche",
-      "likes": "Piace",
+      "likes": "Mi piace",
       "favorites": "Preferiti",
       "account": "Account"
     },
@@ -152,7 +158,7 @@
     },
     "player_timer": {
       "title": "Timer di Spegnimento",
-      "start": "Start",
+      "start": "Avvia",
       "timer_set": "Timer impostato.",
       "info": "Imposta l'orario per il timer di spegnimento. La musica si fermerà automaticamente.",
       "alert": "La musica si fermerà dopo {minutes} minuto(i).",
@@ -189,7 +195,8 @@
     "ok": "OK",
     "change": "Cambia",
     "close": "Chiudi",
-    "save": "Salva"
+    "save": "Salva",
+    "retry": "Riprova"
   },
   "errors": {
     "error": "Errore",
@@ -218,7 +225,8 @@
     "user_not_found": "Utente non trovato.",
     "song_not_found": "Brano non trovato.",
     "please_sign": "Accedi al tuo account Nightwave Plaza per utilizzare questa funzione.",
-    "reset_link_invalid": "Il link per reimpostare la password è scaduto o non è valido."
+    "reset_link_invalid": "Il link per reimpostare la password è scaduto o non è valido.",
+    "captcha_load": "Impossibile caricare il captcha."
   },
   "fields": {
     "current_password": "Inserisci la tua password attuale per continuare",
@@ -232,13 +240,13 @@
   },
   "loading": "Caricamento…",
   "messages": {
-    "auth_success": "Autenticazione avvenuta con successo!",
+    "auth_success": "Accesso effettuato.",
     "nice": "N I C E",
     "password_changed": "Password aggiornata!",
     "reset_success": "Le istruzioni sono state inviate alla tua email.",
     "success": "Completato!",
     "saved": "Salvato",
-    "reaction_tip": "La canzone ti è piaciuta. Ottimo! Cliccando il bottone like due volte aggiungerai la canzone alla lista dei tuo preferiti. Prova!",
+    "reaction_tip": "Hai messo Mi piace a questo brano! Premi di nuovo il pulsante Mi piace per aggiungerlo ai preferiti. Prova!",
     "profile_updated": "Il profilo è stato aggiornato.",
     "profile_deleted": "Il tuo account è stato cancellato."
   },

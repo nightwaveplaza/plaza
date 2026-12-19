@@ -9,6 +9,9 @@
     "settings": "Paramètres"
   },
   "win": {
+    "artwork": {
+      "title": "Pochette"
+    },
     "settings": {
       "tab_background": "Arrière-plan",
       "tab_appearance": "Apparence",
@@ -18,6 +21,9 @@
       "bottom": "En bas",
       "author": "Auteur",
       "appearance": "Paramètres d’apparence",
+      "player": "Paramètres du lecteur",
+      "player_compact": "Mode compact",
+      "player_cover": "Afficher la pochette",
       "source": "Source",
       "taskbar": "Barre des tâches",
       "theme": "Thème",
@@ -55,7 +61,7 @@
       "submissions": "Propositions",
       "mobile_apps": "Les applications officielles Android et iOS sont disponibles. Téléchargez-les pour écouter sur mobile.",
       "streams": "Flux",
-      "welcome": "Bienvenue sur la radio 24/7 en ligne de vaporwave et future funk.",
+      "welcome": "Bienvenue sur la radio en ligne de vaporwave et de future funk, 24 h/24 et 7 j/7.",
       "submission_form": "Vous voulez proposer un morceau ? Utilisez ce formulaire :",
       "credits": {
         "created_by": "Le site et les applications {nightwave_plaza} sont créés et maintenus par {author}.",
@@ -78,7 +84,7 @@
     },
     "ratings": {
       "btn_monthly": "Mensuel",
-      "btn_overtime": "Tout temps",
+      "btn_overtime": "Depuis le début",
       "btn_weekly": "Hebdomadaire",
       "title": "Classements"
     },
@@ -102,7 +108,7 @@
     "support": {
       "title": "Nous soutenir",
       "thanks": "Merci pour tes dons. Tout contribue directement au fonctionnement de la station.",
-      "description": "{nightwave_plaza} est une radio gratuite et non-commerciale financée par ses auditeurs. Pour nous aider à payer les serveurs, choisis une plateforme ci-dessous.",
+      "description": "{nightwave_plaza} est une radio gratuite et non commerciale financée par ses auditeurs. Pour nous aider à financer l’hébergement et la maintenance des serveurs, choisis une plateforme ci-dessous.",
       "select_platform": "Choisir une plateforme"
     },
     "user": {
@@ -168,7 +174,7 @@
       "warn2": "— Le compte sera supprimé immédiatement.",
       "warn3": "— Toutes tes données seront perdues pour toujours.",
       "warn4": "— La récupération est impossible.",
-      "warn5": "— Tu pourras te réinscrire avec le même nom et e-mail (si disponible)."
+      "warn5": "— Tu pourras te réinscrire avec le même nom d’utilisateur et la même adresse e-mail, s’ils sont encore disponibles."
     },
     "user_favorites_export": {
       "btn_export": "Exporter",
@@ -189,13 +195,14 @@
     "ok": "OK",
     "change": "Modifier",
     "close": "Fermer",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "retry": "Réessayer"
   },
   "errors": {
     "error": "Erreur",
     "user_fetch": "Impossible de récupérer les données utilisateur.",
     "server": "Erreur interne du serveur.",
-    "enter_user_pass": "Veuillez saisir un nom d’utilisateur et un mot de passe.",
+    "enter_user_pass": "Saisis ton nom d’utilisateur et ton mot de passe.",
     "fields": {
       "email_email": "Adresse e-mail invalide.",
       "email_required": "L’e-mail est obligatoire.",
@@ -203,7 +210,7 @@
       "username_max": "Le nom d’utilisateur est trop long.",
       "password_match": "Les mots de passe ne correspondent pas.",
       "email_unique": "Un utilisateur avec cet e-mail existe déjà.",
-      "username_required": "Veuillez saisir un nom d’utilisateur.",
+      "username_required": "Saisis ton nom d’utilisateur.",
       "password_required": "Le mot de passe est obligatoire.",
       "current_password_invalid": "Mot de passe actuel incorrect.",
       "captcha_invalid": "Réponse captcha invalide.",
@@ -218,7 +225,8 @@
     "user_not_found": "Utilisateur introuvable.",
     "song_not_found": "Morceau introuvable.",
     "please_sign": "Connecte-toi à ton compte Nightwave Plaza pour accéder à cette fonctionnalité.",
-    "reset_link_invalid": "Le lien de réinitialisation est invalide ou expiré."
+    "reset_link_invalid": "Le lien de réinitialisation est invalide ou expiré.",
+    "captcha_load": "Impossible de charger le captcha."
   },
   "fields": {
     "current_password": "Saisis ton mot de passe actuel pour continuer",
@@ -232,13 +240,13 @@
   },
   "loading": "Chargement…",
   "messages": {
-    "auth_success": "Authentification réussie !",
+    "auth_success": "Connexion réussie.",
     "nice": "N I C E",
     "password_changed": "Mot de passe mis à jour avec succès !",
     "reset_success": "Les instructions de réinitialisation ont été envoyées à ton e-mail.",
     "success": "Succès !",
     "saved": "Enregistré",
-    "reaction_tip": "Morceau aimé ! Double-clique sur le bouton J’aime pour l’ajouter aux favoris.",
+    "reaction_tip": "Tu as aimé ce morceau ! Clique à nouveau sur le bouton J’aime pour l’ajouter à tes favoris. Essaie !",
     "profile_updated": "Profil mis à jour.",
     "profile_deleted": "Ton compte a été supprimé."
   },

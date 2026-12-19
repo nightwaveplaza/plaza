@@ -9,6 +9,9 @@
     "settings": "设置"
   },
   "win": {
+    "artwork": {
+      "title": "封面"
+    },
     "settings": {
       "tab_background": "背景",
       "tab_appearance": "外观",
@@ -18,6 +21,9 @@
       "bottom": "底部",
       "author": "作者",
       "appearance": "外观设置",
+      "player": "播放器设置",
+      "player_compact": "精简模式",
+      "player_cover": "显示封面",
       "source": "来源",
       "taskbar": "任务栏",
       "theme": "主题",
@@ -47,24 +53,24 @@
       "privacy_policy": "隐私政策",
       "tab_apps": "应用",
       "tab_credits": "鸣谢",
-      "tab_streams": "串流",
+      "tab_streams": "音频流",
       "playlists": "播放列表",
       "title": "关于",
       "version": "版本",
       "contact_info": "联系信息",
-      "submissions": "提交",
+      "submissions": "音乐投稿",
       "mobile_apps": "现在下载官方 Android 和 iOS 应用就能在你的移动设备上收听。",
-      "streams": "串流",
+      "streams": "音频流",
       "welcome": "欢迎来到 24/7 在线蒸汽波和未来放克电台。",
       "submission_form": "想提交音乐供广播吗？请填写这个表单：",
       "credits": {
-        "created_by": "{nightwave_plaza} 网站和应用是 {author} 创造并维护的。",
+        "created_by": "{nightwave_plaza} 的网站和应用由 {author} 开发和维护。",
         "music_backgrounds": "所有音乐和背景都归各自作者所有。",
         "content_by": "音乐内容由艺术家和厂牌提供。如果你对任何版权有担忧，请发邮件到 {email}。"
       }
     },
     "history": {
-      "showing_history": "显示历史：{from} — {to}",
+      "showing_history": "记录范围：{from} — {to}",
       "title": "播放历史"
     },
     "player": {
@@ -92,12 +98,12 @@
     },
     "song": {
       "album": "专辑",
-      "artist": "艺术家",
-      "btn_play_preview": "播放预览",
+      "artist": "艺人",
+      "btn_play_preview": "试听",
       "btn_stop": "停止 ({time})",
       "song_title": "标题",
       "title": "歌曲信息",
-      "first_played": "首次播放"
+      "first_played": "首次播出"
     },
     "support": {
       "title": "支持我们",
@@ -167,8 +173,8 @@
       "warn1": "此操作会永久删除你的 Nightwave Plaza 账号。",
       "warn2": "— 账号会被立即删除。",
       "warn3": "— 你的全部数据都会永久丢失。",
-      "warn4": "— 账户不可能恢复。",
-      "warn5": "— 你可以用相同的邮箱和用户名再次注册（如果可用）"
+      "warn4": "— 账号无法恢复。",
+      "warn5": "— 如果用户名和邮箱仍可使用，你可以用它们重新注册。"
     },
     "user_favorites_export": {
       "btn_export": "导出",
@@ -189,7 +195,8 @@
     "ok": "确定",
     "change": "更改",
     "close": "关闭",
-    "save": "保存"
+    "save": "保存",
+    "retry": "重试"
   },
   "errors": {
     "error": "错误",
@@ -198,11 +205,11 @@
     "enter_user_pass": "请输入一个用户名和密码。",
     "fields": {
       "email_email": "无效邮箱地址。",
-      "email_required": "需要邮箱。",
+      "email_required": "请输入邮箱地址。",
       "username_min": "用户名太短了。",
       "username_max": "用户名太长了。",
       "password_match": "密码不匹配。",
-      "email_unique": "该邮件用户已被注册。",
+      "email_unique": "该邮箱已被注册。",
       "username_required": "请输入用户名。",
       "password_required": "需要密码。",
       "current_password_invalid": "当前密码不正确。",
@@ -211,14 +218,15 @@
       "current_password_required": "需要当前密码。",
       "username_unique": "用户名已被使用。",
       "username_alphadash": "用户名只能包含字母、数字和下划线。",
-      "delete_confirm_required": "你须确认账号已删除。"
+      "delete_confirm_required": "请确认删除账号。"
     },
     "network_fail": "网络不可用。",
     "invalid_user_password": "无效用户名或密码。",
     "user_not_found": "用户未找到。",
     "song_not_found": "歌曲未找到。",
     "please_sign": "请登录你的 Nightwave Plaza 账号使用此功能。",
-    "reset_link_invalid": "密码重置链接无效或过期。"
+    "reset_link_invalid": "密码重置链接无效或过期。",
+    "captcha_load": "人机验证加载失败。"
   },
   "fields": {
     "current_password": "请输入你目前的密码来继续",
@@ -232,13 +240,13 @@
   },
   "loading": "加载中…",
   "messages": {
-    "auth_success": "认证成功！",
+    "auth_success": "登录成功。",
     "nice": "ＮＩＣＥ",
     "password_changed": "密码更新成功！",
     "reset_success": "密码重置说明已发到你的邮箱。",
     "success": "成功！",
     "saved": "已保存",
-    "reaction_tip": "喜欢了这首歌！双击喜欢按钮来收藏。试试吧！",
+    "reaction_tip": "已为歌曲点赞！再次点击喜欢按钮即可添加到收藏。试试吧！",
     "profile_updated": "资料已更新。",
     "profile_deleted": "你的账户已被删除。"
   },

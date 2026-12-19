@@ -9,6 +9,9 @@
     "settings": ""
   },
   "win": {
+    "artwork": {
+      "title": ""
+    },
     "settings": {
       "tab_background": "",
       "tab_appearance": "",
@@ -18,6 +21,9 @@
       "bottom": "Dole",
       "author": "Autor",
       "appearance": "Nastavení Vzhledu",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Zdroj",
       "taskbar": "Hlavní Lišta",
       "theme": "Téma",
@@ -189,7 +195,8 @@
     "ok": "",
     "change": "",
     "close": "",
-    "save": ""
+    "save": "",
+    "retry": ""
   },
   "errors": {
     "error": "",
@@ -218,7 +225,8 @@
     "user_not_found": "",
     "song_not_found": "",
     "please_sign": "",
-    "reset_link_invalid": ""
+    "reset_link_invalid": "",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "",

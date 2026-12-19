@@ -9,6 +9,9 @@
     "settings": ""
   },
   "win": {
+    "artwork": {
+      "title": ""
+    },
     "settings": {
       "tab_background": "",
       "tab_appearance": "",
@@ -18,6 +21,9 @@
       "bottom": "नीचे",
       "author": "रचयिता",
       "appearance": "प्रकटन सेटिंग",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "स्रोत",
       "taskbar": "कार्यपट्टी",
       "theme": "थीम",
@@ -97,7 +103,7 @@
       "btn_stop": "रोकें ({समय})",
       "song_title": "शीर्षक",
       "title": "गाने की जानकारी",
-      "first_played": "पहला संगीत"
+      "first_played": ""
     },
     "support": {
       "title": "हमारी सहायता करें",
@@ -189,7 +195,8 @@
     "ok": "",
     "change": "",
     "close": "",
-    "save": ""
+    "save": "",
+    "retry": ""
   },
   "errors": {
     "error": "",
@@ -218,7 +225,8 @@
     "user_not_found": "",
     "song_not_found": "",
     "please_sign": "",
-    "reset_link_invalid": ""
+    "reset_link_invalid": "",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "",

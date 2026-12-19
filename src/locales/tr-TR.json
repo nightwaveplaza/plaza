@@ -1,7 +1,7 @@
 {
   "start_menu": {
     "about": "Hakkında",
-    "ratings": "Değerlendirmeler",
+    "ratings": "Sıralamalar",
     "play_history": "Dinleme geçmişi",
     "support_us": "Destek ol",
     "my_favorites": "Favorilerim",
@@ -9,15 +9,21 @@
     "settings": "Ayarlar"
   },
   "win": {
+    "artwork": {
+      "title": "Kapak görseli"
+    },
     "settings": {
       "tab_background": "Arka Plan",
       "tab_appearance": "Görünüm",
       "tab_audio": "Ses",
       "tab_language": "Dil",
-      "btn_random": "Karışık",
+      "btn_random": "Rastgele",
       "bottom": "Alt",
       "author": "Hazırlayan",
       "appearance": "Görünüm ayarları",
+      "player": "Oynatıcı Ayarları",
+      "player_compact": "Kompakt mod",
+      "player_cover": "Kapak görselini göster",
       "source": "Kaynak",
       "taskbar": "Görev çubuğu",
       "theme": "Tema",
@@ -40,23 +46,23 @@
       "bg_display_tile": "Döşe",
       "bg_display_stretch": "Uzat",
       "let_us_know": "Bize bildirin!",
-      "quality_changed": "Ses kalitesi değiştirildi. Lütfen oynatıcıyı yeniden başlatınız."
+      "quality_changed": "Ses kalitesi değişti. Lütfen oynatmayı yeniden başlatın."
     },
     "about": {
       "btn_news": "Haberler",
       "privacy_policy": "Gizlilik Politikası",
       "tab_apps": "Uygulamalar",
       "tab_credits": "Bilgilendirme",
-      "tab_streams": "Dinleyiciler",
+      "tab_streams": "Yayın akışları",
       "playlists": "Oynatma Listesi",
       "title": "Hakkında",
       "version": "Versiyon",
       "contact_info": "İletişim bilgileri",
       "submissions": "Başvurular",
       "mobile_apps": "Resmi Android ve iOS uygulamaları mevcuttur. Mobil cihazınızda dinlemek için şimdi indirin.",
-      "streams": "Dinleyiciler",
+      "streams": "Yayın akışları",
       "welcome": "Kesintisiz 7/24 çevrimiçi vaporwave ve future funk radyosuna Hoşgeldin.",
-      "submission_form": "Yayın için müzik göndermek ister misiniz? Lütfen adresini kullanın:",
+      "submission_form": "Yayında çalınması için müzik göndermek ister misiniz? Lütfen bu formu kullanın:",
       "credits": {
         "created_by": "{nightwave_plaza} web sitesi ve uygulamalar {author} tarafından oluşturulur ve sürdürülür.",
         "music_backgrounds": "Tüm müzikler ve arka planlar ilgili yazarlarına aittir.",
@@ -70,7 +76,7 @@
     "player": {
       "btn_stop": "Dur",
       "listeners": "Dinleyiciler: {listeners}",
-      "user": "Olarak giriş yaptı: {user}",
+      "user": "Oturum açan: {user}",
       "volume": "Ses: {volume}%",
       "volume_muted": "Ses: Sessiz",
       "welcome": "Tekrar hoş geldin!",
@@ -80,7 +86,7 @@
       "btn_monthly": "Aylık",
       "btn_overtime": "Tüm Zamanlar",
       "btn_weekly": "Haftalık",
-      "title": "Derecelerim"
+      "title": "Sıralamalar"
     },
     "settings_language": {
       "select": "Dil Seçiniz",
@@ -93,11 +99,11 @@
     "song": {
       "album": "Albüm",
       "artist": "Sanatçı",
-      "btn_play_preview": "Dinlenme Önizlemesi",
+      "btn_play_preview": "Önizlemeyi dinle",
       "btn_stop": "Durdur ({time})",
       "song_title": "Başlık",
       "title": "Şarkı Bilgisi",
-      "first_played": "İlk dinlenen"
+      "first_played": "İlk yayın tarihi"
     },
     "support": {
       "title": "Bize Destek Ol^^",
@@ -107,12 +113,12 @@
     },
     "user": {
       "btn_logout": "Çıkış Yap",
-      "title": "Hesabım",
-      "registered": "Kayıtlı",
+      "title": "Profilim",
+      "registered": "Kayıt tarihi",
       "statistics": "İstatistikler",
       "likes": "Beğendiklerim",
       "favorites": "Favorilerim",
-      "account": "Hesabım"
+      "account": "Hesap"
     },
     "user_favorites": {
       "remove": "Sil",
@@ -172,8 +178,8 @@
     },
     "user_favorites_export": {
       "btn_export": "Dışa aktar",
-      "title": "Sık Kullanılanları Dışa Aktar",
-      "description": "Sık kullanılanlar listenizi CSV dosyası olarak dışa aktarın. Başlamak için aşağıya tıklayın.",
+      "title": "Favorileri dışa aktar",
+      "description": "Favori listenizi CSV dosyası olarak dışa aktarın. Başlamak için aşağıdaki düğmeye tıklayın.",
       "success": "Dışa aktarma başarılı! Dosyanız indirilmeye hazır.",
       "error": "Dışa aktarma başarısız oldu. Lütfen daha sonra tekrar deneyin.",
       "btn_download": "İndir"
@@ -189,7 +195,8 @@
     "ok": "Tamam",
     "change": "Değiştir",
     "close": "Kapat",
-    "save": "Kaydet"
+    "save": "Kaydet",
+    "retry": "Yeniden dene"
   },
   "errors": {
     "error": "Hata",
@@ -218,7 +225,8 @@
     "user_not_found": "Kullanıcı bulunamadı.",
     "song_not_found": "Şarkı bulunamadı.",
     "please_sign": "Bu özelliğe erişmek için lütfen Nightwave Plaza hesabınızda oturum açın.",
-    "reset_link_invalid": "Parola sıfırlama bağlantısı geçersiz veya süresi dolmuş."
+    "reset_link_invalid": "Parola sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
+    "captcha_load": "Captcha yüklenemedi."
   },
   "fields": {
     "current_password": "Devam etmek için lütfen mevcut şifrenizi girin",
@@ -232,13 +240,13 @@
   },
   "loading": "Yükleniyor…",
   "messages": {
-    "auth_success": "Kimlik doğrulama başarılı!",
+    "auth_success": "Başarıyla oturum açıldı.",
     "nice": "N I C E",
     "password_changed": "Şifre başarıyla güncellendi!",
     "reset_success": "Şifre sıfırlama talimatları e-postanıza gönderilmiştir.",
     "success": "Başarılı!",
-    "saved": "Kurtarıldı",
-    "reaction_tip": "Şarkı beğenildi! Favorilere eklemek için beğen düğmesine çift tıklayın. Bir deneyin!",
+    "saved": "Kaydedildi",
+    "reaction_tip": "Şarkı beğenildi! Favorilere eklemek için beğen düğmesine bir kez daha basın. Deneyin!",
     "profile_updated": "Profil güncellendi.",
     "profile_deleted": "Hesabınız silindi."
   },

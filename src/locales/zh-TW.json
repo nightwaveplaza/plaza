@@ -5,10 +5,13 @@
     "play_history": "播放紀錄",
     "support_us": "支持我們",
     "my_favorites": "我的最愛",
-    "my_profile": "個人檔案",
+    "my_profile": "個人資料",
     "settings": "設定"
   },
   "win": {
+    "artwork": {
+      "title": "封面"
+    },
     "settings": {
       "tab_background": "背景",
       "tab_appearance": "外觀",
@@ -18,6 +21,9 @@
       "bottom": "底部",
       "author": "作者",
       "appearance": "外觀設定",
+      "player": "播放器設定",
+      "player_compact": "精簡模式",
+      "player_cover": "顯示封面",
       "source": "來源",
       "taskbar": "工作列",
       "theme": "主題",
@@ -92,12 +98,12 @@
     },
     "song": {
       "album": "專輯",
-      "artist": "創作者",
-      "btn_play_preview": "預覽播放",
+      "artist": "演出者",
+      "btn_play_preview": "試聽",
       "btn_stop": "停止 ({time})",
       "song_title": "歌名",
       "title": "歌曲資訊",
-      "first_played": "首次播放"
+      "first_played": "首次播出"
     },
     "support": {
       "title": "支持我們",
@@ -108,7 +114,7 @@
     "user": {
       "btn_logout": "登出",
       "title": "個人資料",
-      "registered": "已註冊",
+      "registered": "註冊日期",
       "statistics": "統計資料",
       "likes": "按讚數",
       "favorites": "最愛",
@@ -186,10 +192,11 @@
   "buttons": {
     "apply": "套用",
     "cancel": "取消",
-    "ok": "好",
+    "ok": "確定",
     "change": "更改",
     "close": "關閉",
-    "save": "儲存"
+    "save": "儲存",
+    "retry": "重試"
   },
   "errors": {
     "error": "錯誤",
@@ -218,7 +225,8 @@
     "user_not_found": "找不到該用戶。",
     "song_not_found": "查無此歌曲。",
     "please_sign": "請登入你的 Nightwave Plaza 帳號才能使用這項功能。",
-    "reset_link_invalid": "密碼重設連結已失效或逾期。"
+    "reset_link_invalid": "密碼重設連結已失效或逾期。",
+    "captcha_load": "驗證碼載入失敗。"
   },
   "fields": {
     "current_password": "若要繼續，請輸入你現在的密碼",
@@ -232,13 +240,13 @@
   },
   "loading": "載入中…",
   "messages": {
-    "auth_success": "驗證成功！",
+    "auth_success": "登入成功。",
     "nice": "很棒",
     "password_changed": "密碼更新成功！",
     "reset_success": "密碼重設說明已發送到你的電子郵件。",
     "success": "成功！",
-    "saved": "存檔",
-    "reaction_tip": "歌曲已點讚！快速點擊兩次喜歡按鈕即可收藏。動手試試吧！",
+    "saved": "已儲存",
+    "reaction_tip": "已為歌曲按讚！再按一次喜歡按鈕，就能將歌曲加入我的最愛。試試看吧！",
     "profile_updated": "個人資料已更新。",
     "profile_deleted": "你的帳號已刪除。"
   },

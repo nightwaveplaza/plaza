@@ -9,6 +9,9 @@
     "settings": "Definições"
   },
   "win": {
+    "artwork": {
+      "title": ""
+    },
     "settings": {
       "tab_background": "",
       "tab_appearance": "",
@@ -18,6 +21,9 @@
       "bottom": "Inferior",
       "author": "Autor",
       "appearance": "Definições de Aparência",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Fonte",
       "taskbar": "Barra de Tarefas",
       "theme": "Tema",
@@ -97,7 +103,7 @@
       "btn_stop": "Parar ({time})",
       "song_title": "Título",
       "title": "Informações da Música",
-      "first_played": "Primeira Reprodução"
+      "first_played": ""
     },
     "support": {
       "title": "Apoie-nos",
@@ -189,7 +195,8 @@
     "ok": "",
     "change": "",
     "close": "Fechar",
-    "save": ""
+    "save": "",
+    "retry": ""
   },
   "errors": {
     "error": "",
@@ -218,7 +225,8 @@
     "user_not_found": "",
     "song_not_found": "",
     "please_sign": "",
-    "reset_link_invalid": ""
+    "reset_link_invalid": "",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "",

@@ -1,7 +1,7 @@
 {
   "start_menu": {
     "about": "概要",
-    "ratings": "評価",
+    "ratings": "ランキング",
     "play_history": "プレイ履歴",
     "support_us": "支援",
     "my_favorites": "お気に入り",
@@ -9,6 +9,9 @@
     "settings": "設定"
   },
   "win": {
+    "artwork": {
+      "title": "カバー画像"
+    },
     "settings": {
       "tab_background": "背景",
       "tab_appearance": "外観",
@@ -18,6 +21,9 @@
       "bottom": "下部",
       "author": "作者",
       "appearance": "外観の設定",
+      "player": "プレーヤーの設定",
+      "player_compact": "コンパクトモード",
+      "player_cover": "カバー画像を表示",
       "source": "画像元",
       "taskbar": "タスクバー",
       "theme": "テーマ",
@@ -52,14 +58,14 @@
       "title": "概要",
       "version": "バージョン",
       "contact_info": "連絡先情報",
-      "submissions": "提出",
+      "submissions": "楽曲募集",
       "mobile_apps": "公式のAndroidおよびiOSアプリがご利用いただけます。今すぐダウンロードして、モバイル端末でお楽しみください。",
       "streams": "ストリーム",
       "welcome": "24時間利用可能なオンラインVaporwave・Future funkラジオへようこそ。",
       "submission_form": "放送用の楽曲をご提供いただけますか？以下のフォームをご利用ください：",
       "credits": {
         "created_by": "{nightwave_plaza} ウェブサイトとアプリは、 {author} が作成、管理しています。",
-        "music_backgrounds": "すべての音楽と背景は、それぞれの著者に帰属します。",
+        "music_backgrounds": "すべての音楽と背景画像の権利は、それぞれの制作者に帰属します。",
         "content_by": "音楽コンテンツはアーティストおよびレーベルから提供されています。著作権に関するお問い合わせは、 {email} までメールにてご連絡ください。"
       }
     },
@@ -69,7 +75,7 @@
     },
     "player": {
       "btn_stop": "停止",
-      "listeners": "同時視聴者: {listeners}",
+      "listeners": "リスナー数: {listeners}",
       "user": "ユーザー名: {user}",
       "volume": "音量: {volume} %",
       "volume_muted": "音量: ミュート",
@@ -80,7 +86,7 @@
       "btn_monthly": "月間",
       "btn_overtime": "全体",
       "btn_weekly": "週間",
-      "title": "評価"
+      "title": "ランキング"
     },
     "settings_language": {
       "select": "言語",
@@ -92,12 +98,12 @@
     },
     "song": {
       "album": "アルバム",
-      "artist": "作者",
-      "btn_play_preview": "プレビュー",
+      "artist": "アーティスト",
+      "btn_play_preview": "試聴",
       "btn_stop": "停止 ( {time} )",
       "song_title": "タイトル",
       "title": "楽曲情報",
-      "first_played": "初回再生日"
+      "first_played": "初回放送日"
     },
     "support": {
       "title": "支援",
@@ -108,7 +114,7 @@
     "user": {
       "btn_logout": "ログアウト",
       "title": "プロフィール",
-      "registered": "登録済み",
+      "registered": "登録日",
       "statistics": "統計",
       "likes": "いいね",
       "favorites": "お気に入り",
@@ -159,7 +165,7 @@
       "stop": "停止"
     },
     "user_profile_edit": {
-      "title": "プロファイルの編集"
+      "title": "プロフィールの編集"
     },
     "user_profile_delete": {
       "title": "アカウント削除",
@@ -189,7 +195,8 @@
     "ok": "OK",
     "change": "変更",
     "close": "閉じる",
-    "save": "保存"
+    "save": "保存",
+    "retry": "再試行"
   },
   "errors": {
     "error": "エラー",
@@ -218,13 +225,14 @@
     "user_not_found": "ユーザーが見つかりません。",
     "song_not_found": "曲が見つかりません。",
     "please_sign": "この機能を使うにはログインしてください。",
-    "reset_link_invalid": "パスワードのリセット期限を過ぎているか、無効なアドレスです。"
+    "reset_link_invalid": "パスワードのリセット期限を過ぎているか、無効なアドレスです。",
+    "captcha_load": "captchaを読み込めませんでした。"
   },
   "fields": {
     "current_password": "現在のパスワード",
     "new_password": "新しいパスワード",
     "password": "パスワード",
-    "repeat_password": "パスワードを繰り返し",
+    "repeat_password": "パスワード（確認）",
     "username": "ユーザー名",
     "email": "メールアドレス",
     "user_details": "ユーザーの詳細",
@@ -232,13 +240,13 @@
   },
   "loading": "読み込み中…",
   "messages": {
-    "auth_success": "認証成功！",
+    "auth_success": "ログインしました。",
     "nice": "ナ・イ・ス",
     "password_changed": "パスワードが変更されました！",
     "reset_success": "パスワード変更用のメールが入力したアドレスあてに送信されました。",
     "success": "成功！",
     "saved": "保存されました",
-    "reaction_tip": "この曲を気に入りましたね。「いいね！」ボタンを 2 回押すと、曲がお気に入りリストに追加されます。",
+    "reaction_tip": "この曲に「いいね！」しました。もう一度「いいね！」ボタンを押すと、お気に入りに追加できます。ぜひお試しください！",
     "profile_updated": "プロフィールが更新されました。",
     "profile_deleted": "アカウントが削除されました。"
   },

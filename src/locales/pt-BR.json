@@ -20,7 +20,7 @@
       "appearance": "Configurações de Estilo",
       "player": "Configurações do Player",
       "player_compact": "Modo compacto",
-      "player_cover": "Mostrar capa da música",
+      "player_cover": "",
       "source": "Fonte",
       "taskbar": "Barra de Tarefas",
       "theme": "Tema",
@@ -100,7 +100,7 @@
       "btn_stop": "Parar ({time})",
       "song_title": "Título",
       "title": "Dados da Música",
-      "first_played": "Inaugurada em"
+      "first_played": ""
     },
     "support": {
       "title": "Apoie-nos",
@@ -237,13 +237,13 @@
   },
   "loading": "Aguarde…",
   "messages": {
-    "auth_success": "Autenticação concluída!",
+    "auth_success": "",
     "nice": "M A S S A",
     "password_changed": "Senha alterada!",
     "reset_success": "Enviamos as instruções para o seu e-mail.",
     "success": "Sucesso!",
     "saved": "Salvo",
-    "reaction_tip": "Você curtiu essa música. Legal! Experimenta clicar no botão \"Curtir\" duas vezes, que ela vai pras suas Favoritas.",
+    "reaction_tip": "",
     "profile_updated": "O perfil foi atualizado.",
     "profile_deleted": "Sua conta foi excluída."
   },

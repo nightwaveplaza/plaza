@@ -9,6 +9,10 @@
     "settings": "Ayarlar"
   },
   "win": {
+    "artwork": {
+      "title": "",
+      "view": ""
+    },
     "settings": {
       "tab_background": "Arka Plan",
       "tab_appearance": "Görünüm",

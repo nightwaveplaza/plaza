@@ -18,6 +18,9 @@
       "bottom": "Unten",
       "author": "Autor",
       "appearance": "Erscheinungsbild-Einstellungen",
+      "player": "",
+      "player_compact": "",
+      "player_cover": "",
       "source": "Quelle",
       "taskbar": "Taskleiste",
       "theme": "Thema",
@@ -189,7 +192,8 @@
     "ok": "OK",
     "change": "Ändern",
     "close": "Schließen",
-    "save": "Speichern"
+    "save": "Speichern",
+    "retry": ""
   },
   "errors": {
     "error": "Fehler",
@@ -218,7 +222,8 @@
     "user_not_found": "Account nicht gefunden.",
     "song_not_found": "Titel nicht gefunden.",
     "please_sign": "Bitte logge dich ein, um diese Funktion zu nutzen.",
-    "reset_link_invalid": "Link für die Wiederherstellung des Passworts ist abgelaufen oder ungültig."
+    "reset_link_invalid": "Link für die Wiederherstellung des Passworts ist abgelaufen oder ungültig.",
+    "captcha_load": ""
   },
   "fields": {
     "current_password": "Bitte geben Sie Ihr aktuelles Passwort ein, um fortzufahren",

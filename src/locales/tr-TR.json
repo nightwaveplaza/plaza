@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Çıkış Yap",
       "title": "Profilim",
-      "registered": "Kayıt tarihi",
+      "listener_since": "Dinlemeye başladığınız tarih: {date}",
       "statistics": "İstatistikler",
       "likes": "Beğendiklerim",
       "favorites": "Favorilerim",
@@ -165,7 +165,12 @@
       "stop": "Zamanlayıcıyı Durdur"
     },
     "user_profile_edit": {
-      "title": "Profil Düzenle"
+      "tab_profile": "Profil",
+      "current_password": "Mevcut şifre",
+      "password_hint": "Değişiklikleri kaydetmek için şifrenizi girin.",
+      "password_notice": "Şifrenizi değiştirdikten sonra tekrar giriş yapmanız gerekecek.",
+      "delete_notice": "Hesabınız ve kayıtlı tüm verileriniz silinecek. Bu işlem geri alınamaz.",
+      "settings_title": "Kullanıcı Ayarları"
     },
     "user_profile_delete": {
       "title": "Hesabımı Sil",

@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Déconnexion",
       "title": "Mon profil",
-      "registered": "Inscrit le",
+      "listener_since": "À l’écoute depuis le {date}",
       "statistics": "Statistiques",
       "likes": "J’aime",
       "favorites": "Favoris",
@@ -165,7 +165,12 @@
       "stop": "Arrêter le minuteur"
     },
     "user_profile_edit": {
-      "title": "Modifier le profil"
+      "tab_profile": "Profil",
+      "current_password": "Mot de passe actuel",
+      "password_hint": "Saisis ton mot de passe pour enregistrer les modifications.",
+      "password_notice": "Après avoir modifié ton mot de passe, tu devras te reconnecter.",
+      "delete_notice": "Ton compte et toutes les données enregistrées seront supprimés. Cette action est irréversible.",
+      "settings_title": "Paramètres utilisateur"
     },
     "user_profile_delete": {
       "title": "Supprimer le compte",

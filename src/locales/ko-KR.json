@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "로그오프",
       "title": "내 프로필",
-      "registered": "등록일",
+      "listener_since": "{date}부터 청취 중",
       "statistics": "통계",
       "likes": "좋아요",
       "favorites": "즐겨찾기",
@@ -165,7 +165,12 @@
       "stop": "타이머 취소"
     },
     "user_profile_edit": {
-      "title": "프로필 편집"
+      "tab_profile": "프로필",
+      "current_password": "현재 암호",
+      "password_hint": "변경 사항을 저장하려면 암호를 입력하세요.",
+      "password_notice": "암호를 변경하면 다시 로그인해야 합니다.",
+      "delete_notice": "계정과 저장된 모든 데이터가 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+      "settings_title": "사용자 설정"
     },
     "user_profile_delete": {
       "title": "계정 삭제",

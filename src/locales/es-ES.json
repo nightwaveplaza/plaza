@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Cerrar sesión",
       "title": "Mi Perfil",
-      "registered": "Fecha de registro",
+      "listener_since": "Nos escuchas desde {date}",
       "statistics": "Estadísticas",
       "likes": "Me gusta",
       "favorites": "Favoritos",
@@ -165,7 +165,12 @@
       "stop": "Detener"
     },
     "user_profile_edit": {
-      "title": "Editar perfil"
+      "tab_profile": "Perfil",
+      "current_password": "Contraseña actual",
+      "password_hint": "Introduce tu contraseña para guardar los cambios.",
+      "password_notice": "Después de cambiar la contraseña, tendrás que volver a iniciar sesión.",
+      "delete_notice": "Se eliminarán tu cuenta y todos los datos guardados. Esta acción no se puede deshacer.",
+      "settings_title": "Configuración de usuario"
     },
     "user_profile_delete": {
       "title": "Eliminar cuenta",

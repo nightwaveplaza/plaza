@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Tancar sessió",
       "title": "El meu perfil",
-      "registered": "Data de registre",
+      "listener_since": "Ens escoltes des de {date}",
       "statistics": "Estadístiques",
       "likes": "M'agrada",
       "favorites": "Preferits",
@@ -165,7 +165,12 @@
       "stop": "Aturar"
     },
     "user_profile_edit": {
-      "title": "Edita Perfil"
+      "tab_profile": "Perfil",
+      "current_password": "Contrasenya actual",
+      "password_hint": "Introdueix la contrasenya per desar els canvis.",
+      "password_notice": "Després de canviar la contrasenya, hauràs de tornar a iniciar la sessió.",
+      "delete_notice": "Se suprimiran el compte i totes les dades desades. Aquesta acció no es pot desfer.",
+      "settings_title": "Configuració de l’usuari"
     },
     "user_profile_delete": {
       "title": "Suprimeix Compte",

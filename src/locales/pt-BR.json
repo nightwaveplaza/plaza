@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Sair",
       "title": "Perfil",
-      "registered": "Data de cadastro",
+      "listener_since": "Ouvinte desde {date}",
       "statistics": "Estatísticas",
       "likes": "Curtidas",
       "favorites": "Favoritos",
@@ -165,7 +165,12 @@
       "stop": "Parar"
     },
     "user_profile_edit": {
-      "title": "Editar perfil"
+      "tab_profile": "Perfil",
+      "current_password": "Senha atual",
+      "password_hint": "Digite sua senha para salvar as alterações.",
+      "password_notice": "Depois de alterar a senha, você precisará entrar novamente.",
+      "delete_notice": "Sua conta e todos os dados salvos serão excluídos. Essa ação não pode ser desfeita.",
+      "settings_title": "Configurações do usuário"
     },
     "user_profile_delete": {
       "title": "Excluir conta",

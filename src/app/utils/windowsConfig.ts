@@ -127,7 +127,7 @@ export const registry: Record<Win, WindowConfig> = {
   [Win.USER_REGISTER]: {
     titleKey: 'win.user_register.title',
     width: 430,
-    icon: 'keys',
+    icon: 'registration',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_RESET]: {

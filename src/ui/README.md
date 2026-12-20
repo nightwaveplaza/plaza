@@ -72,10 +72,12 @@ src/ui/
 
 ### Navigation (`components/navigation`)
 
-| Component | Purpose |
-| --- | --- |
-| `WinMenu` | Window menu bar (`File Edit View`) |
-| `WinMenuAction` | Menu item / action inside `WinMenu` |
+| Component | Purpose | Main props |
+| --- | --- | --- |
+| `WinMenu` | Window menu bar (`File Edit View`) | none |
+| `WinMenuAction` | Menu item / action inside `WinMenu` | none |
+| `WinToolbar` | Compact flat horizontal toolbar (Win98 Links style) with etched bottom divider | `label` (`aria-label`) |
+| `WinToolbarButton` | Inline flat toolbar button with left icon and label | `icon`, `iconSize` (default `16`), `active`, `disabled`, `type` |
 
 ### Layout (`components/layout`)
 

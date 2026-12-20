@@ -21,6 +21,8 @@ import WinWindowBody from '@ui/components/layout/WinWindowBody.vue';
 import WinWindowFrame from '@ui/components/layout/WinWindowFrame.vue';
 import WinMenu from '@ui/components/navigation/WinMenu.vue';
 import WinMenuAction from '@ui/components/navigation/WinMenuAction.vue';
+import WinToolbar from '@ui/components/navigation/WinToolbar.vue';
+import WinToolbarButton from '@ui/components/navigation/WinToolbarButton.vue';
 import WinGroupBox from '@ui/components/surfaces/WinGroupBox.vue';
 import WinMemo from '@ui/components/surfaces/WinMemo.vue';
 import WinPanel from '@ui/components/surfaces/WinPanel.vue';
@@ -67,6 +69,8 @@ export {
   WinStatusBarCell,
   WinTab,
   WinTabs,
+  WinToolbar,
+  WinToolbarButton,
   WinWindowBody,
   WinWindowFrame,
 };
@@ -104,6 +108,8 @@ export const plazaUi: Plugin<[PlazaUiOptions?]> = {
     app.component('WinStatusBarCell', WinStatusBarCell);
     app.component('WinTab', WinTab);
     app.component('WinTabs', WinTabs);
+    app.component('WinToolbar', WinToolbar);
+    app.component('WinToolbarButton', WinToolbarButton);
     app.component('WinWindowBody', WinWindowBody);
     app.component('WinWindowFrame', WinWindowFrame);
   },

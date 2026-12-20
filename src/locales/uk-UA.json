@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Вийти",
       "title": "Мій профіль",
-      "registered": "Дата реєстрації",
+      "listener_since": "",
       "statistics": "Статистика",
       "likes": "Лайки",
       "favorites": "Вибране",
@@ -165,7 +165,12 @@
       "stop": "Зупинити таймер"
     },
     "user_profile_edit": {
-      "title": "Редагувати профіль"
+      "tab_profile": "",
+      "current_password": "",
+      "password_hint": "",
+      "password_notice": "",
+      "delete_notice": "",
+      "settings_title": ""
     },
     "user_profile_delete": {
       "title": "Видалити обліковий запис",

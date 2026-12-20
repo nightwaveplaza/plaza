@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "로그오프",
       "title": "내 프로필",
-      "registered": "등록일",
+      "listener_since": "",
       "statistics": "통계",
       "likes": "좋아요",
       "favorites": "즐겨찾기",
@@ -165,7 +165,12 @@
       "stop": "타이머 취소"
     },
     "user_profile_edit": {
-      "title": "프로필 편집"
+      "tab_profile": "",
+      "current_password": "",
+      "password_hint": "",
+      "password_notice": "",
+      "delete_notice": "",
+      "settings_title": ""
     },
     "user_profile_delete": {
       "title": "계정 삭제",

@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "ログアウト",
       "title": "プロフィール",
-      "registered": "登録日",
+      "listener_since": "",
       "statistics": "統計",
       "likes": "いいね",
       "favorites": "お気に入り",
@@ -165,7 +165,12 @@
       "stop": "停止"
     },
     "user_profile_edit": {
-      "title": "プロフィールの編集"
+      "tab_profile": "",
+      "current_password": "",
+      "password_hint": "",
+      "password_notice": "",
+      "delete_notice": "",
+      "settings_title": ""
     },
     "user_profile_delete": {
       "title": "アカウント削除",

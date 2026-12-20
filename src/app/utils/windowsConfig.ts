@@ -81,7 +81,7 @@ export const registry: Record<Win, WindowConfig> = {
   },
   [Win.USER]: {
     titleKey: 'win.user.title',
-    width: 340,
+    width: 300,
     icon: 'user_computer',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
@@ -119,8 +119,8 @@ export const registry: Record<Win, WindowConfig> = {
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.USER_PROFILE_EDIT]: {
-    titleKey: 'win.user_profile_edit.title',
-    width: 330,
+    titleKey: 'win.user_profile_edit.settings_title',
+    width: 300,
     icon: 'settings_gear',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },

@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Log Out",
       "title": "My Profile",
-      "registered": "Registered",
+      "listener_since": "Listener since {date}",
       "statistics": "Statistics",
       "likes": "Likes",
       "favorites": "Favorites",
@@ -165,7 +165,12 @@
       "stop": "Stop Timer"
     },
     "user_profile_edit": {
-      "title": "Edit Profile"
+      "tab_profile": "Profile",
+      "current_password": "Current password",
+      "password_hint": "Enter your password to save changes.",
+      "password_notice": "After changing your password, you’ll need to sign in again.",
+      "delete_notice": "Remove your account and all saved data. This cannot be undone.",
+      "settings_title": "User Settings"
     },
     "user_profile_delete": {
       "title": "Delete Account",

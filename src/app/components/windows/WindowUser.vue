@@ -1,71 +1,40 @@
 <template>
-  <win-menu>
-    <win-menu-action @click="open(Win.USER_PROFILE_EDIT)">
-      {{ t('win.user_profile_edit.title') }}
-    </win-menu-action>
-    <win-menu-action @click="open(Win.USER_PASSWORD)">
-      {{ t('win.user_password.title') }}
-    </win-menu-action>
-    <win-menu-action @click="logout">
+  <win-toolbar class="profile-toolbar">
+    <win-toolbar-button
+      :icon="registry[Win.USER_PROFILE_EDIT].icon"
+      @click="open(Win.USER_PROFILE_EDIT)"
+    >
+      {{ t('start_menu.settings') }}…
+    </win-toolbar-button>
+    <win-toolbar-button icon="shutdown" @click="logout">
       {{ t('win.user.btn_logout') }}
-    </win-menu-action>
-  </win-menu>
+    </win-toolbar-button>
+  </win-toolbar>
 
   <win-window-body>
-    <win-panel padding="sm">
-      <win-row gap="sm" align="center">
-        <img src="@app/assets/img/user_card.png" alt="user" />
-        <win-stack gap="xs" grow>
-          <div class="username is-selectable">
-            {{ user?.username }}
-          </div>
-          <div class="user-email is-selectable">
-            {{ user?.email }}
+    <win-panel class="profile-header" padding="md">
+      <win-row gap="md">
+        <img src="@app/assets/img/user_card.png" alt="" />
+        <win-stack gap="xs" grow class="is-selectable">
+          <div class="username">{{ user?.username }}</div>
+          <div v-if="user">
+            {{ t('win.user.listener_since', { date: fmtDate(user.created_at) }) }}
           </div>
         </win-stack>
       </win-row>
     </win-panel>
 
-    <win-row gap="sm" align="stretch" equal>
-      <win-group-box :title="t('win.user.statistics')">
-        <table style="width: 100%">
-          <tbody>
-            <tr>
-              <td class="stat-label">
-                <b>{{ t('win.user.likes') }}:</b>
-              </td>
-              <td>
-                {{ reactions ?? '...' }}
-              </td>
-            </tr>
-            <tr>
-              <td class="stat-label">
-                <b>{{ t('win.user.favorites') }}:</b>
-              </td>
-              <td>{{ favorites ?? '...' }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </win-group-box>
-
-      <win-group-box :title="t('win.user.account')">
-        <table>
-          <tbody>
-            <tr>
-              <td>
-                <b>{{ t('win.user.registered') }}:</b>
-              </td>
-            </tr>
-            <tr>
-              <td>{{ fmtDate(user?.created_at ?? 0) }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </win-group-box>
-    </win-row>
+    <win-group-box padding="md" :title="t('win.user.statistics')">
+      <dl class="profile-details">
+        <dt>{{ t('win.user.likes') }}:</dt>
+        <dd>{{ reactions ?? '...' }}</dd>
+        <dt>{{ t('win.user.favorites') }}:</dt>
+        <dd>{{ favorites ?? '...' }}</dd>
+      </dl>
+    </win-group-box>
 
     <win-actions align="between">
-      <win-button @click="openWindow(Win.USER_FAVORITES)">
+      <win-button icon="user-bookmarks" @click="openWindow(Win.USER_FAVORITES)">
         {{ t('win.user_favorites.title') }}
       </win-button>
       <win-button primary @click="closeWindow(Win.USER)">
@@ -78,6 +47,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n';
   import { fmtDate } from '@app/utils/timeFormats.ts';
+  import { registry } from '@app/utils/windowsConfig.ts';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useAuth } from '@app/composables/useAuth.ts';
   import { Win } from '@app/types';
@@ -128,29 +98,36 @@
 
 <style lang="scss">
   #window-user {
+    .profile-toolbar {
+      justify-content: space-between;
+      padding-right: var(--win-space-xs);
+      padding-left: var(--win-space-xs);
+    }
+
+    .profile-header,
+    .profile-details {
+      overflow-wrap: anywhere;
+    }
+
     .username {
       font-size: 14px;
       font-weight: 700;
     }
 
-    .user-email {
-      color: var(--color-disabled);
-    }
+    .profile-details {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--win-space-xs);
+      line-height: 16px;
 
-    .stat-label {
-      white-space: nowrap;
-      padding-right: var(--win-space-sm);
-    }
-
-    a {
-      text-decoration: none;
-      &:hover {
-        text-decoration: underline;
+      dt {
+        font-weight: 700;
       }
     }
 
-    td {
-      line-height: 16px;
+    .profile-details,
+    dd {
+      margin: 0;
     }
   }
 </style>

@@ -1,42 +1,73 @@
 <template>
   <win-window-body>
-    <form class="win-stack win-gap--md" @submit.prevent="update">
-      <win-group-box :title="t('fields.user_details')">
-      <win-stack gap="sm">
-        <win-field :label="`${t('fields.username')}:`" for-id="username">
-          <win-input id="username" v-model="fields.username" type="text" />
-        </win-field>
-        <win-field :label="`${t('fields.email')}:`" for-id="email">
-          <win-input id="email" v-model="fields.email" type="email" />
-        </win-field>
-      </win-stack>
-    </win-group-box>
+    <win-tabs v-model="activeTab" equal-height>
+      <win-tab name="profile" :label="t('win.user_profile_edit.tab_profile')">
+        <form id="profile-edit-form" class="win-stack win-gap--sm" @submit.prevent="update">
+          <win-field :label="`${t('fields.username')}:`" for-id="profile-username">
+            <win-input id="profile-username" v-model="fields.username" type="text" />
+          </win-field>
+          <win-field :label="`${t('fields.email')}:`" for-id="profile-email">
+            <win-input id="profile-email" v-model="fields.email" type="email" />
+          </win-field>
+          <win-field
+            :label="`${t('win.user_profile_edit.current_password')}:`"
+            for-id="profile-password"
+          >
+            <win-input
+              id="profile-password"
+              v-model="fields.current_password"
+              type="password"
+              autocomplete="current-password"
+              aria-describedby="profile-password-hint"
+            />
+          </win-field>
+          <p id="profile-password-hint">{{ t('win.user_profile_edit.password_hint') }}</p>
+        </form>
+      </win-tab>
 
-    <win-panel>
-      <win-field :label="`${t('fields.current_password')}:`" for-id="password">
-        <win-input id="password" v-model="fields.current_password" type="password" />
-      </win-field>
-    </win-panel>
+      <win-tab name="account" :label="t('win.user.account')">
+        <win-stack class="account-actions" gap="md" grow>
+          <win-row align="start" gap="md">
+            <win-icon icon="keys-3" :size="32" />
+            <win-stack grow>
+              <p>{{ t('win.user_profile_edit.password_notice') }}</p>
+              <win-button :disabled="isLoading" @click="open(Win.USER_PASSWORD)">
+                {{ t('win.user_password.title') }}…
+              </win-button>
+            </win-stack>
+          </win-row>
+          <hr />
+          <win-row align="start" gap="md">
+            <win-icon icon="stock_trash_full" :size="32" />
+            <win-stack grow>
+              <p>{{ t('win.user_profile_edit.delete_notice') }}</p>
+              <win-button :disabled="isLoading" @click="open(Win.USER_PROFILE_DELETE)">
+                {{ t('win.user_profile_delete.title') }}…
+              </win-button>
+            </win-stack>
+          </win-row>
+        </win-stack>
+      </win-tab>
+    </win-tabs>
 
-    <win-actions align="between" class="profile-edit-actions">
-      <win-button @click="open(Win.USER_PROFILE_DELETE)">
-        {{ t('win.user_profile_delete.title') }}
+    <win-actions v-if="activeTab === 'profile'">
+      <win-button primary type="submit" form="profile-edit-form" :disabled="isLoading">
+        {{ t('buttons.save') }}
       </win-button>
-      <win-row gap="sm">
-        <win-button primary type="submit" :disabled="isLoading">
-          {{ t('buttons.save') }}
-        </win-button>
-        <win-button @click="closeWindow(Win.USER_PROFILE_EDIT)">
-          {{ t('buttons.cancel') }}
-        </win-button>
-      </win-row>
+      <win-button @click="closeWindow(Win.USER_PROFILE_EDIT)">
+        {{ t('buttons.cancel') }}
+      </win-button>
     </win-actions>
-    </form>
+    <win-actions v-else>
+      <win-button primary @click="closeWindow(Win.USER_PROFILE_EDIT)">
+        {{ t('buttons.close') }}
+      </win-button>
+    </win-actions>
   </win-window-body>
 </template>
 
 <script setup lang="ts">
-  import { onMounted, reactive } from 'vue';
+  import { reactive, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { useWindows } from '@app/composables/useWindows.ts';
   import { useWindowDialogs } from '@app/composables/useWindowDialogs.ts';
@@ -52,16 +83,12 @@
   const { user } = useAuth();
   const { execute: updateProfile, isLoading } = useApi(userApi.updateProfile);
 
+  const activeTab = ref('profile');
   const fields: UserProfileForm = reactive({
     current_password: '',
-    email: '',
-    username: '',
+    email: user.value?.email ?? '',
+    username: user.value?.username ?? '',
   });
-
-  function fetchUser(): void {
-    fields.email = user.value?.email ?? '';
-    fields.username = user.value?.username ?? '';
-  }
 
   async function update() {
     if (isLoading.value) return;
@@ -84,17 +111,24 @@
     openWindow(window);
     closeWindow(Win.USER_PROFILE_EDIT);
   }
-
-  onMounted(() => {
-    fetchUser();
-  });
 </script>
 
 <style lang="scss">
   #window-user-profile-edit {
-    .profile-edit-actions {
-      flex-wrap: wrap;
-      row-gap: var(--win-space-sm);
+    .account-actions {
+      justify-content: center;
+
+      .win-button {
+        align-self: flex-start;
+        min-width: 120px;
+      }
+
+      hr {
+        margin: 0;
+        border: 0;
+        border-top: var(--ui-px) solid var(--window-shadow-dark);
+        border-bottom: var(--ui-px) solid var(--window-shadow-light);
+      }
     }
   }
 </style>

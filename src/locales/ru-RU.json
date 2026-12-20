@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Выйти",
       "title": "Мой профиль",
-      "listener_since": "",
+      "listener_since": "Слушатель с {date}",
       "statistics": "Статистика",
       "likes": "Лайки",
       "favorites": "Избранное",
@@ -165,12 +165,12 @@
       "stop": "Остановить"
     },
     "user_profile_edit": {
-      "tab_profile": "",
-      "current_password": "",
-      "password_hint": "",
-      "password_notice": "",
-      "delete_notice": "",
-      "settings_title": ""
+      "tab_profile": "Профиль",
+      "current_password": "Текущий пароль",
+      "password_hint": "Введите пароль, чтобы сохранить изменения.",
+      "password_notice": "После смены пароля потребуется снова войти в систему.",
+      "delete_notice": "Аккаунт и все сохранённые данные будут удалены. Отменить это действие нельзя.",
+      "settings_title": "Настройки пользователя"
     },
     "user_profile_delete": {
       "title": "Удалить аккаунт",

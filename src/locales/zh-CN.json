@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "退出登录",
       "title": "我的资料",
-      "listener_since": "",
+      "listener_since": "自 {date} 起收听",
       "statistics": "统计",
       "likes": "喜欢数",
       "favorites": "收藏数",
@@ -165,12 +165,12 @@
       "stop": "结束计时"
     },
     "user_profile_edit": {
-      "tab_profile": "",
-      "current_password": "",
-      "password_hint": "",
-      "password_notice": "",
-      "delete_notice": "",
-      "settings_title": ""
+      "tab_profile": "个人资料",
+      "current_password": "当前密码",
+      "password_hint": "请输入密码以保存更改。",
+      "password_notice": "更改密码后，需要重新登录。",
+      "delete_notice": "你的账号和所有已保存的数据都将被删除。此操作无法撤销。",
+      "settings_title": "用户设置"
     },
     "user_profile_delete": {
       "title": "删除账号",

@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "登出",
       "title": "個人資料",
-      "listener_since": "",
+      "listener_since": "自 {date} 起收聽",
       "statistics": "統計資料",
       "likes": "按讚數",
       "favorites": "最愛",
@@ -165,12 +165,12 @@
       "stop": "結束計時"
     },
     "user_profile_edit": {
-      "tab_profile": "",
-      "current_password": "",
-      "password_hint": "",
-      "password_notice": "",
-      "delete_notice": "",
-      "settings_title": ""
+      "tab_profile": "個人資料",
+      "current_password": "目前的密碼",
+      "password_hint": "請輸入密碼以儲存變更。",
+      "password_notice": "變更密碼後，請重新登入。",
+      "delete_notice": "你的帳號和所有已儲存的資料都會被刪除。此操作無法復原。",
+      "settings_title": "使用者設定"
     },
     "user_profile_delete": {
       "title": "刪除帳號",

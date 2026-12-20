@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "登出",
       "title": "個人資料",
-      "registered": "註冊日期",
+      "listener_since": "",
       "statistics": "統計資料",
       "likes": "按讚數",
       "favorites": "最愛",
@@ -165,7 +165,12 @@
       "stop": "結束計時"
     },
     "user_profile_edit": {
-      "title": "編輯個人資料"
+      "tab_profile": "",
+      "current_password": "",
+      "password_hint": "",
+      "password_notice": "",
+      "delete_notice": "",
+      "settings_title": ""
     },
     "user_profile_delete": {
       "title": "刪除帳號",

@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Выйти",
       "title": "Мой профиль",
-      "registered": "Дата регистрации",
+      "listener_since": "",
       "statistics": "Статистика",
       "likes": "Лайки",
       "favorites": "Избранное",
@@ -165,7 +165,12 @@
       "stop": "Остановить"
     },
     "user_profile_edit": {
-      "title": "Редактировать профиль"
+      "tab_profile": "",
+      "current_password": "",
+      "password_hint": "",
+      "password_notice": "",
+      "delete_notice": "",
+      "settings_title": ""
     },
     "user_profile_delete": {
       "title": "Удалить аккаунт",

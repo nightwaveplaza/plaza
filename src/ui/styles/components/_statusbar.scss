@@ -4,7 +4,7 @@
   margin: 2px 1px;
 
   .cell {
-    padding: 3px var(--win-space-md);
+    padding: 3px 5px;
     line-height: 11px;
     @include d3-line(var(--forms-border-left), var(--forms-border-right));
 

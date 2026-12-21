@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Sair",
       "title": "Perfil",
-      "listener_since": "Ouvinte desde {date}",
+      "registered": "Cadastrado em {date}",
       "statistics": "Estatísticas",
       "likes": "Curtidas",
       "favorites": "Favoritos",

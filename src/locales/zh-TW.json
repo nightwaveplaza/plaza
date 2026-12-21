@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "登出",
       "title": "個人資料",
-      "listener_since": "自 {date} 起收聽",
+      "registered": "註冊於 {date}",
       "statistics": "統計資料",
       "likes": "按讚數",
       "favorites": "最愛",

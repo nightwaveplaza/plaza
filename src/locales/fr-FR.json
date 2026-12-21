@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Déconnexion",
       "title": "Mon profil",
-      "listener_since": "À l’écoute depuis le {date}",
+      "registered": "Inscrit le {date}",
       "statistics": "Statistiques",
       "likes": "J’aime",
       "favorites": "Favoris",

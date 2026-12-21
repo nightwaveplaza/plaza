@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "",
       "title": "",
-      "listener_since": "",
+      "registered": "Registrován {date}",
       "statistics": "",
       "likes": "",
       "favorites": "",

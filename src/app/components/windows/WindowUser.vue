@@ -18,7 +18,7 @@
         <win-stack gap="xs" grow class="is-selectable">
           <div class="username">{{ user?.username }}</div>
           <div v-if="user">
-            {{ t('win.user.listener_since', { date: fmtDate(user.created_at) }) }}
+            {{ t('win.user.registered', { date: fmtDate(user.created_at) }) }}
           </div>
         </win-stack>
       </win-row>

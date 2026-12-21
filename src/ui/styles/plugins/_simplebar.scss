@@ -13,11 +13,11 @@
 }
 
 .simplebar-scrollable-y .simplebar-content {
-  padding-right: 28px !important;
+  padding-right: calc(16px + var(--win-space-sm)) !important;
 }
 .simplebar-content {
-  padding-left: 8px !important;
-  padding-right: 8px !important;
+  padding-left: var(--win-space-sm) !important;
+  padding-right: var(--win-space-sm) !important;
 }
 
 .simplebar-track {

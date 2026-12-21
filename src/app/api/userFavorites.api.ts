@@ -9,6 +9,8 @@ export const userFavoritesApi = {
     api.post<ResultResource>('/v2/users/me/favorites', { ...data }),
   deleteFavorite: (data: { id: number }) =>
     api.delete<ResultResource>(`v2/users/me/favorites/${data.id}`),
+  deleteFavorites: (data: { ids: number[] }) =>
+    api.delete('v2/users/me/favorites', data),
   exportFavorites: () =>
     api.post<{ link: string }>('v2/users/me/favorites/export'),
 };

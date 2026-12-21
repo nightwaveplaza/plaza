@@ -73,7 +73,8 @@
     }
   }
 
-  input:focus-visible ~ .label-text {
+  input:focus-visible[aria-label] + .checkmark,
+  input:focus-visible ~ .label-text:not(:empty) {
     outline: 1px dotted var(--color);
     outline-offset: 1px;
   }

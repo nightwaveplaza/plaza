@@ -121,6 +121,8 @@
       "account": "Account"
     },
     "user_favorites": {
+      "select_all": "Select All",
+      "selected": "Selected: {n}",
       "remove": "Remove",
       "title": "My Favorites",
       "list_empty": "Your list is empty. Click the {icon} button to add songs."

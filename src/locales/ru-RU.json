@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Выйти",
       "title": "Мой профиль",
-      "registered": "",
+      "registered": "Зарегистрирован {date}",
       "statistics": "Статистика",
       "likes": "Лайки",
       "favorites": "Избранное",

@@ -20,7 +20,6 @@ import WindowSupport from '@app/components/windows/WindowSupport.vue';
 import WindowUserResetPassword from '@app/components/windows/WindowUserResetPassword.vue';
 import WindowSettings from '@app/components/windows/WindowSettings.vue';
 import WindowPlayerTimer from '@app/components/windows/WindowPlayerTimer.vue';
-import WindowUserFavoritesExport from '@app/components/windows/WindowUserFavoritesExport.vue';
 import WindowUserProfileDelete from '@app/components/windows/WindowUserProfileDelete.vue';
 
 export default {
@@ -42,7 +41,6 @@ export default {
     Vue.component('WindowUserProfileEdit', WindowUserProfileEdit);
     Vue.component('WindowUserProfileDelete', WindowUserProfileDelete);
     Vue.component('WindowUserFavorites', WindowUserFavorites);
-    Vue.component('WindowUserFavoritesExport', WindowUserFavoritesExport);
     Vue.component('WindowUserLogin', WindowUserLogin);
     Vue.component('WindowUserPassword', WindowUserPassword);
     Vue.component('WindowUserRegister', WindowUserRegister);

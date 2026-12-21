@@ -36,7 +36,6 @@ export enum Win {
   SUPPORT = 'support',
   USER = 'user',
   USER_FAVORITES = 'user-favorites',
-  USER_FAVORITES_EXPORT = 'user-favorites-export',
   USER_LOGIN = 'user-login',
   USER_PASSWORD = 'user-password',
   USER_PROFILE_EDIT = 'user-profile-edit',

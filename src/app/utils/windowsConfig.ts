@@ -94,12 +94,6 @@ export const registry: Record<Win, WindowConfig> = {
     minHeight: 280,
     icon: 'world_star',
   },
-  [Win.USER_FAVORITES_EXPORT]: {
-    titleKey: 'win.user_favorites_export.title',
-    width: 300,
-    icon: 'world_star',
-    headerButtons: [WindowHeaderButtons.BTN_CLOSE],
-  },
   [Win.USER_LOGIN]: {
     titleKey: 'win.user_login.title',
     width: 480,

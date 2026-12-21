@@ -19,10 +19,10 @@
       <win-toolbar-button
         class="export-button"
         icon="text-spreadsheet"
-        :disabled="isRemoving"
-        @click="openWindow(Win.USER_FAVORITES_EXPORT)"
+        :disabled="isRemoving || isExporting"
+        @click="exportFavorites"
       >
-        {{ t('win.user_favorites_export.btn_export') }}…
+        {{ t('win.user_favorites_export.btn_export') }}
       </win-toolbar-button>
     </win-toolbar>
 
@@ -101,6 +101,7 @@
   import { Win } from '@app/types';
   import { useApi } from '@app/composables/useApi.ts';
   import { userFavoritesApi } from '@app/api/userFavorites.api.ts';
+  import { downloadBlob } from '@app/utils/download.ts';
   import type { ApiError } from '@app/utils/apiErrorHandler.ts';
   import { useAuth } from '@app/composables/useAuth.ts';
 
@@ -110,6 +111,7 @@
   const { showAlert, showSongInfo } = useWindowDialogs();
   const { execute: getFavorites, isLoading, data: favs } = useApi(userFavoritesApi.getFavorites);
   const { execute: deleteFavorites } = useApi(userFavoritesApi.deleteFavorites);
+  const { execute: runExport, isLoading: isExporting } = useApi(userFavoritesApi.exportFavorites);
 
   const deleteBatchSize = 100;
   const deleted = ref(new Set<number>());
@@ -166,6 +168,17 @@
       showAlert((e as ApiError).message, t('errors.error'));
     } finally {
       isRemoving.value = false;
+    }
+  }
+
+  async function exportFavorites() {
+    if (isExporting.value || isRemoving.value) return;
+
+    try {
+      const { blob, filename } = await runExport();
+      downloadBlob(blob, filename);
+    } catch (e) {
+      showAlert((e as ApiError).message, t('errors.error'));
     }
   }
 

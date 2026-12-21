@@ -184,12 +184,7 @@
       "warn5": "— You can register again with the same user name and email (if available)."
     },
     "user_favorites_export": {
-      "btn_export": "Export",
-      "title": "Export Favorites",
-      "description": "Export your favorites list as a CSV file. Click below to begin.",
-      "success": "Export successful! Your file is ready to download.",
-      "error": "Export failed. Please try again later.",
-      "btn_download": "Download"
+      "btn_export": "Export"
     },
     "loading": {
       "title": "Connecting to Nightwave Plaza",

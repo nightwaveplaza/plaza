@@ -6,17 +6,6 @@ import legacy from '@vitejs/plugin-legacy';
 import type { Plugin } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
-const STARTUP_ICONS = new Set([
-  'modem.png',
-  'win_start.png',
-  'conn_pcs_on_on.png',
-  'conn_pcs_on_off.png',
-  'conn_pcs_off_on.png',
-  'ball.png',
-]);
-
-const STARTUP_IMAGES = new Set(['dialup-connecting.png', 'dialup-connecting@2x.png']);
-
 export default ({ mode }: { mode: string }): UserConfig => {
   const env = loadEnv(mode, process.cwd(), '');
 
@@ -72,18 +61,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
         },
       },
       target: env.VITE_APP === 'web' ? ['es2020'] : ['es2015'],
-      assetsInlineLimit: (filePath, content) => {
-        const normalizedPath = filePath.replace(/\\/g, '/');
-        if (normalizedPath.includes('/src/app/assets/icons/') && normalizedPath.endsWith('.png')) {
-          const fileName = normalizedPath.split('/').pop() ?? '';
-          return STARTUP_ICONS.has(fileName) ? content.byteLength < 4096 : false;
-        }
-        if (normalizedPath.includes('/src/app/assets/img/')) {
-          const fileName = normalizedPath.split('/').pop() ?? '';
-          return STARTUP_IMAGES.has(fileName) ? content.byteLength < 4096 : false;
-        }
-        return content.byteLength < 4096;
-      },
+      assetsInlineLimit: 4096,
       minify,
     },
 

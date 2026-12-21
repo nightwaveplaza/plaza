@@ -20,7 +20,7 @@
           <div class="win-start-menu__divider" />
 
           <button class="win-start-menu__item" @click="open(Win.USER_FAVORITES)">
-            <img src="@app/assets/icons/user-bookmarks.png" alt="icon" />
+            <img src="@app/assets/icons/user-bookmarks2.png" alt="icon" />
             <span>{{ t('start_menu.my_favorites') }}</span>
           </button>
 

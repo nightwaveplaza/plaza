@@ -27,7 +27,7 @@
     }
 
     .win-start-menu {
-      top: 100%;
+      top: calc(100% - 4px);
       bottom: auto;
       align-content: start;
     }

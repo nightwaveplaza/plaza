@@ -8,36 +8,36 @@
 
         <div class="win-start-menu__items">
           <button class="win-start-menu__item" @click="open(Win.RATINGS)">
-            <img src="@app/assets/icons/winamp.png" alt="icon" />
+            <win-icon icon="winamp" :size="24" alt="icon" />
             <span>{{ t('start_menu.ratings') }}</span>
           </button>
 
           <button class="win-start-menu__item" @click="open(Win.HISTORY)">
-            <img src="@app/assets/icons/calendar2.png" alt="icon" />
+            <win-icon icon="calendar2" :size="24" alt="icon" />
             <span>{{ t('start_menu.play_history') }}</span>
           </button>
 
           <div class="win-start-menu__divider" />
 
           <button class="win-start-menu__item" @click="open(Win.USER_FAVORITES)">
-            <img src="@app/assets/icons/user-bookmarks2.png" alt="icon" />
+            <win-icon icon="user-bookmarks2" :size="24" alt="icon" />
             <span>{{ t('start_menu.my_favorites') }}</span>
           </button>
 
           <button class="win-start-menu__item" @click="open(Win.USER)">
-            <img src="@app/assets/icons/user_computer@2x.png" alt="icon" />
+            <win-icon icon="user_profile2" :size="24" alt="icon" />
             <span>{{ t('start_menu.my_profile') }}</span>
           </button>
 
           <div class="win-start-menu__divider" />
 
           <button class="win-start-menu__item" @click="open(Win.SETTINGS)">
-            <img src="@app/assets/icons/settings_gear2.png" alt="icon" />
+            <win-icon icon="settings_gear2" :size="24" alt="icon" />
             <span>{{ t('start_menu.settings') }}</span>
           </button>
 
           <button class="win-start-menu__item" @click="open(Win.ABOUT)">
-            <img src="@app/assets/icons/help_question_mark2.png" alt="icon" />
+            <win-icon icon="help_question_mark2" :size="24" alt="icon" />
             <span>{{ t('start_menu.about') }}</span>
           </button>
 

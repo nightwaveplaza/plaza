@@ -112,5 +112,5 @@ function getLegacyPlugin(env: NodeJS.ProcessEnv): Plugin[] | null {
 }
 
 function getBuildDate(): string {
-  return new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  return new Date().toISOString().slice(2, 10).replace(/-/g, '');
 }

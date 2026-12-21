@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Sair",
       "title": "Perfil",
-      "registered": "",
+      "registered": "Cadastrado em {date}",
       "statistics": "Estatísticas",
       "likes": "Curtidas",
       "favorites": "Favoritos",

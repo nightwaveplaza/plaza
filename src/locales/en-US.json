@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "Log Out",
       "title": "My Profile",
-      "registered": "Registered {date}",
+      "registered": "Registered on {date}",
       "statistics": "Statistics",
       "likes": "Likes",
       "favorites": "Favorites",

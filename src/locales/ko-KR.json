@@ -114,7 +114,7 @@
     "user": {
       "btn_logout": "로그오프",
       "title": "내 프로필",
-      "registered": "",
+      "registered": "{date} 가입",
       "statistics": "통계",
       "likes": "좋아요",
       "favorites": "즐겨찾기",

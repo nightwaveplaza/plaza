@@ -66,7 +66,6 @@
         line-height: 11px;
         white-space: nowrap;
         color: var(--color-disabled);
-        text-shadow: 1px 1px 0 var(--color-disabled-shadow);
       }
     }
   }

@@ -12,13 +12,15 @@
       />
 
       <win-stack gap="xs" grow class="loading-status">
-        <p class="loading-status__text">
-          {{ t('win.loading.status') }}
-        </p>
+        <win-row gap="sm" justify="between" class="loading-status__header">
+          <p class="loading-status__text">
+            {{ t('win.loading.status') }}
+          </p>
+          <p class="loading-status__version">
+            v. {{ hostVersion ? `${hostVersion} / ` : '' }}{{ version }}
+          </p>
+        </win-row>
         <win-loading-bar />
-        <p class="loading-status__version">
-          {{ t('win.about.version') }}: {{ hostVersion ? `${hostVersion} / ` : '' }}{{ version }}
-        </p>
       </win-stack>
     </div>
   </win-window-body>
@@ -39,25 +41,30 @@
   #window-loading {
     .loading-layout {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
     }
 
     .loading-status {
       margin-left: 12px;
       min-width: 0;
 
+      &__header {
+        align-items: baseline;
+      }
+
       &__text {
-        line-height: 14px;
+        min-width: 0;
+        line-height: 13px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       &__version {
-        line-height: 14px;
+        flex-shrink: 0;
+        font-size: 9px;
+        line-height: 11px;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
         color: var(--color-disabled);
         text-shadow: 1px 1px 0 var(--color-disabled-shadow);
       }

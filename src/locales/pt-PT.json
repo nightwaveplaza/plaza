@@ -184,7 +184,10 @@
       "warn5": ""
     },
     "user_favorites_export": {
-      "btn_export": ""
+      "btn_export": "",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "",

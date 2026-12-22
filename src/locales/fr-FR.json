@@ -184,7 +184,10 @@
       "warn5": "— Tu pourras te réinscrire avec le même nom d’utilisateur et la même adresse e-mail, s’ils sont encore disponibles."
     },
     "user_favorites_export": {
-      "btn_export": "Exporter"
+      "btn_export": "Exporter",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Connexion à Nightwave Plaza",

@@ -121,6 +121,8 @@
       "account": "帳號"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "移除",
       "title": "我的最愛",
       "list_empty": "你的清單目前沒有內容。請點擊 {icon} 按鈕來新增歌曲。"
@@ -182,12 +184,7 @@
       "warn5": "— 您可以使用相同的使用者名稱和電子郵件地址（如果尚可使用）重新註冊。"
     },
     "user_favorites_export": {
-      "btn_export": "匯出",
-      "title": "匯出我的最愛",
-      "description": "將最愛清單匯出成 CSV 檔。請點擊下方按鈕開始。",
-      "success": "匯出完成！現在可以下載你的檔案了。",
-      "error": "匯出失敗。請稍後再試。",
-      "btn_download": "下載"
+      "btn_export": "匯出"
     },
     "loading": {
       "title": "正在連線到 Nightwave Plaza",

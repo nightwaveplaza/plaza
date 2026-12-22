@@ -162,9 +162,11 @@
       "title": "Timer di Spegnimento",
       "start": "Avvia",
       "timer_set": "Timer impostato.",
-      "info": "Imposta l'orario per il timer di spegnimento. La musica si fermerà automaticamente.",
+      "info": "",
       "alert": "La musica si fermerà dopo {minutes} minuto(i).",
-      "stop": "Ferma"
+      "stop": "Ferma",
+      "minutes_short": "",
+      "stops_at": ""
     },
     "user_profile_edit": {
       "tab_profile": "Profilo",

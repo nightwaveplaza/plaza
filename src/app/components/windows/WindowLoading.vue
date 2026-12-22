@@ -11,7 +11,7 @@
         aria-hidden="true"
       />
 
-      <win-stack gap="xs" grow class="loading-status">
+      <win-stack gap="sm" grow class="loading-status">
         <win-row gap="sm" justify="between" class="loading-status__header">
           <p class="loading-status__text">
             {{ t('win.loading.status') }}

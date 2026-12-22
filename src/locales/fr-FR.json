@@ -121,6 +121,8 @@
       "account": "Compte"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "Retirer",
       "title": "Mes favoris",
       "list_empty": "Ta liste est vide. Clique sur le bouton {icon} pour ajouter des morceaux."
@@ -182,12 +184,7 @@
       "warn5": "— Tu pourras te réinscrire avec le même nom d’utilisateur et la même adresse e-mail, s’ils sont encore disponibles."
     },
     "user_favorites_export": {
-      "btn_export": "Exporter",
-      "title": "Exporter les favoris",
-      "description": "Exporte ta liste de favoris au format CSV. Clique ci-dessous pour commencer.",
-      "success": "Export réussi ! Ton fichier est prêt à être téléchargé.",
-      "error": "L’export a échoué. Réessaie plus tard.",
-      "btn_download": "Télécharger"
+      "btn_export": "Exporter"
     },
     "loading": {
       "title": "Connexion à Nightwave Plaza",

@@ -162,11 +162,11 @@
       "title": "Temporizador de Sono",
       "start": "Iniciar Temporizador",
       "timer_set": "Temporizador ativo.",
-      "info": "",
-      "alert": "",
-      "stop": "",
-      "minutes_short": "",
-      "stops_at": ""
+      "info": "Parar reprodução após:",
+      "alert": "A reprodução irá parar dentro de {minutes} minuto(s).",
+      "stop": "Parar Temporizador",
+      "minutes_short": "min",
+      "stops_at": "Stop às {time}"
     },
     "user_profile_edit": {
       "tab_profile": "",

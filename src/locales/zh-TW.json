@@ -121,6 +121,8 @@
       "account": "帳號"
     },
     "user_favorites": {
+      "select_all": "全選",
+      "selected": "已選取：{n}",
       "remove": "移除",
       "title": "我的最愛",
       "list_empty": "你的清單目前沒有內容。請點擊 {icon} 按鈕來新增歌曲。"
@@ -160,9 +162,11 @@
       "title": "睡眠計時器",
       "start": "開始計時",
       "timer_set": "已開啟計時。",
-      "info": "設定計時器，讓播放自動停止。",
+      "info": "於以下時間後停止播放：",
       "alert": "將在{minutes}分鐘後停止播放。",
-      "stop": "結束計時"
+      "stop": "結束計時",
+      "minutes_short": "分鐘",
+      "stops_at": "{time} 停止"
     },
     "user_profile_edit": {
       "tab_profile": "個人資料",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "匯出",
       "title": "匯出我的最愛",
-      "description": "將最愛清單匯出成 CSV 檔。請點擊下方按鈕開始。",
       "success": "匯出完成！現在可以下載你的檔案了。",
-      "error": "匯出失敗。請稍後再試。",
       "btn_download": "下載"
     },
     "loading": {

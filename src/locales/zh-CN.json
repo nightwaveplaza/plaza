@@ -121,6 +121,8 @@
       "account": "账号"
     },
     "user_favorites": {
+      "select_all": "全选",
+      "selected": "已选：{n}",
       "remove": "移除",
       "title": "我的收藏",
       "list_empty": "你的列表是空的。点击  {icon} 按钮添加歌曲。"
@@ -160,9 +162,11 @@
       "title": "定时关闭",
       "start": "开始计时",
       "timer_set": "已开启计时。",
-      "info": "设置计时器以自动停止播放。",
+      "info": "以下时间后停止播放：",
       "alert": "{minutes} 分钟后会停止播放。",
-      "stop": "结束计时"
+      "stop": "结束计时",
+      "minutes_short": "分钟",
+      "stops_at": "{time} 停止"
     },
     "user_profile_edit": {
       "tab_profile": "个人资料",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "导出",
       "title": "导出收藏",
-      "description": "导出你的收藏为 CSV 文件。点击下方开始。",
       "success": "导出成功！你的文件已准备好下载。",
-      "error": "导出失败。请稍后再试。",
       "btn_download": "下载"
     },
     "loading": {

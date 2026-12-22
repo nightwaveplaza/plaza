@@ -121,6 +121,8 @@
       "account": "Conta"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "Remover",
       "title": "Os Meus Favoritos",
       "list_empty": "A sua lista está vazia. Clique no botão « {icon} » para adicionar músicas."
@@ -160,9 +162,11 @@
       "title": "Temporizador de Sono",
       "start": "Iniciar Temporizador",
       "timer_set": "Temporizador ativo.",
-      "info": "",
-      "alert": "",
-      "stop": ""
+      "info": "Parar reprodução após:",
+      "alert": "A reprodução irá parar dentro de {minutes} minuto(s).",
+      "stop": "Parar Temporizador",
+      "minutes_short": "min",
+      "stops_at": "Stop às {time}"
     },
     "user_profile_edit": {
       "tab_profile": "",
@@ -182,12 +186,10 @@
       "warn5": ""
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": "Exportar",
+      "title": "Exportar Favoritos",
+      "success": "Exportação concluída! O seu ficheiro está pronto para descarregar.",
+      "btn_download": "Descarregar"
     },
     "loading": {
       "title": "",

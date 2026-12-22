@@ -121,6 +121,8 @@
       "account": "계정"
     },
     "user_favorites": {
+      "select_all": "모두 선택",
+      "selected": "선택됨: {n}",
       "remove": "제거",
       "title": "내 즐겨찾기",
       "list_empty": "목록이 비어 있습니다. 곡을 추가하려면 {icon} 버튼을 클릭하세요."
@@ -160,9 +162,11 @@
       "title": "취침 타이머",
       "start": "타이머 시작",
       "timer_set": "타이머가 시작됐습니다.",
-      "info": "재생 자동 정지 타이머를 설정하세요.",
+      "info": "다음 시간 후 재생 정지:",
       "alert": "{minutes}분 후 재생이 정지됩니다.",
-      "stop": "타이머 취소"
+      "stop": "타이머 취소",
+      "minutes_short": "분",
+      "stops_at": "{time}에 정지"
     },
     "user_profile_edit": {
       "tab_profile": "프로필",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "내보내기",
       "title": "즐겨찾기 내보내기",
-      "description": "즐겨찾기 목록을 CSV 파일로 내보내려면 아래 단추를 클릭하십시오.",
       "success": "내보내기 완료! 파일을 다운로드할 수 있습니다.",
-      "error": "내보내기에 실패했습니다. 나중에 다시 시도하십시오.",
       "btn_download": "다운로드"
     },
     "loading": {

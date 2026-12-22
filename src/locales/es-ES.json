@@ -121,6 +121,8 @@
       "account": "Cuenta"
     },
     "user_favorites": {
+      "select_all": "Seleccionar todo",
+      "selected": "Seleccionadas: {n}",
       "remove": "Eliminar",
       "title": "Mis Favoritos",
       "list_empty": "Tu lista está vacía. Pulsa el botón {icon} para añadir canciones."
@@ -160,9 +162,11 @@
       "title": "Temporizador",
       "start": "Comenzar",
       "timer_set": "Temporizador configurado",
-      "info": "Configure la hora del temporizador. La música se detendrá automáticamente.",
+      "info": "Detener la reproducción tras:",
       "alert": "La música se detendrá después de {minutes} minuto(s).",
-      "stop": "Detener"
+      "stop": "Detener",
+      "minutes_short": "min",
+      "stops_at": "Stop a las {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Perfil",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "Exportar",
       "title": "Exportar favoritos",
-      "description": "Exporta tu lista de favoritos como archivo CSV. Pulsa el botón de abajo para empezar.",
       "success": "¡Exportado con éxito! Tu archivo está listo para ser descargado.",
-      "error": "Exportado sin éxito. Por favor, inténtelo de nuevo más tarde.",
       "btn_download": "Descargar"
     },
     "loading": {

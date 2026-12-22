@@ -121,6 +121,8 @@
       "account": "Compte"
     },
     "user_favorites": {
+      "select_all": "Tout sélectionner",
+      "selected": "Sélectionnés : {n}",
       "remove": "Retirer",
       "title": "Mes favoris",
       "list_empty": "Ta liste est vide. Clique sur le bouton {icon} pour ajouter des morceaux."
@@ -160,9 +162,11 @@
       "title": "Minuteur de sommeil",
       "start": "Démarrer le minuteur",
       "timer_set": "Minuteur activé.",
-      "info": "Définis un minuteur pour arrêter automatiquement la lecture.",
+      "info": "Arrêter la lecture après :",
       "alert": "La lecture s’arrêtera dans {minutes} minute(s).",
-      "stop": "Arrêter le minuteur"
+      "stop": "Arrêter le minuteur",
+      "minutes_short": "min",
+      "stops_at": "Arrêt à {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Profil",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "Exporter",
       "title": "Exporter les favoris",
-      "description": "Exporte ta liste de favoris au format CSV. Clique ci-dessous pour commencer.",
       "success": "Export réussi ! Ton fichier est prêt à être téléchargé.",
-      "error": "L’export a échoué. Réessaie plus tard.",
       "btn_download": "Télécharger"
     },
     "loading": {

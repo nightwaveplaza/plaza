@@ -121,6 +121,8 @@
       "account": "Hesap"
     },
     "user_favorites": {
+      "select_all": "Tümünü seç",
+      "selected": "Seçili: {n}",
       "remove": "Sil",
       "title": "Favorilerim",
       "list_empty": "Listeniz boş. Şarkı eklemek için {icon} butonuna tıklayınız."
@@ -160,9 +162,11 @@
       "title": "Uyku zamanlayıcısı",
       "start": "Zamanlayıcıyı başlat ",
       "timer_set": "Zamanlayıcı başladı.",
-      "info": "Oynatmayı otomatik olarak durdurmak için bir zamanlayıcı ayarlayın.",
+      "info": "Oynatmayı şu süre sonra durdur:",
       "alert": "Oynatma işlemi {minutes} dakika(lar) içinde duracaktır.",
-      "stop": "Zamanlayıcıyı Durdur"
+      "stop": "Zamanlayıcıyı Durdur",
+      "minutes_short": "dk",
+      "stops_at": "Durma: {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Profil",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "Dışa aktar",
       "title": "Favorileri dışa aktar",
-      "description": "Favori listenizi CSV dosyası olarak dışa aktarın. Başlamak için aşağıdaki düğmeye tıklayın.",
       "success": "Dışa aktarma başarılı! Dosyanız indirilmeye hazır.",
-      "error": "Dışa aktarma başarısız oldu. Lütfen daha sonra tekrar deneyin.",
       "btn_download": "İndir"
     },
     "loading": {

@@ -121,6 +121,8 @@
       "account": "Compte"
     },
     "user_favorites": {
+      "select_all": "Seleccionar-ho tot",
+      "selected": "Seleccionades: {n}",
       "remove": "Eliminar",
       "title": "Els meus preferits",
       "list_empty": "La teva llista és buida. Fes clic al botó {icon} per afegir cançons a aquesta llista."
@@ -160,9 +162,11 @@
       "title": "Temporitzador",
       "start": "Començar",
       "timer_set": "Temporitzador activat.",
-      "info": "Configuri el temps pel temporitzador. La música pararà automàticament.",
+      "info": "Aturar la reproducció després de:",
       "alert": "La música pararà d'aquí {minutes} minut(s).",
-      "stop": "Aturar"
+      "stop": "Aturar",
+      "minutes_short": "min",
+      "stops_at": "Stop a les {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Perfil",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "Exportar",
       "title": "Exportar preferits",
-      "description": "Exporta la teva llista de preferits com a fitxer CSV. Fes clic a sota per començar.",
       "success": "Exportat amb èxit! El teu fitxer està llest per descarregar.",
-      "error": "Exportació fallida. Si us plau, torna a provar-ho més tard.",
       "btn_download": "Descarregar"
     },
     "loading": {

@@ -121,6 +121,8 @@
       "account": "Konto"
     },
     "user_favorites": {
+      "select_all": "Alle auswählen",
+      "selected": "Ausgewählt: {n}",
       "remove": "Entfernen",
       "title": "Meine Favoriten",
       "list_empty": "Deine Liste ist leer. Klicke auf den {icon}-Button, um Titel hinzuzufügen."
@@ -160,9 +162,11 @@
       "title": "Sleep-Timer",
       "start": "Start",
       "timer_set": "Timer gesetzt.",
-      "info": "Wähle die Zeit für den Sleep-Timer. Die Wiedergabe wird nach Ablauf gestoppt.",
+      "info": "Wiedergabe stoppen nach:",
       "alert": "Wiedergabe wird nach {minutes} Minute(n) gestoppt.",
-      "stop": "Stopp"
+      "stop": "Stopp",
+      "minutes_short": "Min.",
+      "stops_at": "Stopp um {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Profil",
@@ -184,9 +188,7 @@
     "user_favorites_export": {
       "btn_export": "Exportieren",
       "title": "Favoriten exportieren",
-      "description": "Exportieren Sie Ihre Favoritenliste als CSV-Datei. Klicken Sie unten, um zu beginnen.",
       "success": "Export erfolgreich! Ihre Datei steht zum Download bereit.",
-      "error": "Export fehlgeschlagen. Bitte versuchen Sie es später erneut.",
       "btn_download": "Herunterladen"
     },
     "loading": {

@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "Exportieren",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "Favoriten exportieren",
+      "success": "Export erfolgreich! Ihre Datei steht zum Download bereit.",
+      "btn_download": "Herunterladen"
     },
     "loading": {
       "title": "Verbindung mit Nightwave Plaza",

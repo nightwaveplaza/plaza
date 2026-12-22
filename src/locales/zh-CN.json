@@ -121,8 +121,8 @@
       "account": "账号"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "全选",
+      "selected": "已选：{n}",
       "remove": "移除",
       "title": "我的收藏",
       "list_empty": "你的列表是空的。点击  {icon} 按钮添加歌曲。"

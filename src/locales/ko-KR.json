@@ -162,11 +162,11 @@
       "title": "취침 타이머",
       "start": "타이머 시작",
       "timer_set": "타이머가 시작됐습니다.",
-      "info": "",
+      "info": "다음 시간 후 재생 정지:",
       "alert": "{minutes}분 후 재생이 정지됩니다.",
       "stop": "타이머 취소",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "분",
+      "stops_at": "{time}에 정지"
     },
     "user_profile_edit": {
       "tab_profile": "프로필",

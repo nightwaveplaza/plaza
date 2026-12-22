@@ -152,10 +152,6 @@
 
     .timer-step {
       touch-action: manipulation;
-
-      @media (pointer: coarse) {
-        min-height: 32px;
-      }
     }
 
     .timer-input {

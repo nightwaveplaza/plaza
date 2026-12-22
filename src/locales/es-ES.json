@@ -162,11 +162,11 @@
       "title": "Temporizador",
       "start": "Comenzar",
       "timer_set": "Temporizador configurado",
-      "info": "",
+      "info": "Detener la reproducción tras:",
       "alert": "La música se detendrá después de {minutes} minuto(s).",
       "stop": "Detener",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "min",
+      "stops_at": "Stop a las {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Perfil",

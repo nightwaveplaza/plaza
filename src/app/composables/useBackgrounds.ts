@@ -63,6 +63,10 @@ const wallpaperDisplay = useLocalStorage<WallpaperDisplay>(
   WallpaperDisplay.TILE,
 );
 
+// Avoid flashing the previous session's animation when random mode picks a new one on startup
+const activeAnimation = ref<BackgroundImage | null>(
+  animationRandom.value ? null : background.value.image,
+);
 const animations = ref<BackgroundImage[]>([]);
 const isLoadingBackgrounds = ref(false);
 let initPromise: Promise<void> | null = null;
@@ -102,11 +106,13 @@ function reconcileAnimations(): void {
   if (list.length === 0) return;
 
   const currentId = background.value.image?.id;
-  background.value.image = resolveItemFromList(
+  const resolved = resolveItemFromList(
     list,
     animationRandom.value,
     item => currentId !== undefined && item.id === currentId,
   );
+  activeAnimation.value = resolved;
+  background.value.image = resolved;
 }
 
 // Refresh persisted picture URLs against current bundle assets on startup
@@ -125,6 +131,9 @@ async function initBackground(force = false): Promise<void> {
       reconcileAnimations();
     } catch {
       console.error('Failed to get backgrounds from background api');
+      if (!activeAnimation.value && background.value.image) {
+        activeAnimation.value = background.value.image;
+      }
       initPromise = null;
     } finally {
       isLoadingBackgrounds.value = false;
@@ -139,7 +148,7 @@ const liveIsImageMode = computed(() => backgroundType.value === BackgroundType.I
 
 const liveActiveImage = computed<BackgroundImage | null>(() =>
   liveIsAnimationMode.value
-    ? background.value.image
+    ? activeAnimation.value
     : liveIsImageMode.value
       ? staticImage.value
       : null,
@@ -174,7 +183,7 @@ function getBackgroundSnapshot(): BackgroundSnapshot {
   return {
     backgroundType: backgroundType.value,
     animationRandom: animationRandom.value,
-    animationImage: background.value.image,
+    animationImage: activeAnimation.value,
     staticImageRandom: staticImageRandom.value,
     staticImage: staticImage.value,
     wallpaperDisplay: wallpaperDisplay.value,
@@ -197,19 +206,16 @@ export function useBackgroundDraft() {
   const draftColor = ref<string>(committed.value.color);
 
   // Sync live animation updates unless user already changed animation in draft
-  watch(
-    () => background.value.image,
-    loaded => {
-      if (
-        loaded &&
-        loaded !== committed.value.animationImage &&
-        draftAnimationImage.value?.id === committed.value.animationImage?.id
-      ) {
-        draftAnimationImage.value = loaded;
-        committed.value = { ...committed.value, animationImage: loaded };
-      }
-    },
-  );
+  watch(activeAnimation, loaded => {
+    if (
+      loaded &&
+      loaded !== committed.value.animationImage &&
+      draftAnimationImage.value?.id === committed.value.animationImage?.id
+    ) {
+      draftAnimationImage.value = loaded;
+      committed.value = { ...committed.value, animationImage: loaded };
+    }
+  });
 
   const isAnimationMode = computed(() => draftType.value === BackgroundType.ANIMATION);
   const isImageMode = computed(() => draftType.value === BackgroundType.IMAGE);
@@ -371,6 +377,7 @@ export function useBackgroundDraft() {
       : DEFAULT_BACKGROUND_COLOR;
 
     if (draftAnimationImage.value) {
+      activeAnimation.value = draftAnimationImage.value;
       background.value.image = draftAnimationImage.value;
     }
 

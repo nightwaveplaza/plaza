@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "Exportar",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "Exportar favoritos",
+      "success": "Exportação bem-sucedida! Seu arquivo está pronto para download.",
+      "btn_download": "Baixar"
     },
     "loading": {
       "title": "Conectando-se a Nightwave Plaza",

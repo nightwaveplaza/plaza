@@ -38,16 +38,14 @@ export interface WindowState extends WindowConfig {
   params?: WindowParams;
 }
 
-export interface AlertLink {
-  href: string;
-  label: string;
-}
-
 export interface AlertWindowParams {
   type: string;
   text: string;
   title?: string;
-  link?: AlertLink;
+}
+
+export interface FavoritesExportWindowParams {
+  link: string;
 }
 
 export interface SongWindowParams {
@@ -59,4 +57,5 @@ export interface ArtworkWindowParams {
   alt: string;
 }
 
-export type WindowParams = AlertWindowParams | SongWindowParams | ArtworkWindowParams;
+export type WindowParams =
+  AlertWindowParams | FavoritesExportWindowParams | SongWindowParams | ArtworkWindowParams;

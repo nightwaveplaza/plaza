@@ -175,15 +175,7 @@
 
     try {
       const { link } = await runExport();
-      showAlert(
-        t('win.user_favorites_export.success'),
-        t('win.user_favorites_export.title'),
-        'info',
-        {
-          href: link,
-          label: t('win.user_favorites_export.btn_download'),
-        },
-      );
+      openWindow(Win.USER_FAVORITES_EXPORT, undefined, { link });
     } catch (e) {
       showAlert((e as ApiError).message, t('errors.error'));
     }

@@ -6,18 +6,8 @@
     </div>
 
     <win-actions align="center">
-      <a
-        v-if="params.link"
-        ref="downloadLink"
-        :href="params.link.href"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="win-button win-button--primary"
-      >
-        {{ params.link.label }}
-      </a>
-      <win-button ref="okButton" :primary="!params.link" @click="closeWindow(winId!)">
-        {{ params.link ? t('buttons.close') : t('buttons.ok') }}
+      <win-button ref="okButton" primary @click="closeWindow(winId!)">
+        {{ t('buttons.ok') }}
       </win-button>
     </win-actions>
   </win-window-body>
@@ -37,18 +27,13 @@
   const { openedWindows, closeWindow } = useWindows();
   const winId: Ref<string> | undefined = inject('windowId');
   const okButton = ref<InstanceType<typeof WinButton> | null>(null);
-  const downloadLink = ref<HTMLAnchorElement | null>(null);
 
   const params = computed(() => openedWindows.value[winId!.value]?.params as AlertWindowParams);
   const iconSrc = computed(() => (params.value.type === 'info' ? msgInfoIcon : msgWarningIcon));
 
   onMounted(() => {
     nextTick(() => {
-      if (params.value.link) {
-        downloadLink.value?.focus();
-      } else {
-        okButton.value?.focus();
-      }
+      okButton.value?.focus();
     });
   });
 </script>
@@ -72,26 +57,6 @@
       min-width: 0;
       line-height: 14px;
       overflow-wrap: break-word;
-    }
-
-    a.win-button {
-      color: var(--color);
-      text-decoration: none;
-
-      &:link,
-      &:hover,
-      &:active,
-      &:visited,
-      &:focus:not(:focus-visible) {
-        color: var(--color);
-        text-decoration: none;
-      }
-
-      &:active {
-        box-shadow:
-          inset 0 0 0 var(--ui-px, 1px) var(--button-border-active),
-          inset 0 0 0 calc(2 * var(--ui-px, 1px)) var(--button-shadow-dark);
-      }
     }
   }
 </style>

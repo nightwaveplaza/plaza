@@ -121,8 +121,8 @@
       "account": "帳號"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "全選",
+      "selected": "已選取：{n}",
       "remove": "移除",
       "title": "我的最愛",
       "list_empty": "你的清單目前沒有內容。請點擊 {icon} 按鈕來新增歌曲。"

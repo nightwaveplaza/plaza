@@ -184,7 +184,10 @@
       "warn5": "— 如果用户名和邮箱仍可使用，你可以用它们重新注册。"
     },
     "user_favorites_export": {
-      "btn_export": "导出"
+      "btn_export": "导出",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "正在连接到 Nightwave Plaza",

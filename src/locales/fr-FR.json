@@ -162,11 +162,11 @@
       "title": "Minuteur de sommeil",
       "start": "Démarrer le minuteur",
       "timer_set": "Minuteur activé.",
-      "info": "",
+      "info": "Arrêter la lecture après :",
       "alert": "La lecture s’arrêtera dans {minutes} minute(s).",
       "stop": "Arrêter le minuteur",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "min",
+      "stops_at": "Arrêt à {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Profil",

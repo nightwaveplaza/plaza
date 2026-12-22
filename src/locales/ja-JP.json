@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "エクスポート",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "エクスポート",
+      "success": "エクスポート完了！",
+      "btn_download": "ダウンロード"
     },
     "loading": {
       "title": "Nightwave Plaza に接続中",

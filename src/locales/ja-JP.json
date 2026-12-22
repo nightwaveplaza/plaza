@@ -162,9 +162,11 @@
       "title": "スリープタイマー",
       "start": "開始",
       "timer_set": "タイマーセット",
-      "info": "スリープタイマーの時間を設定します。 設定時間経過後、音楽は自動的に停止します。",
+      "info": "",
       "alert": "{minutes} 分後、音楽は自動停止します。",
-      "stop": "停止"
+      "stop": "停止",
+      "minutes_short": "",
+      "stops_at": ""
     },
     "user_profile_edit": {
       "tab_profile": "プロフィール",

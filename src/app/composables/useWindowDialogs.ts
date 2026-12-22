@@ -1,5 +1,5 @@
 import { useWindows } from '@app/composables/useWindows.ts';
-import { Win } from '@app/types';
+import { type AlertLink, Win } from '@app/types';
 
 /**
  * High-level window dialogs (alerts, song info)
@@ -7,9 +7,9 @@ import { Win } from '@app/types';
 export function useWindowDialogs() {
   const { openWindow } = useWindows();
 
-  const showAlert = (text: string, title: string, type = 'warn'): void => {
+  const showAlert = (text: string, title: string, type = 'warn', link?: AlertLink): void => {
     const id = Math.random().toString(36).slice(2, 11);
-    openWindow(Win.ALERT, id, { text, type, title });
+    openWindow(Win.ALERT, id, { text, type, title, link });
   };
 
   const showSongInfo = (songId: string): void => {

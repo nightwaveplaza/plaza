@@ -101,7 +101,6 @@
   import { Win } from '@app/types';
   import { useApi } from '@app/composables/useApi.ts';
   import { userFavoritesApi } from '@app/api/userFavorites.api.ts';
-  import { downloadBlob } from '@app/utils/download.ts';
   import type { ApiError } from '@app/utils/apiErrorHandler.ts';
   import { useAuth } from '@app/composables/useAuth.ts';
 
@@ -171,12 +170,20 @@
     }
   }
 
-  async function exportFavorites() {
+  async function exportFavorites(): Promise<void> {
     if (isExporting.value || isRemoving.value) return;
 
     try {
-      const { blob, filename } = await runExport();
-      downloadBlob(blob, filename);
+      const { link } = await runExport();
+      showAlert(
+        t('win.user_favorites_export.success'),
+        t('win.user_favorites_export.title'),
+        'info',
+        {
+          href: link,
+          label: t('win.user_favorites_export.btn_download'),
+        },
+      );
     } catch (e) {
       showAlert((e as ApiError).message, t('errors.error'));
     }

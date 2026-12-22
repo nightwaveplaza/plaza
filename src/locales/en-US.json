@@ -184,7 +184,10 @@
       "warn5": "— You can register again with the same user name and email (if available)."
     },
     "user_favorites_export": {
-      "btn_export": "Export"
+      "btn_export": "Export",
+      "title": "Export Favorites",
+      "success": "Export successful! Your file is ready to download.",
+      "btn_download": "Download"
     },
     "loading": {
       "title": "Connecting to Nightwave Plaza",

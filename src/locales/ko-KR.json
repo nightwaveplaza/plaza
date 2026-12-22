@@ -162,9 +162,11 @@
       "title": "취침 타이머",
       "start": "타이머 시작",
       "timer_set": "타이머가 시작됐습니다.",
-      "info": "재생 자동 정지 타이머를 설정하세요.",
+      "info": "",
       "alert": "{minutes}분 후 재생이 정지됩니다.",
-      "stop": "타이머 취소"
+      "stop": "타이머 취소",
+      "minutes_short": "",
+      "stops_at": ""
     },
     "user_profile_edit": {
       "tab_profile": "프로필",

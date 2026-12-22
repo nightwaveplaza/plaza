@@ -184,7 +184,10 @@
       "warn5": "— 同じユーザー名とメールアドレス（利用可能な場合）で再度登録することができます。"
     },
     "user_favorites_export": {
-      "btn_export": "エクスポート"
+      "btn_export": "エクスポート",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Nightwave Plaza に接続中",

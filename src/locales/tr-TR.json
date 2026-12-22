@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "Dışa aktar",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "Favorileri dışa aktar",
+      "success": "Dışa aktarma başarılı! Dosyanız indirilmeye hazır.",
+      "btn_download": "İndir"
     },
     "loading": {
       "title": "Nightwave Plaza'ya bağlanılıyor",

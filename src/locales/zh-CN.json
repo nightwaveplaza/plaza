@@ -162,9 +162,11 @@
       "title": "定时关闭",
       "start": "开始计时",
       "timer_set": "已开启计时。",
-      "info": "设置计时器以自动停止播放。",
+      "info": "",
       "alert": "{minutes} 分钟后会停止播放。",
-      "stop": "结束计时"
+      "stop": "结束计时",
+      "minutes_short": "",
+      "stops_at": ""
     },
     "user_profile_edit": {
       "tab_profile": "个人资料",

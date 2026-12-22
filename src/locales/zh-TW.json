@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "匯出",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "匯出我的最愛",
+      "success": "匯出完成！現在可以下載你的檔案了。",
+      "btn_download": "下載"
     },
     "loading": {
       "title": "正在連線到 Nightwave Plaza",

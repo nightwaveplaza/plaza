@@ -162,11 +162,11 @@
       "title": "定时关闭",
       "start": "开始计时",
       "timer_set": "已开启计时。",
-      "info": "",
+      "info": "以下时间后停止播放：",
       "alert": "{minutes} 分钟后会停止播放。",
       "stop": "结束计时",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "分钟",
+      "stops_at": "{time} 停止"
     },
     "user_profile_edit": {
       "tab_profile": "个人资料",

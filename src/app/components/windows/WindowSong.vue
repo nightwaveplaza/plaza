@@ -1,8 +1,8 @@
 <template>
-  <win-window-body class="song-info" gap="sm">
-    <win-panel>
+  <win-window-body class="song-info" gap="md">
+    <win-panel padding="sm">
       <win-row gap="md" align="center">
-        <win-stack gap="xs" grow class="is-selectable song-meta">
+        <win-stack gap="sm" grow class="is-selectable song-meta">
           <p>
             <strong>{{ t('win.song.artist') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.artist ?? '...' }}</span>
@@ -15,10 +15,15 @@
             <strong>{{ t('win.song.song_title') }}:</strong><br />
             <span class="song-info__value">{{ song?.data.title ?? '...' }}</span>
           </p>
-          <p>
-            <i class="i icon-clock" /> {{ song ? songLength : '...' }} &nbsp;
-            <i class="i icon-like" style="color: #c12727" />
-            {{ song?.stats.likes ?? '...' }}
+          <p class="song-info__stats">
+            <span class="song-info__stat">
+              <win-icon icon="media-tape" :size="16" />
+              {{ song ? songLength : '...' }}
+            </span>
+            <span class="song-info__stat">
+              <win-icon icon="heart" :size="16" />
+              {{ song?.stats.likes ?? '...' }}
+            </span>
           </p>
         </win-stack>
         <div class="artwork-wrap">
@@ -54,12 +59,25 @@
           @play="onPlay"
           @timeupdate="timeUpdated"
         />
-        <win-button :disabled="!song || song.data.preview_src === null" @click="play">
-          {{ playText }}
+        <win-button
+          compact
+          :glyph="playGlyph"
+          :title="playText"
+          :aria-label="playText"
+          class="play-btn"
+          :disabled="!song || song.data.preview_src === null"
+          @click="play"
+        >
+          {{ timeLeft }}
         </win-button>
-        <win-button compact class="favorite-btn" :disabled="!song || sending" @click="favoriteSong">
-          <i class="icon-favorite i" :style="{ color: favoriteColor }" />
-        </win-button>
+        <win-button
+          compact
+          icon="favorite"
+          class="favorite-btn"
+          :class="{ 'is-favorite': isFavorite }"
+          :disabled="!song || sending"
+          @click="favoriteSong"
+        />
       </win-row>
       <win-button primary @click="closeWindow(winId!)">
         {{ t('buttons.close') }}
@@ -105,21 +123,27 @@
 
   const audio = ref<HTMLAudioElement>();
 
+  const PREVIEW_DURATION = 30;
+
   const isPlaying = ref(false);
   const sending = ref(false);
-  const playTimeLeft = ref(0);
+  const playTimeLeft = ref(PREVIEW_DURATION);
   const songLength = computed(() => fmtDuration(song.value?.data.length ?? 0));
   const artwork = computed(() =>
     song.value ? resolveArtwork(song.value.data.artwork_sm_src) : undefined,
   );
-  const favoriteColor = computed(() => (song.value?.current_user?.favorite_id ? '#FFD300' : ''));
+  const isFavorite = computed(() => Boolean(song.value?.current_user?.favorite_id));
+  const playGlyph = computed(() => (isPlaying.value ? 'stop' : 'play'));
+  const timeLeft = computed(() =>
+    fmtDuration(isPlaying.value ? playTimeLeft.value : PREVIEW_DURATION),
+  );
   const playText = computed(() => {
     if (!song.value) {
       return t('win.song.btn_play_preview');
     }
 
     return isPlaying.value
-      ? t('win.song.btn_stop', { time: fmtDuration(playTimeLeft.value) })
+      ? t('win.song.btn_stop', { time: timeLeft.value })
       : t('win.song.btn_play_preview');
   });
 
@@ -194,6 +218,7 @@
 
   function stop(): void {
     isPlaying.value = false;
+    playTimeLeft.value = PREVIEW_DURATION;
     if (!audio.value) {
       return;
     }
@@ -203,6 +228,7 @@
 
   function onPlay(): void {
     isPlaying.value = true;
+    playTimeLeft.value = Math.max(0, PREVIEW_DURATION - (audio.value?.currentTime ?? 0));
   }
 
   function onPause(): void {
@@ -211,7 +237,7 @@
 
   function timeUpdated(): void {
     if (isPlaying.value) {
-      playTimeLeft.value = 30 - audio.value!.currentTime;
+      playTimeLeft.value = Math.max(0, PREVIEW_DURATION - audio.value!.currentTime);
     }
   }
 
@@ -263,8 +289,33 @@
       }
     }
 
+    .play-btn {
+      flex: 0 0 72px;
+      width: 72px;
+      padding-left: 0;
+      padding-right: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
     .favorite-btn {
       min-width: 40px;
+
+      &:not(.is-favorite) .win-button__icon {
+        filter: grayscale(100%);
+      }
+    }
+
+    .song-info__stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .song-info__stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: monospace;
     }
 
     .song-info__value {

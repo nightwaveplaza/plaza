@@ -121,6 +121,8 @@
       "account": "Cuenta"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "Eliminar",
       "title": "Mis Favoritos",
       "list_empty": "Tu lista está vacía. Pulsa el botón {icon} para añadir canciones."
@@ -182,12 +184,7 @@
       "warn5": "— Puedes registrarte otra vez con el mismo nombre de usuario y dirección de correo electrónico (si está disponible)."
     },
     "user_favorites_export": {
-      "btn_export": "Exportar",
-      "title": "Exportar favoritos",
-      "description": "Exporta tu lista de favoritos como archivo CSV. Pulsa el botón de abajo para empezar.",
-      "success": "¡Exportado con éxito! Tu archivo está listo para ser descargado.",
-      "error": "Exportado sin éxito. Por favor, inténtelo de nuevo más tarde.",
-      "btn_download": "Descargar"
+      "btn_export": "Exportar"
     },
     "loading": {
       "title": "Conectando a Nightwave Plaza",

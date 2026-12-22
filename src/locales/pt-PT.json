@@ -164,7 +164,9 @@
       "timer_set": "Temporizador ativo.",
       "info": "",
       "alert": "",
-      "stop": ""
+      "stop": "",
+      "minutes_short": "",
+      "stops_at": ""
     },
     "user_profile_edit": {
       "tab_profile": "",

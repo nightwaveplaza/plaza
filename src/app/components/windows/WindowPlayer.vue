@@ -69,6 +69,10 @@
       &--compact {
         padding: var(--win-space-sm);
       }
+
+      @media (max-width: 575.98px) {
+        margin-top: 2px;
+      }
     }
 
     .player-artist {

@@ -184,7 +184,10 @@
       "warn5": "— Pots registrar-te un altre cop amb el mateix nom d'usuari i adreça de correu electrònic (si està disponible)."
     },
     "user_favorites_export": {
-      "btn_export": "Exportar"
+      "btn_export": "Exportar",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Connectant a Nightwave Plaza",

@@ -121,8 +121,8 @@
       "account": "계정"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "모두 선택",
+      "selected": "선택됨: {n}",
       "remove": "제거",
       "title": "내 즐겨찾기",
       "list_empty": "목록이 비어 있습니다. 곡을 추가하려면 {icon} 버튼을 클릭하세요."

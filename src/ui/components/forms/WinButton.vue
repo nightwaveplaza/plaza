@@ -12,8 +12,19 @@
     :disabled="disabled"
     @click="emit('click', $event)"
   >
+    <svg
+      v-if="glyph"
+      class="win-button__icon"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path :d="glyphs[glyph]" />
+    </svg>
     <img
-      v-if="btnIcon"
+      v-else-if="btnIcon"
       :src="btnIcon.src"
       :srcset="btnIcon.srcset"
       alt=""
@@ -30,6 +41,11 @@
   import { computed, inject, ref, useSlots } from 'vue';
   import { UI_ICON_RESOLVER_KEY, type UiIcon } from '@ui/types.ts';
 
+  const glyphs = {
+    play: 'M3 3L12 7.5L3 12z',
+    stop: 'M4 4h8v8H4z',
+  };
+
   const slots = useSlots();
   const resolveIcon = inject(UI_ICON_RESOLVER_KEY, undefined);
   const buttonEl = ref<HTMLButtonElement | null>(null);
@@ -37,6 +53,7 @@
   const props = withDefaults(
     defineProps<{
       disabled?: boolean;
+      glyph?: keyof typeof glyphs;
       icon?: string | UiIcon;
       primary?: boolean;
       block?: boolean;

@@ -41,7 +41,7 @@ src/ui/
 
 | Component | Purpose | Main props |
 | --- | --- | --- |
-| `WinButton` | Command button | `primary` (default button), `block`, `compact` (omit 75px min-width), `active`, `disabled`, `icon`, `type` |
+| `WinButton` | Command button | `primary` (default button), `block`, `compact` (omit 75px min-width), `active`, `disabled`, `icon`, `glyph` (play, stop in the button text color), `type` |
 | `WinCheckbox` | Checkbox | `v-model` (boolean) |
 | `WinRadio` | Radio button | `v-model`, `value`, `name`, `disabled` |
 | `WinInput` | Single-line text input | `v-model`, `type`, `block`, `numeric`, `align`, `disabled`, `readonly`; exposes `focus()` |

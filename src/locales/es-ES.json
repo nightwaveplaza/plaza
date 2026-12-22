@@ -184,7 +184,10 @@
       "warn5": "— Puedes registrarte otra vez con el mismo nombre de usuario y dirección de correo electrónico (si está disponible)."
     },
     "user_favorites_export": {
-      "btn_export": "Exportar"
+      "btn_export": "Exportar",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Conectando a Nightwave Plaza",

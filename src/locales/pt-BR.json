@@ -121,8 +121,8 @@
       "account": "Conta"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "Selecionar tudo",
+      "selected": "Selecionadas: {n}",
       "remove": "Remover",
       "title": "Favoritos",
       "list_empty": "Sua lista está vazia. Clique no botão {icon} para adicionar músicas."

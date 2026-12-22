@@ -20,7 +20,7 @@
     <div class="player-compact-controls">
       <win-button
         compact
-        :icon="playIcon"
+        :glyph="playGlyph"
         :title="playText"
         :aria-label="playText"
         class="player-play player-compact-icon-btn"
@@ -29,8 +29,9 @@
       <win-button
         v-if="isPlaying"
         compact
-        class="player-compact-icon-btn"
-        :icon="timerIcon"
+        class="player-compact-icon-btn player-timer"
+        :class="{ 'is-active': sleepTime > 0 }"
+        icon="sleep_monitor"
         :aria-label="t('win.player_timer.title')"
         @click="openTimerWindow"
       />
@@ -86,7 +87,9 @@
                 <win-button
                   block
                   compact
-                  :icon="timerIcon"
+                  class="player-timer"
+                  :class="{ 'is-active': sleepTime > 0 }"
+                  icon="sleep_monitor"
                   :aria-label="t('win.player_timer.title')"
                   @click="openTimerWindow"
                 />
@@ -171,10 +174,7 @@
   });
 
   const isPlaying = computed(() => state.value === PlayerState.PLAYING);
-  const playIcon = computed(() =>
-    state.value === PlayerState.IDLE ? 'player_play' : 'player_stop',
-  );
-  const timerIcon = computed(() => (sleepTime.value > 0 ? 'player_clock' : 'player_clock_gray'));
+  const playGlyph = computed(() => (state.value === PlayerState.IDLE ? 'play' : 'stop'));
 
   function onUpdateVolume(vol: number): void {
     setVolume(vol);
@@ -214,6 +214,10 @@
       position: relative;
       top: -0.5px;
     }
+  }
+
+  .player-timer:not(.is-active) .win-button__icon {
+    filter: grayscale(100%);
   }
 
   .player-layout {

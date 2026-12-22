@@ -48,8 +48,8 @@ export const registry: Record<Win, WindowConfig> = {
   },
   [Win.PLAYER_TIMER]: {
     titleKey: 'win.player_timer.title',
-    width: 250,
-    icon: 'clock',
+    width: 266,
+    icon: 'sleep_monitor',
     headerButtons: [WindowHeaderButtons.BTN_CLOSE],
   },
   [Win.RATINGS]: {

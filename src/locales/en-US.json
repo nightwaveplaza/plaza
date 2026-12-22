@@ -162,9 +162,11 @@
       "title": "Sleep Timer",
       "start": "Start Timer",
       "timer_set": "Timer activated.",
-      "info": "Set a timer to automatically stop playback.",
+      "info": "Stop playback after:",
       "alert": "Playback will stop in {minutes} minute(s).",
-      "stop": "Stop Timer"
+      "stop": "Stop Timer",
+      "minutes_short": "min",
+      "stops_at": "Stops at {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Profile",

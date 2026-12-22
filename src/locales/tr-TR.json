@@ -121,8 +121,8 @@
       "account": "Hesap"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "Tümünü seç",
+      "selected": "Seçili: {n}",
       "remove": "Sil",
       "title": "Favorilerim",
       "list_empty": "Listeniz boş. Şarkı eklemek için {icon} butonuna tıklayınız."

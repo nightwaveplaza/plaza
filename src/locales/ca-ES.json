@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "Exportar",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "Exportar preferits",
+      "success": "Exportat amb èxit! El teu fitxer està llest per descarregar.",
+      "btn_download": "Descarregar"
     },
     "loading": {
       "title": "Connectant a Nightwave Plaza",

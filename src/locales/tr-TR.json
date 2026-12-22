@@ -184,7 +184,10 @@
       "warn5": "— Aynı kullanıcı adı ve e-posta adresiyle (varsa) tekrar kayıt olabilirsiniz."
     },
     "user_favorites_export": {
-      "btn_export": "Dışa aktar"
+      "btn_export": "Dışa aktar",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Nightwave Plaza'ya bağlanılıyor",

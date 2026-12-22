@@ -121,6 +121,8 @@
       "account": "Conta"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "Remover",
       "title": "Os Meus Favoritos",
       "list_empty": "A sua lista está vazia. Clique no botão « {icon} » para adicionar músicas."
@@ -182,12 +184,7 @@
       "warn5": ""
     },
     "user_favorites_export": {
-      "btn_export": "",
-      "title": "",
-      "description": "",
-      "success": "",
-      "error": "",
-      "btn_download": ""
+      "btn_export": ""
     },
     "loading": {
       "title": "",

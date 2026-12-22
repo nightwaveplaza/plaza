@@ -121,8 +121,8 @@
       "account": "Account"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "Seleziona tutto",
+      "selected": "Selezionati: {n}",
       "remove": "Rimuovi",
       "title": "I Miei Preferiti",
       "list_empty": "La tua lista è vuota. Fai clic sul pulsante {icon} per aggiungere brani a questa lista."

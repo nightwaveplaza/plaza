@@ -184,7 +184,10 @@
       "warn5": "— Вы сможете снова зарегистрироваться с тем же именем пользователя и адресом электронной почты (если они свободны)."
     },
     "user_favorites_export": {
-      "btn_export": "Экспорт"
+      "btn_export": "Экспорт",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Установка связи с Nightwave Plaza",

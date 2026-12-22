@@ -26,7 +26,7 @@
     <win-loading-overlay v-if="isLoading" class="win-flex-grow" />
     <win-list v-else-if="songs" scroll class="win-flex-grow">
             <tr v-for="(s, i) in songs.data" :key="i" class="hover">
-              <td class="nowrap" style="width: 28px">
+              <td class="win-text-center nowrap" style="width: 28px">
                 {{ pad((page - 1) * songs.meta.per_page + i + 1) }}
               </td>
               <td class="song-cell show-info is-selectable" @click="showSongInfo(s.song.id)">
@@ -121,7 +121,7 @@
     .win-list {
       table {
         .song-cell {
-          padding: var(--win-space-xs) 0 var(--win-space-xs) var(--win-space-xs);
+          padding: var(--win-space-xs) 0 var(--win-space-xs) var(--win-space-sm);
         }
 
         .icon-like {

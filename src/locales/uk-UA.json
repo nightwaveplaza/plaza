@@ -184,7 +184,10 @@
       "warn5": "— Ви можете зареєструватися знову з тим самим іменем користувача та електронною адресою (якщо вони доступні)."
     },
     "user_favorites_export": {
-      "btn_export": "Експорт"
+      "btn_export": "Експорт",
+      "title": "",
+      "success": "",
+      "btn_download": ""
     },
     "loading": {
       "title": "Підключення до Nightwave Plaza",

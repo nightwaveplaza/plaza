@@ -121,6 +121,8 @@
       "account": "账号"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "移除",
       "title": "我的收藏",
       "list_empty": "你的列表是空的。点击  {icon} 按钮添加歌曲。"
@@ -182,12 +184,7 @@
       "warn5": "— 如果用户名和邮箱仍可使用，你可以用它们重新注册。"
     },
     "user_favorites_export": {
-      "btn_export": "导出",
-      "title": "导出收藏",
-      "description": "导出你的收藏为 CSV 文件。点击下方开始。",
-      "success": "导出成功！你的文件已准备好下载。",
-      "error": "导出失败。请稍后再试。",
-      "btn_download": "下载"
+      "btn_export": "导出"
     },
     "loading": {
       "title": "正在连接到 Nightwave Plaza",

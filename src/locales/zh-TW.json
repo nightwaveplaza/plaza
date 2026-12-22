@@ -162,11 +162,11 @@
       "title": "睡眠計時器",
       "start": "開始計時",
       "timer_set": "已開啟計時。",
-      "info": "",
+      "info": "於以下時間後停止播放：",
       "alert": "將在{minutes}分鐘後停止播放。",
       "stop": "結束計時",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "分鐘",
+      "stops_at": "{time} 停止"
     },
     "user_profile_edit": {
       "tab_profile": "個人資料",

@@ -121,8 +121,8 @@
       "account": "アカウント"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "すべて選択",
+      "selected": "選択中: {n}",
       "remove": "削除",
       "title": "お気に入り",
       "list_empty": "リストは空です。 {icon} ボタンを押すと曲がこの一覧に追加されます。"

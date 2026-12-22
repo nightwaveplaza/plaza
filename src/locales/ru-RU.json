@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "Экспорт",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "Экспорт избранного",
+      "success": "Экспорт завершён! Ваш файл готов к скачиванию.",
+      "btn_download": "Скачать"
     },
     "loading": {
       "title": "Установка связи с Nightwave Plaza",

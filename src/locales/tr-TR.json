@@ -121,6 +121,8 @@
       "account": "Hesap"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "Sil",
       "title": "Favorilerim",
       "list_empty": "Listeniz boş. Şarkı eklemek için {icon} butonuna tıklayınız."
@@ -182,12 +184,7 @@
       "warn5": "— Aynı kullanıcı adı ve e-posta adresiyle (varsa) tekrar kayıt olabilirsiniz."
     },
     "user_favorites_export": {
-      "btn_export": "Dışa aktar",
-      "title": "Favorileri dışa aktar",
-      "description": "Favori listenizi CSV dosyası olarak dışa aktarın. Başlamak için aşağıdaki düğmeye tıklayın.",
-      "success": "Dışa aktarma başarılı! Dosyanız indirilmeye hazır.",
-      "error": "Dışa aktarma başarısız oldu. Lütfen daha sonra tekrar deneyin.",
-      "btn_download": "İndir"
+      "btn_export": "Dışa aktar"
     },
     "loading": {
       "title": "Nightwave Plaza'ya bağlanılıyor",

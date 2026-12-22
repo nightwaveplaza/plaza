@@ -121,8 +121,8 @@
       "account": "Konto"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "Alle auswählen",
+      "selected": "Ausgewählt: {n}",
       "remove": "Entfernen",
       "title": "Meine Favoriten",
       "list_empty": "Deine Liste ist leer. Klicke auf den {icon}-Button, um Titel hinzuzufügen."

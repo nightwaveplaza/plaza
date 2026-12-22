@@ -162,9 +162,11 @@
       "title": "Uyku zamanlayıcısı",
       "start": "Zamanlayıcıyı başlat ",
       "timer_set": "Zamanlayıcı başladı.",
-      "info": "Oynatmayı otomatik olarak durdurmak için bir zamanlayıcı ayarlayın.",
+      "info": "",
       "alert": "Oynatma işlemi {minutes} dakika(lar) içinde duracaktır.",
-      "stop": "Zamanlayıcıyı Durdur"
+      "stop": "Zamanlayıcıyı Durdur",
+      "minutes_short": "",
+      "stops_at": ""
     },
     "user_profile_edit": {
       "tab_profile": "Profil",

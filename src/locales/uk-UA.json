@@ -185,9 +185,9 @@
     },
     "user_favorites_export": {
       "btn_export": "Експорт",
-      "title": "",
-      "success": "",
-      "btn_download": ""
+      "title": "Експорт вибраного",
+      "success": "Експорт успішний! Ваш файл готовий до завантаження.",
+      "btn_download": "Завантаження"
     },
     "loading": {
       "title": "Підключення до Nightwave Plaza",

@@ -121,6 +121,8 @@
       "account": "Compte"
     },
     "user_favorites": {
+      "select_all": "",
+      "selected": "",
       "remove": "Eliminar",
       "title": "Els meus preferits",
       "list_empty": "La teva llista és buida. Fes clic al botó {icon} per afegir cançons a aquesta llista."
@@ -182,12 +184,7 @@
       "warn5": "— Pots registrar-te un altre cop amb el mateix nom d'usuari i adreça de correu electrònic (si està disponible)."
     },
     "user_favorites_export": {
-      "btn_export": "Exportar",
-      "title": "Exportar preferits",
-      "description": "Exporta la teva llista de preferits com a fitxer CSV. Fes clic a sota per començar.",
-      "success": "Exportat amb èxit! El teu fitxer està llest per descarregar.",
-      "error": "Exportació fallida. Si us plau, torna a provar-ho més tard.",
-      "btn_download": "Descarregar"
+      "btn_export": "Exportar"
     },
     "loading": {
       "title": "Connectant a Nightwave Plaza",

@@ -121,8 +121,8 @@
       "account": "Обліковий запис"
     },
     "user_favorites": {
-      "select_all": "",
-      "selected": "",
+      "select_all": "Виділити все",
+      "selected": "Виділено: {n}",
       "remove": "Видалити",
       "title": "Вибране",
       "list_empty": "Ваш список порожній. Натисніть кнопку {icon}, щоб додати пісні."

@@ -162,11 +162,11 @@
       "title": "Temporitzador",
       "start": "Començar",
       "timer_set": "Temporitzador activat.",
-      "info": "",
+      "info": "Aturar la reproducció després de:",
       "alert": "La música pararà d'aquí {minutes} minut(s).",
       "stop": "Aturar",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "min",
+      "stops_at": "Stop a les {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Perfil",

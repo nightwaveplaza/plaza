@@ -99,7 +99,7 @@
     "song": {
       "album": "Альбом",
       "artist": "Исполнитель",
-      "btn_play_preview": "Прослушать отрывок",
+      "btn_play_preview": "Прослушать",
       "btn_stop": "Стоп ({time})",
       "song_title": "Название",
       "title": "Информация о песне",
@@ -162,11 +162,11 @@
       "title": "Таймер сна",
       "start": "Запустить",
       "timer_set": "Таймер установлен.",
-      "info": "",
+      "info": "Остановить воспроизведение через:",
       "alert": "Воспроизведение остановится через {minutes} мин.",
       "stop": "Остановить",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "мин",
+      "stops_at": "Стоп в {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Профиль",

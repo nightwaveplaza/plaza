@@ -162,11 +162,11 @@
       "title": "Sleep-Timer",
       "start": "Start",
       "timer_set": "Timer gesetzt.",
-      "info": "",
+      "info": "Wiedergabe stoppen nach:",
       "alert": "Wiedergabe wird nach {minutes} Minute(n) gestoppt.",
       "stop": "Stopp",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "Min.",
+      "stops_at": "Stopp um {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Profil",

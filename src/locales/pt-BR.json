@@ -162,11 +162,11 @@
       "title": "Temporizador",
       "start": "Iniciar",
       "timer_set": "Temporizador ativado.",
-      "info": "",
+      "info": "Parar reprodução após:",
       "alert": "A reprodução vai parar em {minutes} min.",
       "stop": "Parar",
-      "minutes_short": "",
-      "stops_at": ""
+      "minutes_short": "min",
+      "stops_at": "Stop às {time}"
     },
     "user_profile_edit": {
       "tab_profile": "Perfil",

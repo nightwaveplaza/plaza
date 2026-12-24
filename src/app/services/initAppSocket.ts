@@ -29,17 +29,16 @@ export function initAppSocket(): AppSocketController {
     return controller;
   }
 
-  // wsPath is prefixed to /app/<key>, so the socket is wss://plaza.one/echo/app/<key>
+  // Connects to wss://ws.plaza.one/app/<key>
   const echo = new Echo({
     broadcaster: 'reverb',
     Pusher,
     key: appId,
-    wsHost: 'plaza.one',
+    wsHost: 'ws.plaza.one',
     wsPort: 80,
     wssPort: 443,
     forceTLS: true,
     enabledTransports: ['ws', 'wss'],
-    wsPath: '/echo',
     disableStats: true,
     withoutInterceptors: true,
   });

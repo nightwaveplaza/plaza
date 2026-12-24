@@ -80,47 +80,27 @@ jobs:
       - name: Update version manifest
         if: env.IS_DEV == 'false'
         run: |
-          # Get min android version
-          MIN_ANDROID=$(jq -r '.min_android_version' version_manifest.json)
-          MIN_IOS=$(jq -r '.min_ios_version' version_manifest.json)
-          
-          ANDROID_MANIFEST="manifest-android.json"
-          IOS_MANIFEST="manifest-ios.json"
-          
-          # Set download url
+          MIN_BRIDGE_API=$(jq -er '.min_bridge_api | select(type == "number" and . >= 1 and floor == .)' version_manifest.json)
+
+          MANIFEST="manifest.json"
           DOWNLOAD_URL="${{ env.CDN_URL }}/${{ env.S3_PATH }}"
-          
-          # Calculate hash
           FILE_HASH=$(sha256sum build-mobile-${{ env.APP_VERSION }}.zip | awk '{ print $1 }')
-          
-          # Update Android manifest
-          aws s3 cp s3://${{ env.S3_BUCKET }}/$ANDROID_MANIFEST ./android.json \
-            --endpoint-url ${{ env.S3_ENDPOINT }} || echo '{"versions":[]}' > android.json
-          
-          jq --arg av "$MIN_ANDROID" \
+
+          aws s3 cp s3://${{ env.S3_BUCKET }}/$MANIFEST ./manifest.json \
+            --endpoint-url ${{ env.S3_ENDPOINT }} || echo '{"versions":[]}' > manifest.json
+
+          jq --arg bv "$MIN_BRIDGE_API" \
              --arg vv "${{ env.APP_VERSION }}" \
              --arg url "$DOWNLOAD_URL" \
              --arg hash "$FILE_HASH" \
-             '(.versions | map(if .min_android == ($av|tonumber) then .view_version = ($vv|tonumber) | .url = $url | .sha256 = $hash else . end)) as $new_list | 
-              if ($new_list | any(.min_android == ($av|tonumber))) then .versions = $new_list else .versions += [{"min_android": ($av|tonumber), "view_version": ($vv|tonumber), "url": $url, "sha256": $hash}] end' \
-             android.json > new_android.json
-          
-          aws s3 cp new_android.json s3://${{ env.S3_BUCKET }}/$ANDROID_MANIFEST \
-            --endpoint-url ${{ env.S3_ENDPOINT }}
-          
-          # Update iOS manifest
-          aws s3 cp s3://${{ env.S3_BUCKET }}/$IOS_MANIFEST ./ios.json \
-            --endpoint-url ${{ env.S3_ENDPOINT }} || echo '{"versions":[]}' > ios.json
-          
-          jq --arg iv "$MIN_IOS" \
-             --arg vv "${{ env.APP_VERSION }}" \
-             --arg url "$DOWNLOAD_URL" \
-             --arg hash "$FILE_HASH" \
-             '(.versions | map(if .min_ios == ($iv|tonumber) then .view_version = ($vv|tonumber) | .url = $url | .sha256 = $hash else . end)) as $new_list | 
-              if ($new_list | any(.min_ios == ($iv|tonumber))) then .versions = $new_list else .versions += [{"min_ios": ($iv|tonumber), "view_version": ($vv|tonumber), "url": $url, "sha256": $hash}] end' \
-             ios.json > new_ios.json
-          
-          aws s3 cp new_ios.json s3://${{ env.S3_BUCKET }}/$IOS_MANIFEST \
+             '($bv|tonumber) as $min |
+              ($vv|tonumber) as $view |
+              (.versions | map(if .min_bridge_api == $min then .view_version = $view | .url = $url | .sha256 = $hash else . end)) as $new_list |
+              .versions = (if ($new_list | any(.min_bridge_api == $min)) then $new_list else $new_list + [{"min_bridge_api": $min, "view_version": $view, "url": $url, "sha256": $hash}] end) |
+              .versions |= sort_by(.min_bridge_api)' \
+             manifest.json > new_manifest.json
+
+          aws s3 cp new_manifest.json s3://${{ env.S3_BUCKET }}/$MANIFEST \
             --endpoint-url ${{ env.S3_ENDPOINT }}
 
         env:
@@ -133,7 +113,7 @@ jobs:
       - name: Update dev manifest
         if: env.IS_DEV == 'true'
         run: |
-          DEV_MANIFEST="dev-manifest.json"
+          DEV_MANIFEST="manifest-dev.json"
           DOWNLOAD_URL="${{ env.CDN_URL }}/${{ env.S3_PATH }}"
           FILE_HASH=$(sha256sum build-mobile-${{ env.APP_VERSION }}.zip | awk '{ print $1 }')
           UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
@@ -144,9 +124,16 @@ jobs:
              --arg hash "$FILE_HASH" \
              --arg updated_at "$UPDATED_AT" \
              '{"commit": $commit, "url": $url, "sha256": $hash, "updated_at": $updated_at}' \
-             > dev-manifest.json
+             > manifest-dev.json
 
-          aws s3 cp dev-manifest.json s3://${{ env.S3_BUCKET }}/$DEV_MANIFEST \
+          aws s3 cp manifest-dev.json s3://${{ env.S3_BUCKET }}/$DEV_MANIFEST \
+            --endpoint-url ${{ env.S3_ENDPOINT }}
+
+          aws s3 rm "s3://${{ env.S3_BUCKET }}/dev/" \
+            --recursive \
+            --exclude "*" \
+            --include "build-mobile-snapshot-*.zip" \
+            --exclude "build-mobile-${{ env.APP_VERSION }}.zip" \
             --endpoint-url ${{ env.S3_ENDPOINT }}
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}

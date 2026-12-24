@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import process from 'node:process';
 import readline from 'node:readline/promises';
 
@@ -6,6 +7,7 @@ const MAIN_BRANCH = 'master';
 const REMOTE = 'origin';
 const TAG_PREFIX = 'app-v';
 const ACTIONS_URL = 'https://github.com/nightwaveplaza/plaza/actions';
+const VERSION_MANIFEST_URL = new URL('../version_manifest.json', import.meta.url);
 
 function runGit(args, options = {}) {
   return execFileSync('git', args, {
@@ -83,6 +85,24 @@ function parseArgs(argv) {
   }
 
   return opts;
+}
+
+function readMinBridgeApi() {
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(VERSION_MANIFEST_URL, 'utf8'));
+  } catch (err) {
+    fail(`Failed to read version_manifest.json: ${err.message}`);
+  }
+
+  const value = manifest?.min_bridge_api;
+  if (!Number.isInteger(value) || value < 1) {
+    fail(
+      `Invalid min_bridge_api in version_manifest.json: expected a positive integer, got ${JSON.stringify(value)}.`,
+    );
+  }
+
+  return value;
 }
 
 function getLatestTagNumber() {
@@ -209,9 +229,11 @@ async function main() {
   const prevTag = latestNum !== null ? `${TAG_PREFIX}${latestNum}` : null;
 
   ensureTagDoesNotExist(nextTag);
+  const minBridgeApi = readMinBridgeApi();
 
-  console.log(`\n[release] Latest tag: ${prevTag ?? 'none'}`);
-  console.log(`[release] Next tag:   ${nextTag}`);
+  console.log(`\n[release] Latest tag:     ${prevTag ?? 'none'}`);
+  console.log(`[release] Next tag:       ${nextTag}`);
+  console.log(`[release] min_bridge_api: ${minBridgeApi}`);
 
   if (prevTag) {
     const commits = runGit(['log', `${prevTag}..HEAD`, '--oneline', '--no-decorate']);

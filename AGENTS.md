@@ -57,6 +57,10 @@ Now-playing metadata, listener count, and reactions arrive over Laravel Reverb (
 ### Native bridge (mobile)
 `src/mobile/bridge/native.ts` exposes a `Native` object that dispatches to `AndroidBridge` or `iOSBridge` depending on whether `AndroidInterface` is defined on `window`. This is the boundary for all webview↔native calls (play/stop audio, auth token, sleep timer, fullscreen, background, theme color, language, app version). Native → JS events and state watchers are wired in `src/mobile/platform.ts`.
 
+OTA compatibility is tracked by a single `min_bridge_api` integer in `version_manifest.json`, published to `manifest.json` (dev builds use `manifest-dev.json`). Increment `min_bridge_api` by 1 only when making a breaking JS↔native contract change (new/changed bridge methods, arguments, behavior, or custom window events) — native clients load entries where `entry.min_bridge_api <= BRIDGE_API`.
+
+- `1` — initial contract (15 methods on `Native`, `setBackground('solid')`, 7 custom window events).
+
 ### API layer
 `src/app/api/index.ts` is a thin Axios wrapper (typed `get/post/put/delete`) with `withCredentials` cookie auth for web. The response interceptor unwraps `response.data`, while platform plugins attach their own interceptors in `install()`: web refreshes the CSRF cookie (`/auth/csrf-cookie`) on HTTP **419** and retries once; mobile attaches `Authorization: Bearer` using the token managed by `src/mobile/platform.ts`. Per-resource calls live in `api/*.api.ts`. Wrap calls with `useApi()` (`composables/useApi.ts`) to get `{ data, error, isLoading, execute }` state.
 

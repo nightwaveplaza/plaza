@@ -1,4 +1,3 @@
 {
-  "min_android_version": 249,
-  "min_ios_version": 14
+  "min_bridge_api": 1
 }

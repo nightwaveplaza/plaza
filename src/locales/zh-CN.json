@@ -37,7 +37,7 @@
       "audio_format_mp3": "MP3（直接流）",
       "audio_visualization": "可视化",
       "audio_visualization_enable": "启用可视化",
-      "audio_restart_note": "音频更改将在重新开始播放后生效。",
+      "audio_restart_note": "音频更改会在重新开始播放后生效。",
       "bg_mode": "模式",
       "bg_mode_animation": "动画",
       "bg_mode_image": "墙纸",
@@ -171,9 +171,9 @@
     "user_profile_edit": {
       "tab_profile": "个人资料",
       "current_password": "当前密码",
-      "password_hint": "请输入密码以保存更改。",
+      "password_hint": "输入密码以保存更改。",
       "password_notice": "更改密码后，需要重新登录。",
-      "delete_notice": "你的账号和所有已保存的数据都将被删除。此操作无法撤销。",
+      "delete_notice": "移除你的账户以及所有已存储的数据。此操作无法撤销。",
       "settings_title": "用户设置"
     },
     "user_profile_delete": {
@@ -183,7 +183,7 @@
       "warn2": "— 账号会被立即删除。",
       "warn3": "— 你的全部数据都会永久丢失。",
       "warn4": "— 账号无法恢复。",
-      "warn5": "— 如果用户名和邮箱仍可使用，你可以用它们重新注册。"
+      "warn5": "— 你可以使用相同的用户名和邮箱再次注册 (若可用)。"
     },
     "user_favorites_export": {
       "btn_export": "导出",
@@ -192,7 +192,7 @@
       "btn_download": "下载"
     },
     "loading": {
-      "title": "正在连接到 Nightwave Plaza",
+      "title": "正在连接到 Nightwave Plaza",
       "status": "状态：拨号中…"
     }
   },
@@ -212,7 +212,7 @@
     "enter_user_pass": "请输入一个用户名和密码。",
     "fields": {
       "email_email": "无效邮箱地址。",
-      "email_required": "请输入邮箱地址。",
+      "email_required": "请输入邮箱。",
       "username_min": "用户名太短了。",
       "username_max": "用户名太长了。",
       "password_match": "密码不匹配。",
@@ -225,7 +225,7 @@
       "current_password_required": "需要当前密码。",
       "username_unique": "用户名已被使用。",
       "username_alphadash": "用户名只能包含字母、数字和下划线。",
-      "delete_confirm_required": "请确认删除账号。"
+      "delete_confirm_required": "你需要确认删除账号。"
     },
     "network_fail": "网络不可用。",
     "invalid_user_password": "无效用户名或密码。",
@@ -253,7 +253,7 @@
     "reset_success": "密码重置说明已发到你的邮箱。",
     "success": "成功！",
     "saved": "已保存",
-    "reaction_tip": "已为歌曲点赞！再次点击喜欢按钮即可添加到收藏。试试吧！",
+    "reaction_tip": "歌曲已点赞！再次点击喜欢按钮以加到收藏。试试吧！",
     "profile_updated": "资料已更新。",
     "profile_deleted": "你的账户已被删除。"
   },
